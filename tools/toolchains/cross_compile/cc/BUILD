@@ -179,6 +179,7 @@ cc_toolchain_config(
     link_libs = [
         "-lstdc++",
         "-lm",
+        "-lc_nonshared",
     ],
     tool_paths = {
         "gcc": "/usr/lib/llvm-18/bin/clang",

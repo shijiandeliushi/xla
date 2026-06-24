@@ -9,5 +9,6 @@ def repo():
         sha256 = "418fd65e877737a7cb56127ec57f4e741671b5d11a1fa0add41c2e15934c1a90",
         strip_prefix = "XNNPACK-ac8a153cdf64f9c70246fd3550cb7338e789c69e",
         urls = tf_mirror_urls("https://github.com/google/XNNPACK/archive/ac8a153cdf64f9c70246fd3550cb7338e789c69e.zip"),
+        # SME removed via post-fetch patch script (see tools/toolchains/cross_compile/patch_xnnpack.sh)
     )
     # LINT.ThenChange(//tensorflow/lite/tools/cmake/modules/xnnpack.cmake)

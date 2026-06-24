@@ -1,0 +1,13 @@
+--- a/ynnpack/kernels/dot/BUILD
++++ b/ynnpack/kernels/dot/BUILD
+@@ -540,14 +540,6 @@ ynn_cc_library(
+         "arm64_neoni8mm": ["arm64_neoni8mm_int8_int8_int32.cc"],
+-        "arm64_sme": [
+-            "arm64_sme.cc",
+-            "arm64_sme_internal.h",
+-        ],
+-        "arm64_sme2": [
+-            "arm64_sme2.cc",
+-            "arm64_sme_internal.h",
+-        ],
+     },
