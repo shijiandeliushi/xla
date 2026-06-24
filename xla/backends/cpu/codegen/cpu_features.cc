@@ -85,11 +85,14 @@ bool IsPhytiumCpu() {
     return true;
   }
 
-  // 回退路径：如果 LLVM 返回 "generic"，需通过 /proc/cpuinfo 进一步确认。
-  // 当 LLVM 尚未包含飞腾派 CPU model 时，host CPU 名称可能是 "generic"。
-  // 可在飞腾派实机上进一步完善此处的检测逻辑。
-  if (host_cpu == "generic") {
-    return false;  // 待飞腾派实机测试后细化
+  // 回退路径：LLVM 返回 "generic" 说明不认识此 CPU。
+  // 飞腾派 ARMv8 必定支持 NEON（在 LLVM target features 中键名为 "asimd"）。
+  if (host_cpu == "generic" || host_cpu.empty()) {
+    auto host_features = llvm::sys::getHostCPUFeatures();
+    if ((host_features.count("asimd") && host_features.at("asimd")) ||
+        (host_features.count("neon") && host_features.at("neon"))) {
+      return true;
+    }
   }
 
   return false;

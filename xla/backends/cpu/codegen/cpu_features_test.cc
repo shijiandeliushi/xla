@@ -15,9 +15,13 @@ limitations under the License.
 
 #include "xla/backends/cpu/codegen/cpu_features.h"
 
+#include <cstdio>
+
 #include <gtest/gtest.h>
 
 #include "absl/strings/string_view.h"
+#include "llvm/ADT/StringRef.h"
+#include "llvm/TargetParser/Host.h"
 
 namespace xla::cpu {
 namespace {
@@ -44,6 +48,19 @@ TEST(PhytiumCpuDetectionTest, DetectMachineAttributesNoConstraint) {
   // DetectMachineAttributes 不应崩溃，应返回有效结果。
   auto result = DetectMachineAttributes(std::nullopt);
   EXPECT_GE(result.features.size(), 0);
+}
+
+TEST(PhytiumCpuDetectionTest, DiagnosePhytiumDetection) {
+  // 诊断输出：打印 LLVM host CPU 和飞腾派检测结果。
+  auto host_cpu = llvm::sys::getHostCPUName();
+  fprintf(stderr, "DIAG: LLVM Host CPU Name = '%s'\n", host_cpu.str().c_str());
+  fprintf(stderr, "DIAG: IsPhytiumCpu() = %s\n",
+          IsPhytiumCpu() ? "true" : "false");
+  fprintf(stderr, "DIAG: GetPhytiumCpuModel() = '%s'\n",
+          std::string(GetPhytiumCpuModel()).c_str());
+
+  // 始终通过，只做诊断。
+  SUCCEED();
 }
 
 }  // namespace
