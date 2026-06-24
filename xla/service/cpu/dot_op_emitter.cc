@@ -294,18 +294,27 @@ class DotOpEmitter {
   // When doing a tiled GEMV in LLVM IR, a "tile" consists of this many vector
   // registers.
   int64_t GetGemvTilingFactor() const {
-    const int64_t kDefaultTilingFactor = 8;
+    // ARM NEON (128-bit vectors, 32 registers) → smaller tiling factor
+    // x86 AVX (256-bit vectors) → larger tiling factor (default 8)
+    const int64_t kDefaultTilingFactor =
+        target_machine_features_.vector_register_byte_size(
+            *b_->GetInsertBlock()->getParent()) <= 16
+            ? 4
+            : 8;
     return options::LlvmIrGemvTilingFactor(hlo_module_config_)
         .value_or(kDefaultTilingFactor);
   }
 
   std::tuple<int64_t, int64_t, int64_t> GetGemmTileSize() const {
-    // Tuned for broadwell - Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
-    //
-    // TODO(b/80093688): Tune for other architectures and centralize this
-    // information in one place.
+    // ARM NEON (128-bit vectors) → smaller tiles for embedded L1/L2 caches
+    // x86 AVX (256-bit+) → Broadwell-tuned defaults (11, 9, 1)
+    const bool is_arm_neon =
+        target_machine_features_.vector_register_byte_size(
+            *b_->GetInsertBlock()->getParent()) <= 16;
     const std::tuple<int64_t, int64_t, int64_t> kDefaultTileSize =
-        std::tuple<int64_t, int64_t, int64_t>(11, 9, 1);
+        is_arm_neon
+            ? std::tuple<int64_t, int64_t, int64_t>(8, 8, 1)
+            : std::tuple<int64_t, int64_t, int64_t>(11, 9, 1);
     return options::LlvmIrGemmTileSize(hlo_module_config_)
         .value_or(kDefaultTileSize);
   }
