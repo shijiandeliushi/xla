@@ -1,8 +1,0 @@
-HloModule gemm_f32_128x128x128
-
-ENTRY main {
-  lhs = f32[128,128] parameter(0)
-  rhs = f32[128,128] parameter(1)
-  ROOT dot = f32[128,128] dot(lhs, rhs),
-    lhs_contracting_dims={1}, rhs_contracting_dims={0}
-}

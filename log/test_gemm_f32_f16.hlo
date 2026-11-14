@@ -1,8 +1,0 @@
-HloModule gemm_f16_256x256x256
-
-ENTRY main {
-  lhs = f16[256,256] parameter(0)
-  rhs = f16[256,256] parameter(1)
-  ROOT dot = f32[256,256] dot(lhs, rhs),
-    lhs_contracting_dims={1}, rhs_contracting_dims={0}
-}
