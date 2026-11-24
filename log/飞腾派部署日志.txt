@@ -1,0 +1,36 @@
+Step 1: 推送代码到远程仓库（在当前开发机上）
+
+  git push origin yangqijun
+
+  Step 2: 在飞腾派上拉取代码
+
+  git clone git@github.com:shijiandeliushi/xla.git xla-phytium
+  cd xla-phytium
+  git checkout yangqijun
+
+  Step 3: 安装依赖
+
+  飞腾派上需要安装 LLVM 和 Bazelisk。请先在飞腾派上确认 LLVM 版本：
+
+  llc --version
+
+  告诉我输出结果，我帮你确认是否需要升级到 LLVM 19+。
+
+  git checkout yangqijun
+
+  Step 3: 安装依赖
+
+  飞腾派上需要安装 LLVM 和 Bazelisk。请先在飞腾派上确认 LLVM 版本：
+
+  llc --version
+
+  告诉我输出结果，我帮你确认是否需要升级到 LLVM 19+。
+
+  Step 4: 配置 CPU-only 后端
+
+  ./configure.py --backend=CPU
+
+  Step 5: 编译 XLA CPU 后端
+
+  bazel build -c opt //xla/backends/cpu/codegen:cpu_features \
+                    //xla/backends/cpu/codegen:ir_compiler

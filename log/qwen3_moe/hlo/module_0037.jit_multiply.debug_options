@@ -1,0 +1,5 @@
+xla_cpu_enable_fast_min_max: false
+xla_dump_to: "/home/xianghonghui/xla/log/qwen3_moe/hlo"
+xla_dump_hlo_as_text: true
+xla_dump_hlo_as_html: true
+xla_detailed_logging: false

@@ -1,0 +1,531 @@
+HloModule jit_qwen3_moe_layer, entry_computation_layout={(f32[1,64,2048]{2,1,0}, f32[2048]{0}, f32[128,768,2048]{2,1,0}, f32[128,2048,768]{2,1,0}, f32[128,2048,768]{2,1,0}, /*index=5*/f32[4,64]{1,0}, f32[2048,2048]{1,0}, f32[2048]{0}, f32[32,64]{1,0}, f32[2048,2560]{1,0}, /*index=10*/f32[2048,128]{1,0})->f32[1,64,2048]{2,1,0}}, allow_spmd_sharding_propagation_to_parameters={true,true,true,true,true,true,true,true,true,true,true}, allow_spmd_sharding_propagation_to_output={true}
+
+%region_0.45 (Arg_0.42: f32[], Arg_1.43: f32[]) -> f32[] {
+  %Arg_0.42 = f32[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  %Arg_1.43 = f32[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  ROOT %add.44 = f32[] add(%Arg_0.42, %Arg_1.43), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+}
+
+%region_1.72 (Arg_0.69: f32[], Arg_1.70: f32[]) -> f32[] {
+  %Arg_0.69 = f32[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  %Arg_1.70 = f32[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  ROOT %add.71 = f32[] add(%Arg_0.69, %Arg_1.70), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+}
+
+%region_2.91 (Arg_0.88: f32[], Arg_1.89: f32[]) -> f32[] {
+  %Arg_0.88 = f32[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  %Arg_1.89 = f32[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  ROOT %add.90 = f32[] add(%Arg_0.88, %Arg_1.89), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+}
+
+%tril.201 (Arg_0.192: pred[64,64]) -> pred[64,64] {
+  %iota.195 = s32[64]{0} iota(), iota_dimension=0, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(tril)/iota" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=78}
+  %broadcast.196 = s32[64,64]{1,0} broadcast(%iota.195), dimensions={0}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(tril)/iota" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=78}
+  %iota.197 = s32[64]{0} iota(), iota_dimension=0, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(tril)/iota" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=78}
+  %broadcast.198 = s32[64,64]{1,0} broadcast(%iota.197), dimensions={1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(tril)/iota" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=78}
+  %compare.199 = pred[64,64]{1,0} compare(%broadcast.196, %broadcast.198), direction=GE, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(tril)/ge" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=78}
+  %Arg_0.192 = pred[64,64]{1,0} parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pjit"}
+  %constant.193 = pred[] constant(false)
+  %broadcast.194 = pred[64,64]{1,0} broadcast(%constant.193), dimensions={}
+  ROOT %select.200 = pred[64,64]{1,0} select(%compare.199, %Arg_0.192, %broadcast.194), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(tril)/select_n" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=78}
+}
+
+%_where.209 (Arg_0.203: pred[64,64], Arg_1.204: f32[1,32,64,64], Arg_2.205: f32[]) -> f32[1,32,64,64] {
+  %Arg_0.203 = pred[64,64]{1,0} parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pjit"}
+  %broadcast.206 = pred[1,32,64,64]{3,2,1,0} broadcast(%Arg_0.203), dimensions={2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_where)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=79}
+  %Arg_1.204 = f32[1,32,64,64]{3,2,1,0} parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pjit"}
+  %Arg_2.205 = f32[] parameter(2), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pjit"}
+  %broadcast.207 = f32[1,32,64,64]{3,2,1,0} broadcast(%Arg_2.205), dimensions={}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_where)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=79}
+  ROOT %select.208 = f32[1,32,64,64]{3,2,1,0} select(%broadcast.206, %Arg_1.204, %broadcast.207), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_where)/select_n" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=79}
+}
+
+%region_3.214 (Arg_0.211: f32[], Arg_1.212: f32[]) -> f32[] {
+  %Arg_0.211 = f32[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_max"}
+  %Arg_1.212 = f32[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_max"}
+  ROOT %maximum.213 = f32[] maximum(%Arg_0.211, %Arg_1.212), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+}
+
+%region_4.226 (Arg_0.223: f32[], Arg_1.224: f32[]) -> f32[] {
+  %Arg_0.223 = f32[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  %Arg_1.224 = f32[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  ROOT %add.225 = f32[] add(%Arg_0.223, %Arg_1.224), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+}
+
+%region_5.242 (Arg_0.239: f32[], Arg_1.240: f32[]) -> f32[] {
+  %Arg_0.239 = f32[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  %Arg_1.240 = f32[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  ROOT %add.241 = f32[] add(%Arg_0.239, %Arg_1.240), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+}
+
+%region_6.264 (Arg_0.261: f32[], Arg_1.262: f32[]) -> f32[] {
+  %Arg_0.261 = f32[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_max"}
+  %Arg_1.262 = f32[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_max"}
+  ROOT %maximum.263 = f32[] maximum(%Arg_0.261, %Arg_1.262), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+}
+
+%region_7.276 (Arg_0.273: f32[], Arg_1.274: f32[]) -> f32[] {
+  %Arg_0.273 = f32[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  %Arg_1.274 = f32[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  ROOT %add.275 = f32[] add(%Arg_0.273, %Arg_1.274), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+}
+
+%region_8.286 (Arg_0.283: f32[], Arg_1.284: f32[]) -> f32[] {
+  %Arg_0.283 = f32[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  %Arg_1.284 = f32[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum"}
+  ROOT %add.285 = f32[] add(%Arg_0.283, %Arg_1.284), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=114}
+}
+
+%_where_0.314 (Arg_0.310: pred[1,64], Arg_1.311: s32[1,64], Arg_2.312: s32[1,64]) -> s32[1,64] {
+  %Arg_0.310 = pred[1,64]{1,0} parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/pjit"}
+  %Arg_1.311 = s32[1,64]{1,0} parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/pjit"}
+  %Arg_2.312 = s32[1,64]{1,0} parameter(2), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/pjit"}
+  ROOT %select.313 = s32[1,64]{1,0} select(%Arg_0.310, %Arg_1.311, %Arg_2.312), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/jit(_where)/select_n" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+}
+
+%region_9.323 (Arg_0.320: pred[], Arg_1.321: pred[]) -> pred[] {
+  %Arg_0.320 = pred[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/reduce_and"}
+  %Arg_1.321 = pred[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/reduce_and"}
+  ROOT %and.322 = pred[] and(%Arg_0.320, %Arg_1.321), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/reduce_and" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+}
+
+%_take.328 (Arg_0.295: f32[128,2048,768], Arg_1.296: s32[1,64]) -> f32[1,64,2048,768] {
+  %Arg_1.296 = s32[1,64]{1,0} parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pjit"}
+  %constant.306 = s32[] constant(0)
+  %broadcast.307 = s32[1,64]{1,0} broadcast(%constant.306), dimensions={}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/lt" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %compare.308 = pred[1,64]{1,0} compare(%Arg_1.296, %broadcast.307), direction=LT, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/lt" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %constant.303 = s32[] constant(128)
+  %broadcast.304 = s32[1,64]{1,0} broadcast(%constant.303), dimensions={}
+  %add.309 = s32[1,64]{1,0} add(%Arg_1.296, %broadcast.304), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %call.315 = s32[1,64]{1,0} call(%compare.308, %add.309, %Arg_1.296), to_apply=%_where_0.314
+  %reshape.316 = s32[1,64,1]{2,1,0} reshape(%call.315), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %constant.301 = s32[] constant(0)
+  %broadcast.302 = s32[1,64,1]{2,1,0} broadcast(%constant.301), dimensions={}
+  %compare.317 = pred[1,64,1]{2,1,0} compare(%reshape.316, %broadcast.302), direction=GE, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/ge" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %constant.299 = s32[] constant(127)
+  %broadcast.300 = s32[1,64,1]{2,1,0} broadcast(%constant.299), dimensions={}
+  %compare.318 = pred[1,64,1]{2,1,0} compare(%reshape.316, %broadcast.300), direction=LE, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/le" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %and.319 = pred[1,64,1]{2,1,0} and(%compare.317, %compare.318), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/and" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %constant.305 = pred[] constant(true)
+  %reduce.324 = pred[1,64]{1,0} reduce(%and.319, %constant.305), dimensions={2}, to_apply=%region_9.323, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/reduce_and" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %broadcast.326 = pred[1,64,2048,768]{3,2,1,0} broadcast(%reduce.324), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %Arg_0.295 = f32[128,2048,768]{2,1,0} parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pjit"}
+  %gather.325 = f32[1,64,2048,768]{3,2,1,0} gather(%Arg_0.295, %reshape.316), offset_dims={2,3}, collapsed_slice_dims={0}, start_index_map={0}, index_vector_dim=2, slice_sizes={1,2048,768}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+  %constant.297 = f32[] constant(nan)
+  %broadcast.298 = f32[1,64,2048,768]{3,2,1,0} broadcast(%constant.297), dimensions={}
+  ROOT %select.327 = f32[1,64,2048,768]{3,2,1,0} select(%broadcast.326, %gather.325, %broadcast.298), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/select_n" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=119}
+}
+
+%region_10.354 (Arg_0.351: pred[], Arg_1.352: pred[]) -> pred[] {
+  %Arg_0.351 = pred[] parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/reduce_and"}
+  %Arg_1.352 = pred[] parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/reduce_and"}
+  ROOT %and.353 = pred[] and(%Arg_0.351, %Arg_1.352), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/reduce_and" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+}
+
+%_take_1.359 (Arg_0.331: f32[128,768,2048], Arg_1.332: s32[1,64]) -> f32[1,64,768,2048] {
+  %Arg_1.332 = s32[1,64]{1,0} parameter(1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pjit"}
+  %constant.342 = s32[] constant(0)
+  %broadcast.343 = s32[1,64]{1,0} broadcast(%constant.342), dimensions={}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/lt" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %compare.344 = pred[1,64]{1,0} compare(%Arg_1.332, %broadcast.343), direction=LT, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/lt" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %constant.339 = s32[] constant(128)
+  %broadcast.340 = s32[1,64]{1,0} broadcast(%constant.339), dimensions={}
+  %add.345 = s32[1,64]{1,0} add(%Arg_1.332, %broadcast.340), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %call.346 = s32[1,64]{1,0} call(%compare.344, %add.345, %Arg_1.332), to_apply=%_where_0.314
+  %reshape.347 = s32[1,64,1]{2,1,0} reshape(%call.346), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %constant.337 = s32[] constant(0)
+  %broadcast.338 = s32[1,64,1]{2,1,0} broadcast(%constant.337), dimensions={}
+  %compare.348 = pred[1,64,1]{2,1,0} compare(%reshape.347, %broadcast.338), direction=GE, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/ge" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %constant.335 = s32[] constant(127)
+  %broadcast.336 = s32[1,64,1]{2,1,0} broadcast(%constant.335), dimensions={}
+  %compare.349 = pred[1,64,1]{2,1,0} compare(%reshape.347, %broadcast.336), direction=LE, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/le" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %and.350 = pred[1,64,1]{2,1,0} and(%compare.348, %compare.349), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/and" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %constant.341 = pred[] constant(true)
+  %reduce.355 = pred[1,64]{1,0} reduce(%and.350, %constant.341), dimensions={2}, to_apply=%region_10.354, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/reduce_and" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %broadcast.357 = pred[1,64,768,2048]{3,2,1,0} broadcast(%reduce.355), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %Arg_0.331 = f32[128,768,2048]{2,1,0} parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pjit"}
+  %gather.356 = f32[1,64,768,2048]{3,2,1,0} gather(%Arg_0.331, %reshape.347), offset_dims={2,3}, collapsed_slice_dims={0}, start_index_map={0}, index_vector_dim=2, slice_sizes={1,768,2048}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+  %constant.333 = f32[] constant(nan)
+  %broadcast.334 = f32[1,64,768,2048]{3,2,1,0} broadcast(%constant.333), dimensions={}
+  ROOT %select.358 = f32[1,64,768,2048]{3,2,1,0} select(%broadcast.357, %gather.356, %broadcast.334), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(_take)/select_n" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=121}
+}
+
+%silu.372 (Arg_0.364: f32[1,64,768]) -> f32[1,64,768] {
+  %Arg_0.364 = f32[1,64,768]{2,1,0} parameter(0), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pjit"}
+  %constant.365 = f32[] constant(1)
+  %broadcast.366 = f32[1,64,768]{2,1,0} broadcast(%constant.365), dimensions={}
+  %negate.367 = f32[1,64,768]{2,1,0} negate(%Arg_0.364), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(silu)/neg" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %exponential.368 = f32[1,64,768]{2,1,0} exponential(%negate.367), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(silu)/exp" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %add.369 = f32[1,64,768]{2,1,0} add(%exponential.368, %broadcast.366), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(silu)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %divide.370 = f32[1,64,768]{2,1,0} divide(%broadcast.366, %add.369), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(silu)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  ROOT %multiply.371 = f32[1,64,768]{2,1,0} multiply(%Arg_0.364, %divide.370), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/jit(silu)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+}
+
+ENTRY %main.493 (Arg_0.1: f32[1,64,2048], Arg_1.2: f32[2048], Arg_2.3: f32[128,768,2048], Arg_3.4: f32[128,2048,768], Arg_4.5: f32[128,2048,768], Arg_5.6: f32[4,64], Arg_6.7: f32[2048,2048], Arg_7.8: f32[2048], Arg_8.9: f32[32,64], Arg_9.10: f32[2048,2560], Arg_10.11: f32[2048,128]) -> f32[1,64,2048] {
+  %Arg_0.1 = f32[1,64,2048]{2,1,0} parameter(0), metadata={op_name="x"}
+  %constant.16 = pred[] constant(true)
+  %broadcast.17 = pred[64,64]{1,0} broadcast(%constant.16), dimensions={}
+  %call.202 = pred[64,64]{1,0} call(%broadcast.17), to_apply=%tril.201
+  %multiply.41 = f32[1,64,2048]{2,1,0} multiply(%Arg_0.1, %Arg_0.1), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/square" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %constant.40 = f32[] constant(0)
+  %reduce.46 = f32[1,64]{1,0} reduce(%multiply.41, %constant.40), dimensions={2}, to_apply=%region_0.45, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %reshape.47 = f32[1,64,1]{2,1,0} reshape(%reduce.46), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %constant.36 = f32[] constant(2048)
+  %broadcast.37 = f32[1,64,1]{2,1,0} broadcast(%constant.36), dimensions={}
+  %divide.48 = f32[1,64,1]{2,1,0} divide(%reshape.47, %broadcast.37), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %constant.34 = f32[] constant(1e-06)
+  %broadcast.35 = f32[1,64,1]{2,1,0} broadcast(%constant.34), dimensions={}
+  %add.49 = f32[1,64,1]{2,1,0} add(%divide.48, %broadcast.35), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %rsqrt.50 = f32[1,64,1]{2,1,0} rsqrt(%add.49), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/rsqrt" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.51 = f32[1,64,1]{2,1,0} broadcast(%rsqrt.50), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %reshape.52 = f32[1,64]{1,0} reshape(%broadcast.51), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.53 = f32[1,64,2048]{2,1,0} broadcast(%reshape.52), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %multiply.54 = f32[1,64,2048]{2,1,0} multiply(%Arg_0.1, %broadcast.53), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %Arg_1.2 = f32[2048]{0} parameter(1), metadata={op_name="params[\'attn_norm_w\']"}
+  %reshape.55 = f32[1,1,2048]{2,1,0} reshape(%Arg_1.2), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.56 = f32[1,1,2048]{2,1,0} broadcast(%reshape.55), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %reshape.57 = f32[1,2048]{1,0} reshape(%broadcast.56), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.58 = f32[1,64,2048]{2,1,0} broadcast(%reshape.57), dimensions={0,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %multiply.59 = f32[1,64,2048]{2,1,0} multiply(%multiply.54, %broadcast.58), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %Arg_9.10 = f32[2048,2560]{1,0} parameter(9), metadata={op_name="params[\'qkv_w\']"}
+  %dot.60 = f32[1,64,2560]{2,1,0} dot(%multiply.59, %Arg_9.10), lhs_contracting_dims={2}, rhs_contracting_dims={0}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=97}
+  %slice.61 = f32[1,64,2048]{2,1,0} slice(%dot.60), slice={[0:1], [0:64], [0:2048]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/split" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=98}
+  %reshape.64 = f32[1,64,32,64]{3,2,1,0} reshape(%slice.61), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reshape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=99}
+  %multiply.68 = f32[1,64,32,64]{3,2,1,0} multiply(%reshape.64, %reshape.64), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/square" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %reduce.73 = f32[1,64,32]{2,1,0} reduce(%multiply.68, %constant.40), dimensions={3}, to_apply=%region_1.72, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %reshape.74 = f32[1,64,32,1]{3,2,1,0} reshape(%reduce.73), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %constant.32 = f32[] constant(64)
+  %broadcast.33 = f32[1,64,32,1]{3,2,1,0} broadcast(%constant.32), dimensions={}
+  %divide.75 = f32[1,64,32,1]{3,2,1,0} divide(%reshape.74, %broadcast.33), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %constant.30 = f32[] constant(1e-06)
+  %broadcast.31 = f32[1,64,32,1]{3,2,1,0} broadcast(%constant.30), dimensions={}
+  %add.76 = f32[1,64,32,1]{3,2,1,0} add(%divide.75, %broadcast.31), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %rsqrt.77 = f32[1,64,32,1]{3,2,1,0} rsqrt(%add.76), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/rsqrt" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.78 = f32[1,64,32,1]{3,2,1,0} broadcast(%rsqrt.77), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %reshape.79 = f32[1,64,32]{2,1,0} reshape(%broadcast.78), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.80 = f32[1,64,32,64]{3,2,1,0} broadcast(%reshape.79), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %multiply.81 = f32[1,64,32,64]{3,2,1,0} multiply(%reshape.64, %broadcast.80), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %Arg_8.9 = f32[32,64]{1,0} parameter(8), metadata={op_name="params[\'q_norm_w\']"}
+  %reshape.67 = f32[1,1,32,64]{3,2,1,0} reshape(%Arg_8.9), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reshape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=103}
+  %broadcast.82 = f32[1,1,32,64]{3,2,1,0} broadcast(%reshape.67), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %reshape.83 = f32[1,32,64]{2,1,0} reshape(%broadcast.82), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.84 = f32[1,64,32,64]{3,2,1,0} broadcast(%reshape.83), dimensions={0,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %multiply.85 = f32[1,64,32,64]{3,2,1,0} multiply(%multiply.81, %broadcast.84), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %slice.123 = f32[1,64,32,32]{3,2,1,0} slice(%multiply.85), slice={[0:1], [0:64], [0:32], [0:32]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=67}
+  %iota.109 = f32[64]{0} iota(), iota_dimension=0, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/iota" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %reshape.110 = f32[64,1]{1,0} reshape(%iota.109), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %broadcast.112 = f32[64,1]{1,0} broadcast(%reshape.110), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %reshape.113 = f32[64]{0} reshape(%broadcast.112), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %broadcast.114 = f32[64,32]{1,0} broadcast(%reshape.113), dimensions={0}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %constant.20 = f32[] constant(1)
+  %broadcast.21 = f32[32]{0} broadcast(%constant.20), dimensions={}
+  %constant.22 = f32[] constant(1e+06)
+  %broadcast.23 = f32[32]{0} broadcast(%constant.22), dimensions={}
+  %iota.105 = f32[32]{0} iota(), iota_dimension=0, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/iota" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=62}
+  %constant.24 = f32[] constant(32)
+  %broadcast.25 = f32[32]{0} broadcast(%constant.24), dimensions={}
+  %divide.106 = f32[32]{0} divide(%iota.105, %broadcast.25), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=62}
+  %power.107 = f32[32]{0} power(%broadcast.23, %divide.106), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pow" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=62}
+  %divide.108 = f32[32]{0} divide(%broadcast.21, %power.107), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=62}
+  %reshape.111 = f32[1,32]{1,0} reshape(%divide.108), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %broadcast.115 = f32[1,32]{1,0} broadcast(%reshape.111), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %reshape.116 = f32[32]{0} reshape(%broadcast.115), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %broadcast.117 = f32[64,32]{1,0} broadcast(%reshape.116), dimensions={1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %multiply.118 = f32[64,32]{1,0} multiply(%broadcast.114, %broadcast.117), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %cosine.119 = f32[64,32]{1,0} cosine(%multiply.118), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/cos" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=64}
+  %reshape.121 = f32[1,64,1,32]{3,2,1,0} reshape(%cosine.119), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=65}
+  %broadcast.125 = f32[1,64,1,32]{3,2,1,0} broadcast(%reshape.121), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %reshape.126 = f32[1,64,32]{2,1,0} reshape(%broadcast.125), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.127 = f32[1,64,32,32]{3,2,1,0} broadcast(%reshape.126), dimensions={0,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %multiply.128 = f32[1,64,32,32]{3,2,1,0} multiply(%slice.123, %broadcast.127), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %slice.124 = f32[1,64,32,32]{3,2,1,0} slice(%multiply.85), slice={[0:1], [0:64], [0:32], [32:64]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=67}
+  %sine.120 = f32[64,32]{1,0} sine(%multiply.118), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sin" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=64}
+  %reshape.122 = f32[1,64,1,32]{3,2,1,0} reshape(%sine.120), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=66}
+  %broadcast.129 = f32[1,64,1,32]{3,2,1,0} broadcast(%reshape.122), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %reshape.130 = f32[1,64,32]{2,1,0} reshape(%broadcast.129), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.131 = f32[1,64,32,32]{3,2,1,0} broadcast(%reshape.130), dimensions={0,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %multiply.132 = f32[1,64,32,32]{3,2,1,0} multiply(%slice.124, %broadcast.131), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %subtract.133 = f32[1,64,32,32]{3,2,1,0} subtract(%multiply.128, %multiply.132), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.134 = f32[1,64,1,32]{3,2,1,0} broadcast(%reshape.122), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %reshape.135 = f32[1,64,32]{2,1,0} reshape(%broadcast.134), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.136 = f32[1,64,32,32]{3,2,1,0} broadcast(%reshape.135), dimensions={0,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %multiply.137 = f32[1,64,32,32]{3,2,1,0} multiply(%slice.123, %broadcast.136), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.138 = f32[1,64,1,32]{3,2,1,0} broadcast(%reshape.121), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %reshape.139 = f32[1,64,32]{2,1,0} reshape(%broadcast.138), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.140 = f32[1,64,32,32]{3,2,1,0} broadcast(%reshape.139), dimensions={0,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %multiply.141 = f32[1,64,32,32]{3,2,1,0} multiply(%slice.124, %broadcast.140), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %add.142 = f32[1,64,32,32]{3,2,1,0} add(%multiply.137, %multiply.141), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %concatenate.143 = f32[1,64,32,64]{3,2,1,0} concatenate(%subtract.133, %add.142), dimensions={3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/concatenate" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %transpose.183 = f32[1,32,64,64]{3,1,2,0} transpose(%concatenate.143), dimensions={0,2,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/transpose" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=72}
+  %slice.62 = f32[1,64,256]{2,1,0} slice(%dot.60), slice={[0:1], [0:64], [2048:2304]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/split" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=98}
+  %reshape.65 = f32[1,64,4,64]{3,2,1,0} reshape(%slice.62), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reshape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=100}
+  %multiply.87 = f32[1,64,4,64]{3,2,1,0} multiply(%reshape.65, %reshape.65), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/square" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %reduce.92 = f32[1,64,4]{2,1,0} reduce(%multiply.87, %constant.40), dimensions={3}, to_apply=%region_2.91, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %reshape.93 = f32[1,64,4,1]{3,2,1,0} reshape(%reduce.92), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %constant.28 = f32[] constant(64)
+  %broadcast.29 = f32[1,64,4,1]{3,2,1,0} broadcast(%constant.28), dimensions={}
+  %divide.94 = f32[1,64,4,1]{3,2,1,0} divide(%reshape.93, %broadcast.29), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %constant.26 = f32[] constant(1e-06)
+  %broadcast.27 = f32[1,64,4,1]{3,2,1,0} broadcast(%constant.26), dimensions={}
+  %add.95 = f32[1,64,4,1]{3,2,1,0} add(%divide.94, %broadcast.27), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %rsqrt.96 = f32[1,64,4,1]{3,2,1,0} rsqrt(%add.95), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/rsqrt" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.97 = f32[1,64,4,1]{3,2,1,0} broadcast(%rsqrt.96), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %reshape.98 = f32[1,64,4]{2,1,0} reshape(%broadcast.97), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.99 = f32[1,64,4,64]{3,2,1,0} broadcast(%reshape.98), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %multiply.100 = f32[1,64,4,64]{3,2,1,0} multiply(%reshape.65, %broadcast.99), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %Arg_5.6 = f32[4,64]{1,0} parameter(5), metadata={op_name="params[\'k_norm_w\']"}
+  %reshape.86 = f32[1,1,4,64]{3,2,1,0} reshape(%Arg_5.6), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reshape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=104}
+  %broadcast.101 = f32[1,1,4,64]{3,2,1,0} broadcast(%reshape.86), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %reshape.102 = f32[1,4,64]{2,1,0} reshape(%broadcast.101), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.103 = f32[1,64,4,64]{3,2,1,0} broadcast(%reshape.102), dimensions={0,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %multiply.104 = f32[1,64,4,64]{3,2,1,0} multiply(%multiply.100, %broadcast.103), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %slice.162 = f32[1,64,4,32]{3,2,1,0} slice(%multiply.104), slice={[0:1], [0:64], [0:4], [0:32]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=67}
+  %iota.148 = f32[64]{0} iota(), iota_dimension=0, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/iota" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %reshape.149 = f32[64,1]{1,0} reshape(%iota.148), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %broadcast.151 = f32[64,1]{1,0} broadcast(%reshape.149), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %reshape.152 = f32[64]{0} reshape(%broadcast.151), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %broadcast.153 = f32[64,32]{1,0} broadcast(%reshape.152), dimensions={0}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %iota.144 = f32[32]{0} iota(), iota_dimension=0, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/iota" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=62}
+  %divide.145 = f32[32]{0} divide(%iota.144, %broadcast.25), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=62}
+  %power.146 = f32[32]{0} power(%broadcast.23, %divide.145), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/pow" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=62}
+  %divide.147 = f32[32]{0} divide(%broadcast.21, %power.146), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=62}
+  %reshape.150 = f32[1,32]{1,0} reshape(%divide.147), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %broadcast.154 = f32[1,32]{1,0} broadcast(%reshape.150), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %reshape.155 = f32[32]{0} reshape(%broadcast.154), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %broadcast.156 = f32[64,32]{1,0} broadcast(%reshape.155), dimensions={1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %multiply.157 = f32[64,32]{1,0} multiply(%broadcast.153, %broadcast.156), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=63}
+  %cosine.158 = f32[64,32]{1,0} cosine(%multiply.157), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/cos" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=64}
+  %reshape.160 = f32[1,64,1,32]{3,2,1,0} reshape(%cosine.158), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=65}
+  %broadcast.164 = f32[1,64,1,32]{3,2,1,0} broadcast(%reshape.160), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %reshape.165 = f32[1,64,32]{2,1,0} reshape(%broadcast.164), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.166 = f32[1,64,4,32]{3,2,1,0} broadcast(%reshape.165), dimensions={0,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %multiply.167 = f32[1,64,4,32]{3,2,1,0} multiply(%slice.162, %broadcast.166), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %slice.163 = f32[1,64,4,32]{3,2,1,0} slice(%multiply.104), slice={[0:1], [0:64], [0:4], [32:64]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=67}
+  %sine.159 = f32[64,32]{1,0} sine(%multiply.157), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sin" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=64}
+  %reshape.161 = f32[1,64,1,32]{3,2,1,0} reshape(%sine.159), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=66}
+  %broadcast.168 = f32[1,64,1,32]{3,2,1,0} broadcast(%reshape.161), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %reshape.169 = f32[1,64,32]{2,1,0} reshape(%broadcast.168), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.170 = f32[1,64,4,32]{3,2,1,0} broadcast(%reshape.169), dimensions={0,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %multiply.171 = f32[1,64,4,32]{3,2,1,0} multiply(%slice.163, %broadcast.170), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %subtract.172 = f32[1,64,4,32]{3,2,1,0} subtract(%multiply.167, %multiply.171), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.173 = f32[1,64,1,32]{3,2,1,0} broadcast(%reshape.161), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %reshape.174 = f32[1,64,32]{2,1,0} reshape(%broadcast.173), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.175 = f32[1,64,4,32]{3,2,1,0} broadcast(%reshape.174), dimensions={0,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %multiply.176 = f32[1,64,4,32]{3,2,1,0} multiply(%slice.162, %broadcast.175), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.177 = f32[1,64,1,32]{3,2,1,0} broadcast(%reshape.160), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %reshape.178 = f32[1,64,32]{2,1,0} reshape(%broadcast.177), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %broadcast.179 = f32[1,64,4,32]{3,2,1,0} broadcast(%reshape.178), dimensions={0,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %multiply.180 = f32[1,64,4,32]{3,2,1,0} multiply(%slice.163, %broadcast.179), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %add.181 = f32[1,64,4,32]{3,2,1,0} add(%multiply.176, %multiply.180), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %concatenate.182 = f32[1,64,4,64]{3,2,1,0} concatenate(%subtract.172, %add.181), dimensions={3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/concatenate" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=68}
+  %transpose.184 = f32[1,4,64,64]{3,1,2,0} transpose(%concatenate.182), dimensions={0,2,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/transpose" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=73}
+  %broadcast.186 = f32[1,4,8,64,64]{4,3,2,1,0} broadcast(%transpose.184), dimensions={0,1,3,4}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=75}
+  %reshape.187 = f32[1,32,64,64]{3,2,1,0} reshape(%broadcast.186), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reshape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=75}
+  %dot.190 = f32[1,32,64,64]{3,2,1,0} dot(%transpose.183, %reshape.187), lhs_batch_dims={0,1}, lhs_contracting_dims={3}, rhs_batch_dims={0,1}, rhs_contracting_dims={3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bhTd,bhtd->bhTt/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=77}
+  %constant.18 = f32[] constant(8)
+  %broadcast.19 = f32[1,32,64,64]{3,2,1,0} broadcast(%constant.18), dimensions={}
+  %divide.191 = f32[1,32,64,64]{3,2,1,0} divide(%dot.190, %broadcast.19), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=77}
+  %constant.39 = f32[] constant(-1e+10)
+  %call.210 = f32[1,32,64,64]{3,2,1,0} call(%call.202, %divide.191, %constant.39), to_apply=%_where.209
+  %constant.38 = f32[] constant(-inf)
+  %reduce.215 = f32[1,32,64]{2,1,0} reduce(%call.210, %constant.38), dimensions={3}, to_apply=%region_3.214, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %constant.14 = f32[] constant(-inf)
+  %broadcast.15 = f32[1,32,64]{2,1,0} broadcast(%constant.14), dimensions={}
+  %maximum.216 = f32[1,32,64]{2,1,0} maximum(%reduce.215, %broadcast.15), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %reshape.217 = f32[1,32,64,1]{3,2,1,0} reshape(%maximum.216), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %broadcast.218 = f32[1,32,64,1]{3,2,1,0} broadcast(%reshape.217), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %reshape.219 = f32[1,32,64]{2,1,0} reshape(%broadcast.218), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %broadcast.220 = f32[1,32,64,64]{3,2,1,0} broadcast(%reshape.219), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %subtract.221 = f32[1,32,64,64]{3,2,1,0} subtract(%call.210, %broadcast.220), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %exponential.222 = f32[1,32,64,64]{3,2,1,0} exponential(%subtract.221), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/exp" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %reduce.227 = f32[1,32,64]{2,1,0} reduce(%exponential.222, %constant.40), dimensions={3}, to_apply=%region_4.226, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %reshape.228 = f32[1,32,64,1]{3,2,1,0} reshape(%reduce.227), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %broadcast.229 = f32[1,32,64,1]{3,2,1,0} broadcast(%reshape.228), dimensions={0,1,2,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %reshape.230 = f32[1,32,64]{2,1,0} reshape(%broadcast.229), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %broadcast.231 = f32[1,32,64,64]{3,2,1,0} broadcast(%reshape.230), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %divide.232 = f32[1,32,64,64]{3,2,1,0} divide(%exponential.222, %broadcast.231), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=80}
+  %slice.63 = f32[1,64,256]{2,1,0} slice(%dot.60), slice={[0:1], [0:64], [2304:2560]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/split" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=98}
+  %reshape.66 = f32[1,64,4,64]{3,2,1,0} reshape(%slice.63), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reshape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=101}
+  %transpose.185 = f32[1,4,64,64]{3,1,2,0} transpose(%reshape.66), dimensions={0,2,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/transpose" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=74}
+  %broadcast.188 = f32[1,4,8,64,64]{4,3,2,1,0} broadcast(%transpose.185), dimensions={0,1,3,4}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=76}
+  %reshape.189 = f32[1,32,64,64]{3,2,1,0} reshape(%broadcast.188), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reshape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=76}
+  %dot.233 = f32[1,32,64,64]{3,2,1,0} dot(%divide.232, %reshape.189), lhs_batch_dims={0,1}, lhs_contracting_dims={3}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bhTt,bhtd->bhTd/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=81}
+  %transpose.234 = f32[1,64,32,64]{3,1,2,0} transpose(%dot.233), dimensions={0,2,1,3}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/transpose" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=82}
+  %reshape.235 = f32[1,64,2048]{2,1,0} reshape(%transpose.234), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reshape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=82}
+  %Arg_6.7 = f32[2048,2048]{1,0} parameter(6), metadata={op_name="params[\'o_w\']"}
+  %dot.236 = f32[1,64,2048]{2,1,0} dot(%reshape.235, %Arg_6.7), lhs_contracting_dims={2}, rhs_contracting_dims={0}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=107}
+  %add.237 = f32[1,64,2048]{2,1,0} add(%Arg_0.1, %dot.236), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=107}
+  %multiply.238 = f32[1,64,2048]{2,1,0} multiply(%add.237, %add.237), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/square" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %reduce.243 = f32[1,64]{1,0} reduce(%multiply.238, %constant.40), dimensions={2}, to_apply=%region_5.242, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %reshape.244 = f32[1,64,1]{2,1,0} reshape(%reduce.243), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %divide.245 = f32[1,64,1]{2,1,0} divide(%reshape.244, %broadcast.37), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=55}
+  %add.246 = f32[1,64,1]{2,1,0} add(%divide.245, %broadcast.35), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %rsqrt.247 = f32[1,64,1]{2,1,0} rsqrt(%add.246), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/rsqrt" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.248 = f32[1,64,1]{2,1,0} broadcast(%rsqrt.247), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %reshape.249 = f32[1,64]{1,0} reshape(%broadcast.248), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.250 = f32[1,64,2048]{2,1,0} broadcast(%reshape.249), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %multiply.251 = f32[1,64,2048]{2,1,0} multiply(%add.237, %broadcast.250), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %Arg_7.8 = f32[2048]{0} parameter(7), metadata={op_name="params[\'post_norm_w\']"}
+  %reshape.252 = f32[1,1,2048]{2,1,0} reshape(%Arg_7.8), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.253 = f32[1,1,2048]{2,1,0} broadcast(%reshape.252), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %reshape.254 = f32[1,2048]{1,0} reshape(%broadcast.253), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %broadcast.255 = f32[1,64,2048]{2,1,0} broadcast(%reshape.254), dimensions={0,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %multiply.256 = f32[1,64,2048]{2,1,0} multiply(%multiply.251, %broadcast.255), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=56}
+  %Arg_10.11 = f32[2048,128]{1,0} parameter(10), metadata={op_name="params[\'router_w\']"}
+  %dot.257 = f32[1,64,128]{2,1,0} dot(%multiply.256, %Arg_10.11), lhs_contracting_dims={2}, rhs_contracting_dims={0}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=111}
+  %topk.258 = (f32[1,64,8]{2,1,0}, s32[1,64,8]{2,1,0}) topk(%dot.257), k=8, largest=true, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/top_k" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=112}
+  %get-tuple-element.259 = f32[1,64,8]{2,1,0} get-tuple-element(%topk.258), index=0, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/top_k" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=112}
+  %reduce.265 = f32[1,64]{1,0} reduce(%get-tuple-element.259, %constant.38), dimensions={2}, to_apply=%region_6.264, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %constant.12 = f32[] constant(-inf)
+  %broadcast.13 = f32[1,64]{1,0} broadcast(%constant.12), dimensions={}
+  %maximum.266 = f32[1,64]{1,0} maximum(%reduce.265, %broadcast.13), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %reshape.267 = f32[1,64,1]{2,1,0} reshape(%maximum.266), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %broadcast.268 = f32[1,64,1]{2,1,0} broadcast(%reshape.267), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %reshape.269 = f32[1,64]{1,0} reshape(%broadcast.268), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %broadcast.270 = f32[1,64,8]{2,1,0} broadcast(%reshape.269), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %subtract.271 = f32[1,64,8]{2,1,0} subtract(%get-tuple-element.259, %broadcast.270), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %exponential.272 = f32[1,64,8]{2,1,0} exponential(%subtract.271), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/exp" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %reduce.277 = f32[1,64]{1,0} reduce(%exponential.272, %constant.40), dimensions={2}, to_apply=%region_7.276, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %reshape.278 = f32[1,64,1]{2,1,0} reshape(%reduce.277), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %broadcast.279 = f32[1,64,1]{2,1,0} broadcast(%reshape.278), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %reshape.280 = f32[1,64]{1,0} reshape(%broadcast.279), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %broadcast.281 = f32[1,64,8]{2,1,0} broadcast(%reshape.280), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %divide.282 = f32[1,64,8]{2,1,0} divide(%exponential.272, %broadcast.281), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=113}
+  %reduce.287 = f32[1,64]{1,0} reduce(%divide.282, %constant.40), dimensions={2}, to_apply=%region_8.286, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=114}
+  %reshape.288 = f32[1,64,1]{2,1,0} reshape(%reduce.287), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=114}
+  %broadcast.289 = f32[1,64,1]{2,1,0} broadcast(%reshape.288), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=114}
+  %reshape.290 = f32[1,64]{1,0} reshape(%broadcast.289), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=114}
+  %broadcast.291 = f32[1,64,8]{2,1,0} broadcast(%reshape.290), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=114}
+  %divide.292 = f32[1,64,8]{2,1,0} divide(%divide.282, %broadcast.291), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=114}
+  %slice.361 = f32[1,64,1]{2,1,0} slice(%divide.292), slice={[0:1], [0:64], [0:1]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.376 = f32[1,64,1]{2,1,0} broadcast(%slice.361), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %reshape.377 = f32[1,64]{1,0} reshape(%broadcast.376), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.378 = f32[1,64,2048]{2,1,0} broadcast(%reshape.377), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %Arg_3.4 = f32[128,2048,768]{2,1,0} parameter(3), metadata={op_name="params[\'exp_gate_w\']"}
+  %get-tuple-element.260 = s32[1,64,8]{2,1,0} get-tuple-element(%topk.258), index=1, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/top_k" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=112}
+  %slice.293 = s32[1,64,1]{2,1,0} slice(%get-tuple-element.260), slice={[0:1], [0:64], [0:1]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %reshape.294 = s32[1,64]{1,0} reshape(%slice.293), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %call.329 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_3.4, %reshape.294), to_apply=%_take.328
+  %dot.362 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.329), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=86}
+  %call.373 = f32[1,64,768]{2,1,0} call(%dot.362), to_apply=%silu.372
+  %Arg_4.5 = f32[128,2048,768]{2,1,0} parameter(4), metadata={op_name="params[\'exp_up_w\']"}
+  %call.330 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_4.5, %reshape.294), to_apply=%_take.328
+  %dot.363 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.330), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=87}
+  %multiply.374 = f32[1,64,768]{2,1,0} multiply(%call.373, %dot.363), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %Arg_2.3 = f32[128,768,2048]{2,1,0} parameter(2), metadata={op_name="params[\'exp_down_w\']"}
+  %call.360 = f32[1,64,768,2048]{3,2,1,0} call(%Arg_2.3, %reshape.294), to_apply=%_take_1.359
+  %dot.375 = f32[1,64,2048]{2,1,0} dot(%multiply.374, %call.360), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bte,bteh->bth/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=89}
+  %multiply.379 = f32[1,64,2048]{2,1,0} multiply(%broadcast.378, %dot.375), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.385 = f32[1,64,1]{2,1,0} slice(%divide.292), slice={[0:1], [0:64], [1:2]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.391 = f32[1,64,1]{2,1,0} broadcast(%slice.385), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %reshape.392 = f32[1,64]{1,0} reshape(%broadcast.391), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.393 = f32[1,64,2048]{2,1,0} broadcast(%reshape.392), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.380 = s32[1,64,1]{2,1,0} slice(%get-tuple-element.260), slice={[0:1], [0:64], [1:2]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %reshape.381 = s32[1,64]{1,0} reshape(%slice.380), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %call.382 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_3.4, %reshape.381), to_apply=%_take.328
+  %dot.386 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.382), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=86}
+  %call.388 = f32[1,64,768]{2,1,0} call(%dot.386), to_apply=%silu.372
+  %call.383 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_4.5, %reshape.381), to_apply=%_take.328
+  %dot.387 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.383), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=87}
+  %multiply.389 = f32[1,64,768]{2,1,0} multiply(%call.388, %dot.387), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %call.384 = f32[1,64,768,2048]{3,2,1,0} call(%Arg_2.3, %reshape.381), to_apply=%_take_1.359
+  %dot.390 = f32[1,64,2048]{2,1,0} dot(%multiply.389, %call.384), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bte,bteh->bth/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=89}
+  %multiply.394 = f32[1,64,2048]{2,1,0} multiply(%broadcast.393, %dot.390), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %add.395 = f32[1,64,2048]{2,1,0} add(%multiply.379, %multiply.394), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.401 = f32[1,64,1]{2,1,0} slice(%divide.292), slice={[0:1], [0:64], [2:3]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.407 = f32[1,64,1]{2,1,0} broadcast(%slice.401), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %reshape.408 = f32[1,64]{1,0} reshape(%broadcast.407), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.409 = f32[1,64,2048]{2,1,0} broadcast(%reshape.408), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.396 = s32[1,64,1]{2,1,0} slice(%get-tuple-element.260), slice={[0:1], [0:64], [2:3]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %reshape.397 = s32[1,64]{1,0} reshape(%slice.396), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %call.398 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_3.4, %reshape.397), to_apply=%_take.328
+  %dot.402 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.398), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=86}
+  %call.404 = f32[1,64,768]{2,1,0} call(%dot.402), to_apply=%silu.372
+  %call.399 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_4.5, %reshape.397), to_apply=%_take.328
+  %dot.403 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.399), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=87}
+  %multiply.405 = f32[1,64,768]{2,1,0} multiply(%call.404, %dot.403), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %call.400 = f32[1,64,768,2048]{3,2,1,0} call(%Arg_2.3, %reshape.397), to_apply=%_take_1.359
+  %dot.406 = f32[1,64,2048]{2,1,0} dot(%multiply.405, %call.400), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bte,bteh->bth/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=89}
+  %multiply.410 = f32[1,64,2048]{2,1,0} multiply(%broadcast.409, %dot.406), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %add.411 = f32[1,64,2048]{2,1,0} add(%add.395, %multiply.410), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.417 = f32[1,64,1]{2,1,0} slice(%divide.292), slice={[0:1], [0:64], [3:4]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.423 = f32[1,64,1]{2,1,0} broadcast(%slice.417), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %reshape.424 = f32[1,64]{1,0} reshape(%broadcast.423), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.425 = f32[1,64,2048]{2,1,0} broadcast(%reshape.424), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.412 = s32[1,64,1]{2,1,0} slice(%get-tuple-element.260), slice={[0:1], [0:64], [3:4]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %reshape.413 = s32[1,64]{1,0} reshape(%slice.412), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %call.414 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_3.4, %reshape.413), to_apply=%_take.328
+  %dot.418 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.414), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=86}
+  %call.420 = f32[1,64,768]{2,1,0} call(%dot.418), to_apply=%silu.372
+  %call.415 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_4.5, %reshape.413), to_apply=%_take.328
+  %dot.419 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.415), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=87}
+  %multiply.421 = f32[1,64,768]{2,1,0} multiply(%call.420, %dot.419), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %call.416 = f32[1,64,768,2048]{3,2,1,0} call(%Arg_2.3, %reshape.413), to_apply=%_take_1.359
+  %dot.422 = f32[1,64,2048]{2,1,0} dot(%multiply.421, %call.416), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bte,bteh->bth/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=89}
+  %multiply.426 = f32[1,64,2048]{2,1,0} multiply(%broadcast.425, %dot.422), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %add.427 = f32[1,64,2048]{2,1,0} add(%add.411, %multiply.426), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.433 = f32[1,64,1]{2,1,0} slice(%divide.292), slice={[0:1], [0:64], [4:5]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.439 = f32[1,64,1]{2,1,0} broadcast(%slice.433), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %reshape.440 = f32[1,64]{1,0} reshape(%broadcast.439), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.441 = f32[1,64,2048]{2,1,0} broadcast(%reshape.440), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.428 = s32[1,64,1]{2,1,0} slice(%get-tuple-element.260), slice={[0:1], [0:64], [4:5]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %reshape.429 = s32[1,64]{1,0} reshape(%slice.428), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %call.430 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_3.4, %reshape.429), to_apply=%_take.328
+  %dot.434 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.430), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=86}
+  %call.436 = f32[1,64,768]{2,1,0} call(%dot.434), to_apply=%silu.372
+  %call.431 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_4.5, %reshape.429), to_apply=%_take.328
+  %dot.435 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.431), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=87}
+  %multiply.437 = f32[1,64,768]{2,1,0} multiply(%call.436, %dot.435), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %call.432 = f32[1,64,768,2048]{3,2,1,0} call(%Arg_2.3, %reshape.429), to_apply=%_take_1.359
+  %dot.438 = f32[1,64,2048]{2,1,0} dot(%multiply.437, %call.432), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bte,bteh->bth/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=89}
+  %multiply.442 = f32[1,64,2048]{2,1,0} multiply(%broadcast.441, %dot.438), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %add.443 = f32[1,64,2048]{2,1,0} add(%add.427, %multiply.442), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.449 = f32[1,64,1]{2,1,0} slice(%divide.292), slice={[0:1], [0:64], [5:6]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.455 = f32[1,64,1]{2,1,0} broadcast(%slice.449), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %reshape.456 = f32[1,64]{1,0} reshape(%broadcast.455), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.457 = f32[1,64,2048]{2,1,0} broadcast(%reshape.456), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.444 = s32[1,64,1]{2,1,0} slice(%get-tuple-element.260), slice={[0:1], [0:64], [5:6]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %reshape.445 = s32[1,64]{1,0} reshape(%slice.444), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %call.446 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_3.4, %reshape.445), to_apply=%_take.328
+  %dot.450 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.446), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=86}
+  %call.452 = f32[1,64,768]{2,1,0} call(%dot.450), to_apply=%silu.372
+  %call.447 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_4.5, %reshape.445), to_apply=%_take.328
+  %dot.451 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.447), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=87}
+  %multiply.453 = f32[1,64,768]{2,1,0} multiply(%call.452, %dot.451), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %call.448 = f32[1,64,768,2048]{3,2,1,0} call(%Arg_2.3, %reshape.445), to_apply=%_take_1.359
+  %dot.454 = f32[1,64,2048]{2,1,0} dot(%multiply.453, %call.448), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bte,bteh->bth/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=89}
+  %multiply.458 = f32[1,64,2048]{2,1,0} multiply(%broadcast.457, %dot.454), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %add.459 = f32[1,64,2048]{2,1,0} add(%add.443, %multiply.458), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.465 = f32[1,64,1]{2,1,0} slice(%divide.292), slice={[0:1], [0:64], [6:7]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.471 = f32[1,64,1]{2,1,0} broadcast(%slice.465), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %reshape.472 = f32[1,64]{1,0} reshape(%broadcast.471), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.473 = f32[1,64,2048]{2,1,0} broadcast(%reshape.472), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.460 = s32[1,64,1]{2,1,0} slice(%get-tuple-element.260), slice={[0:1], [0:64], [6:7]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %reshape.461 = s32[1,64]{1,0} reshape(%slice.460), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %call.462 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_3.4, %reshape.461), to_apply=%_take.328
+  %dot.466 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.462), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=86}
+  %call.468 = f32[1,64,768]{2,1,0} call(%dot.466), to_apply=%silu.372
+  %call.463 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_4.5, %reshape.461), to_apply=%_take.328
+  %dot.467 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.463), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=87}
+  %multiply.469 = f32[1,64,768]{2,1,0} multiply(%call.468, %dot.467), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %call.464 = f32[1,64,768,2048]{3,2,1,0} call(%Arg_2.3, %reshape.461), to_apply=%_take_1.359
+  %dot.470 = f32[1,64,2048]{2,1,0} dot(%multiply.469, %call.464), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bte,bteh->bth/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=89}
+  %multiply.474 = f32[1,64,2048]{2,1,0} multiply(%broadcast.473, %dot.470), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %add.475 = f32[1,64,2048]{2,1,0} add(%add.459, %multiply.474), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.481 = f32[1,64,1]{2,1,0} slice(%divide.292), slice={[0:1], [0:64], [7:8]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/gather" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.487 = f32[1,64,1]{2,1,0} broadcast(%slice.481), dimensions={0,1,2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %reshape.488 = f32[1,64]{1,0} reshape(%broadcast.487), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %broadcast.489 = f32[1,64,2048]{2,1,0} broadcast(%reshape.488), dimensions={0,1}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %slice.476 = s32[1,64,1]{2,1,0} slice(%get-tuple-element.260), slice={[0:1], [0:64], [7:8]}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %reshape.477 = s32[1,64]{1,0} reshape(%slice.476), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=118}
+  %call.478 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_3.4, %reshape.477), to_apply=%_take.328
+  %dot.482 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.478), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=86}
+  %call.484 = f32[1,64,768]{2,1,0} call(%dot.482), to_apply=%silu.372
+  %call.479 = f32[1,64,2048,768]{3,2,1,0} call(%Arg_4.5, %reshape.477), to_apply=%_take.328
+  %dot.483 = f32[1,64,768]{2,1,0} dot(%multiply.256, %call.479), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bth,bthe->bte/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=87}
+  %multiply.485 = f32[1,64,768]{2,1,0} multiply(%call.484, %dot.483), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=88}
+  %call.480 = f32[1,64,768,2048]{3,2,1,0} call(%Arg_2.3, %reshape.477), to_apply=%_take_1.359
+  %dot.486 = f32[1,64,2048]{2,1,0} dot(%multiply.485, %call.480), lhs_batch_dims={0,1}, lhs_contracting_dims={2}, rhs_batch_dims={0,1}, rhs_contracting_dims={2}, metadata={op_name="jit(qwen3_moe_layer)/jit(main)/bte,bteh->bth/dot_general" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=89}
+  %multiply.490 = f32[1,64,2048]{2,1,0} multiply(%broadcast.489, %dot.486), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  %add.491 = f32[1,64,2048]{2,1,0} add(%add.475, %multiply.490), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=122}
+  ROOT %add.492 = f32[1,64,2048]{2,1,0} add(%add.237, %add.491), metadata={op_name="jit(qwen3_moe_layer)/jit(main)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=123}
+}
+

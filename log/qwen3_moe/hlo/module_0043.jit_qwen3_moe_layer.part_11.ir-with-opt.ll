@@ -1,0 +1,504 @@
+; ModuleID = '__compute_module_part_11'
+source_filename = "__compute_module"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+@subtract_exponential_fusion.1.clone_parallel_bounds = private unnamed_addr constant [4 x [2 x [2 x i64]]] [[2 x [2 x i64]] [[2 x i64] [i64 0, i64 1], [2 x i64] [i64 0, i64 8]], [2 x [2 x i64]] [[2 x i64] [i64 0, i64 1], [2 x i64] [i64 8, i64 16]], [2 x [2 x i64]] [[2 x i64] [i64 0, i64 1], [2 x i64] [i64 16, i64 24]], [2 x [2 x i64]] [[2 x i64] [i64 0, i64 1], [2 x i64] [i64 24, i64 32]]]
+@multiply_bitcast_fusion.3.clone_parallel_bounds = private unnamed_addr constant [2 x [1 x [2 x i64]]] [[1 x [2 x i64]] [[2 x i64] [i64 0, i64 32]], [1 x [2 x i64]] [[2 x i64] [i64 32, i64 64]]]
+
+; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none) uwtable
+define noalias noundef ptr @subtract_exponential_fusion.1.clone(ptr readonly captures(none) %0) local_unnamed_addr #0 {
+  %workgroup_id_gep = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %workgroup_id = load ptr, ptr %workgroup_id_gep, align 8
+  %workgroup_id_x = load i64, ptr %workgroup_id, align 4
+  %args_gep = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %args = load ptr, ptr %args_gep, align 8
+  %arg0 = load ptr, ptr %args, align 8, !invariant.load !1, !dereferenceable !2, !align !3
+  %arg1_gep = getelementptr i8, ptr %args, i64 16
+  %arg1 = load ptr, ptr %arg1_gep, align 8, !invariant.load !1, !dereferenceable !4, !align !3
+  %arg2_gep = getelementptr i8, ptr %args, i64 32
+  %arg2 = load ptr, ptr %arg2_gep, align 8, !invariant.load !1, !dereferenceable !4, !align !3
+  %lo_dim_1_gep = getelementptr inbounds [4 x [2 x [2 x i64]]], ptr @subtract_exponential_fusion.1.clone_parallel_bounds, i64 0, i64 %workgroup_id_x, i64 1, i64 0
+  %up_dim_1_gep = getelementptr inbounds [4 x [2 x [2 x i64]]], ptr @subtract_exponential_fusion.1.clone_parallel_bounds, i64 0, i64 %workgroup_id_x, i64 1, i64 1
+  %lo_dim_1 = load i64, ptr %lo_dim_1_gep, align 16
+  %up_dim_1 = load i64, ptr %up_dim_1_gep, align 8
+  %.not15 = icmp ult i64 %lo_dim_1, %up_dim_1
+  br i1 %.not15, label %subtract_exponential_fusion.1.clone.loop_header.dim.2.preheader.us, label %return
+
+subtract_exponential_fusion.1.clone.loop_exit.dim.2.us: ; preds = %vector.ph
+  %invar.inc5.us = add nuw nsw i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, 1
+  %exitcond9.not = icmp eq i64 %invar.inc5.us, %up_dim_1
+  br i1 %exitcond9.not, label %return, label %subtract_exponential_fusion.1.clone.loop_header.dim.2.preheader.us, !llvm.loop !5
+
+vector.ph:                                        ; preds = %vector.ph, %subtract_exponential_fusion.1.clone.loop_header.dim.2.preheader.us
+  %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us = phi i64 [ 0, %subtract_exponential_fusion.1.clone.loop_header.dim.2.preheader.us ], [ %invar.inc6.us, %vector.ph ]
+  %2 = getelementptr inbounds [1 x [32 x [64 x float]]], ptr %arg0, i64 0, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us
+  %3 = load float, ptr %2, align 4, !invariant.load !1, !noalias !7
+  %broadcast.splatinsert10 = insertelement <8 x float> poison, float %3, i64 0
+  %broadcast.splat11 = shufflevector <8 x float> %broadcast.splatinsert10, <8 x float> poison, <8 x i32> zeroinitializer
+  %broadcast.splatinsert = insertelement <8 x i64> poison, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 0
+  %broadcast.splat = shufflevector <8 x i64> %broadcast.splatinsert, <8 x i64> poison, <8 x i32> zeroinitializer
+  %4 = icmp samesign ult <8 x i64> %broadcast.splat, <i64 0, i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7>
+  %5 = getelementptr inbounds [32 x [64 x [64 x float]]], ptr %arg1, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 0
+  %wide.load = load <8 x float>, ptr %5, align 64, !invariant.load !1, !noalias !7
+  %6 = fmul <8 x float> %wide.load, splat (float 1.250000e-01)
+  %7 = select <8 x i1> %4, <8 x float> splat (float -1.000000e+10), <8 x float> %6
+  %8 = fsub <8 x float> %7, %broadcast.splat11
+  %9 = fcmp uge <8 x float> %8, splat (float 0xC055F33340000000)
+  %10 = select <8 x i1> %9, <8 x float> %8, <8 x float> splat (float 0xC055F33340000000)
+  %11 = fcmp ule <8 x float> %10, splat (float 0x4056333340000000)
+  %12 = select <8 x i1> %11, <8 x float> %10, <8 x float> splat (float 0x4056333340000000)
+  %exp_f32.i126 = fmul <8 x float> %12, splat (float 0x3FF7154760000000)
+  %exp_f321.i127 = fadd <8 x float> splat (float 5.000000e-01), %exp_f32.i126
+  %13 = call <8 x float> @llvm.floor.v8f32(<8 x float> %exp_f321.i127)
+  %14 = fcmp uge <8 x float> %13, splat (float -1.270000e+02)
+  %15 = select <8 x i1> %14, <8 x float> %13, <8 x float> splat (float -1.270000e+02)
+  %16 = fcmp ule <8 x float> %15, splat (float 1.270000e+02)
+  %17 = select <8 x i1> %16, <8 x float> %15, <8 x float> splat (float 1.270000e+02)
+  %exp_f322.i128 = fmul <8 x float> splat (float 0x3FE6300000000000), %17
+  %18 = fsub <8 x float> %12, %exp_f322.i128
+  %exp_f323.i129 = fmul <8 x float> splat (float 0xBF2BD01060000000), %17
+  %19 = fsub <8 x float> %18, %exp_f323.i129
+  %exp_f324.i130 = fmul <8 x float> %19, splat (float 0x3F2A0D2CE0000000)
+  %exp_f325.i131 = fadd <8 x float> splat (float 0x3F56E879C0000000), %exp_f324.i130
+  %exp_f326.i132 = fmul <8 x float> %exp_f325.i131, %19
+  %exp_f327.i133 = fadd <8 x float> splat (float 0x3F81112100000000), %exp_f326.i132
+  %exp_f328.i134 = fmul <8 x float> %exp_f327.i133, %19
+  %exp_f329.i135 = fadd <8 x float> splat (float 0x3FA5553820000000), %exp_f328.i134
+  %exp_f3210.i136 = fmul <8 x float> %exp_f329.i135, %19
+  %exp_f3211.i137 = fadd <8 x float> splat (float 0x3FC5555540000000), %exp_f3210.i136
+  %exp_f3212.i138 = fmul <8 x float> %exp_f3211.i137, %19
+  %exp_f3213.i139 = fadd <8 x float> splat (float 5.000000e-01), %exp_f3212.i138
+  %exp_f3214.i140 = fmul <8 x float> %19, %19
+  %exp_f3215.i141 = fmul <8 x float> %exp_f3213.i139, %exp_f3214.i140
+  %exp_f3216.i142 = fadd <8 x float> %19, %exp_f3215.i141
+  %exp_f3217.i143 = fadd <8 x float> splat (float 1.000000e+00), %exp_f3216.i142
+  %20 = fptosi <8 x float> %17 to <8 x i32>
+  %21 = add <8 x i32> %20, splat (i32 127)
+  %22 = shl <8 x i32> %21, splat (i32 23)
+  %23 = bitcast <8 x i32> %22 to <8 x float>
+  %exp_f3218.i144 = fmul <8 x float> %exp_f3217.i143, %23
+  %24 = getelementptr inbounds [1 x [32 x [64 x [64 x float]]]], ptr %arg2, i64 0, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 0
+  store <8 x float> %exp_f3218.i144, ptr %24, align 64, !alias.scope !7
+  %25 = icmp samesign ult <8 x i64> %broadcast.splat, <i64 8, i64 9, i64 10, i64 11, i64 12, i64 13, i64 14, i64 15>
+  %26 = getelementptr inbounds [32 x [64 x [64 x float]]], ptr %arg1, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 8
+  %wide.load.1 = load <8 x float>, ptr %26, align 32, !invariant.load !1, !noalias !7
+  %27 = fmul <8 x float> %wide.load.1, splat (float 1.250000e-01)
+  %28 = select <8 x i1> %25, <8 x float> splat (float -1.000000e+10), <8 x float> %27
+  %29 = fsub <8 x float> %28, %broadcast.splat11
+  %30 = fcmp uge <8 x float> %29, splat (float 0xC055F33340000000)
+  %31 = select <8 x i1> %30, <8 x float> %29, <8 x float> splat (float 0xC055F33340000000)
+  %32 = fcmp ule <8 x float> %31, splat (float 0x4056333340000000)
+  %33 = select <8 x i1> %32, <8 x float> %31, <8 x float> splat (float 0x4056333340000000)
+  %exp_f32.i107 = fmul <8 x float> %33, splat (float 0x3FF7154760000000)
+  %exp_f321.i108 = fadd <8 x float> splat (float 5.000000e-01), %exp_f32.i107
+  %34 = call <8 x float> @llvm.floor.v8f32(<8 x float> %exp_f321.i108)
+  %35 = fcmp uge <8 x float> %34, splat (float -1.270000e+02)
+  %36 = select <8 x i1> %35, <8 x float> %34, <8 x float> splat (float -1.270000e+02)
+  %37 = fcmp ule <8 x float> %36, splat (float 1.270000e+02)
+  %38 = select <8 x i1> %37, <8 x float> %36, <8 x float> splat (float 1.270000e+02)
+  %exp_f322.i109 = fmul <8 x float> splat (float 0x3FE6300000000000), %38
+  %39 = fsub <8 x float> %33, %exp_f322.i109
+  %exp_f323.i110 = fmul <8 x float> splat (float 0xBF2BD01060000000), %38
+  %40 = fsub <8 x float> %39, %exp_f323.i110
+  %exp_f324.i111 = fmul <8 x float> %40, splat (float 0x3F2A0D2CE0000000)
+  %exp_f325.i112 = fadd <8 x float> splat (float 0x3F56E879C0000000), %exp_f324.i111
+  %exp_f326.i113 = fmul <8 x float> %exp_f325.i112, %40
+  %exp_f327.i114 = fadd <8 x float> splat (float 0x3F81112100000000), %exp_f326.i113
+  %exp_f328.i115 = fmul <8 x float> %exp_f327.i114, %40
+  %exp_f329.i116 = fadd <8 x float> splat (float 0x3FA5553820000000), %exp_f328.i115
+  %exp_f3210.i117 = fmul <8 x float> %exp_f329.i116, %40
+  %exp_f3211.i118 = fadd <8 x float> splat (float 0x3FC5555540000000), %exp_f3210.i117
+  %exp_f3212.i119 = fmul <8 x float> %exp_f3211.i118, %40
+  %exp_f3213.i120 = fadd <8 x float> splat (float 5.000000e-01), %exp_f3212.i119
+  %exp_f3214.i121 = fmul <8 x float> %40, %40
+  %exp_f3215.i122 = fmul <8 x float> %exp_f3213.i120, %exp_f3214.i121
+  %exp_f3216.i123 = fadd <8 x float> %40, %exp_f3215.i122
+  %exp_f3217.i124 = fadd <8 x float> splat (float 1.000000e+00), %exp_f3216.i123
+  %41 = fptosi <8 x float> %38 to <8 x i32>
+  %42 = add <8 x i32> %41, splat (i32 127)
+  %43 = shl <8 x i32> %42, splat (i32 23)
+  %44 = bitcast <8 x i32> %43 to <8 x float>
+  %exp_f3218.i125 = fmul <8 x float> %exp_f3217.i124, %44
+  %45 = getelementptr inbounds [1 x [32 x [64 x [64 x float]]]], ptr %arg2, i64 0, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 8
+  store <8 x float> %exp_f3218.i125, ptr %45, align 32, !alias.scope !7
+  %46 = icmp samesign ult <8 x i64> %broadcast.splat, <i64 16, i64 17, i64 18, i64 19, i64 20, i64 21, i64 22, i64 23>
+  %47 = getelementptr inbounds [32 x [64 x [64 x float]]], ptr %arg1, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 16
+  %wide.load.2 = load <8 x float>, ptr %47, align 64, !invariant.load !1, !noalias !7
+  %48 = fmul <8 x float> %wide.load.2, splat (float 1.250000e-01)
+  %49 = select <8 x i1> %46, <8 x float> splat (float -1.000000e+10), <8 x float> %48
+  %50 = fsub <8 x float> %49, %broadcast.splat11
+  %51 = fcmp uge <8 x float> %50, splat (float 0xC055F33340000000)
+  %52 = select <8 x i1> %51, <8 x float> %50, <8 x float> splat (float 0xC055F33340000000)
+  %53 = fcmp ule <8 x float> %52, splat (float 0x4056333340000000)
+  %54 = select <8 x i1> %53, <8 x float> %52, <8 x float> splat (float 0x4056333340000000)
+  %exp_f32.i88 = fmul <8 x float> %54, splat (float 0x3FF7154760000000)
+  %exp_f321.i89 = fadd <8 x float> splat (float 5.000000e-01), %exp_f32.i88
+  %55 = call <8 x float> @llvm.floor.v8f32(<8 x float> %exp_f321.i89)
+  %56 = fcmp uge <8 x float> %55, splat (float -1.270000e+02)
+  %57 = select <8 x i1> %56, <8 x float> %55, <8 x float> splat (float -1.270000e+02)
+  %58 = fcmp ule <8 x float> %57, splat (float 1.270000e+02)
+  %59 = select <8 x i1> %58, <8 x float> %57, <8 x float> splat (float 1.270000e+02)
+  %exp_f322.i90 = fmul <8 x float> splat (float 0x3FE6300000000000), %59
+  %60 = fsub <8 x float> %54, %exp_f322.i90
+  %exp_f323.i91 = fmul <8 x float> splat (float 0xBF2BD01060000000), %59
+  %61 = fsub <8 x float> %60, %exp_f323.i91
+  %exp_f324.i92 = fmul <8 x float> %61, splat (float 0x3F2A0D2CE0000000)
+  %exp_f325.i93 = fadd <8 x float> splat (float 0x3F56E879C0000000), %exp_f324.i92
+  %exp_f326.i94 = fmul <8 x float> %exp_f325.i93, %61
+  %exp_f327.i95 = fadd <8 x float> splat (float 0x3F81112100000000), %exp_f326.i94
+  %exp_f328.i96 = fmul <8 x float> %exp_f327.i95, %61
+  %exp_f329.i97 = fadd <8 x float> splat (float 0x3FA5553820000000), %exp_f328.i96
+  %exp_f3210.i98 = fmul <8 x float> %exp_f329.i97, %61
+  %exp_f3211.i99 = fadd <8 x float> splat (float 0x3FC5555540000000), %exp_f3210.i98
+  %exp_f3212.i100 = fmul <8 x float> %exp_f3211.i99, %61
+  %exp_f3213.i101 = fadd <8 x float> splat (float 5.000000e-01), %exp_f3212.i100
+  %exp_f3214.i102 = fmul <8 x float> %61, %61
+  %exp_f3215.i103 = fmul <8 x float> %exp_f3213.i101, %exp_f3214.i102
+  %exp_f3216.i104 = fadd <8 x float> %61, %exp_f3215.i103
+  %exp_f3217.i105 = fadd <8 x float> splat (float 1.000000e+00), %exp_f3216.i104
+  %62 = fptosi <8 x float> %59 to <8 x i32>
+  %63 = add <8 x i32> %62, splat (i32 127)
+  %64 = shl <8 x i32> %63, splat (i32 23)
+  %65 = bitcast <8 x i32> %64 to <8 x float>
+  %exp_f3218.i106 = fmul <8 x float> %exp_f3217.i105, %65
+  %66 = getelementptr inbounds [1 x [32 x [64 x [64 x float]]]], ptr %arg2, i64 0, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 16
+  store <8 x float> %exp_f3218.i106, ptr %66, align 64, !alias.scope !7
+  %67 = icmp samesign ult <8 x i64> %broadcast.splat, <i64 24, i64 25, i64 26, i64 27, i64 28, i64 29, i64 30, i64 31>
+  %68 = getelementptr inbounds [32 x [64 x [64 x float]]], ptr %arg1, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 24
+  %wide.load.3 = load <8 x float>, ptr %68, align 32, !invariant.load !1, !noalias !7
+  %69 = fmul <8 x float> %wide.load.3, splat (float 1.250000e-01)
+  %70 = select <8 x i1> %67, <8 x float> splat (float -1.000000e+10), <8 x float> %69
+  %71 = fsub <8 x float> %70, %broadcast.splat11
+  %72 = fcmp uge <8 x float> %71, splat (float 0xC055F33340000000)
+  %73 = select <8 x i1> %72, <8 x float> %71, <8 x float> splat (float 0xC055F33340000000)
+  %74 = fcmp ule <8 x float> %73, splat (float 0x4056333340000000)
+  %75 = select <8 x i1> %74, <8 x float> %73, <8 x float> splat (float 0x4056333340000000)
+  %exp_f32.i69 = fmul <8 x float> %75, splat (float 0x3FF7154760000000)
+  %exp_f321.i70 = fadd <8 x float> splat (float 5.000000e-01), %exp_f32.i69
+  %76 = call <8 x float> @llvm.floor.v8f32(<8 x float> %exp_f321.i70)
+  %77 = fcmp uge <8 x float> %76, splat (float -1.270000e+02)
+  %78 = select <8 x i1> %77, <8 x float> %76, <8 x float> splat (float -1.270000e+02)
+  %79 = fcmp ule <8 x float> %78, splat (float 1.270000e+02)
+  %80 = select <8 x i1> %79, <8 x float> %78, <8 x float> splat (float 1.270000e+02)
+  %exp_f322.i71 = fmul <8 x float> splat (float 0x3FE6300000000000), %80
+  %81 = fsub <8 x float> %75, %exp_f322.i71
+  %exp_f323.i72 = fmul <8 x float> splat (float 0xBF2BD01060000000), %80
+  %82 = fsub <8 x float> %81, %exp_f323.i72
+  %exp_f324.i73 = fmul <8 x float> %82, splat (float 0x3F2A0D2CE0000000)
+  %exp_f325.i74 = fadd <8 x float> splat (float 0x3F56E879C0000000), %exp_f324.i73
+  %exp_f326.i75 = fmul <8 x float> %exp_f325.i74, %82
+  %exp_f327.i76 = fadd <8 x float> splat (float 0x3F81112100000000), %exp_f326.i75
+  %exp_f328.i77 = fmul <8 x float> %exp_f327.i76, %82
+  %exp_f329.i78 = fadd <8 x float> splat (float 0x3FA5553820000000), %exp_f328.i77
+  %exp_f3210.i79 = fmul <8 x float> %exp_f329.i78, %82
+  %exp_f3211.i80 = fadd <8 x float> splat (float 0x3FC5555540000000), %exp_f3210.i79
+  %exp_f3212.i81 = fmul <8 x float> %exp_f3211.i80, %82
+  %exp_f3213.i82 = fadd <8 x float> splat (float 5.000000e-01), %exp_f3212.i81
+  %exp_f3214.i83 = fmul <8 x float> %82, %82
+  %exp_f3215.i84 = fmul <8 x float> %exp_f3213.i82, %exp_f3214.i83
+  %exp_f3216.i85 = fadd <8 x float> %82, %exp_f3215.i84
+  %exp_f3217.i86 = fadd <8 x float> splat (float 1.000000e+00), %exp_f3216.i85
+  %83 = fptosi <8 x float> %80 to <8 x i32>
+  %84 = add <8 x i32> %83, splat (i32 127)
+  %85 = shl <8 x i32> %84, splat (i32 23)
+  %86 = bitcast <8 x i32> %85 to <8 x float>
+  %exp_f3218.i87 = fmul <8 x float> %exp_f3217.i86, %86
+  %87 = getelementptr inbounds [1 x [32 x [64 x [64 x float]]]], ptr %arg2, i64 0, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 24
+  store <8 x float> %exp_f3218.i87, ptr %87, align 32, !alias.scope !7
+  %88 = icmp samesign ult <8 x i64> %broadcast.splat, <i64 32, i64 33, i64 34, i64 35, i64 36, i64 37, i64 38, i64 39>
+  %89 = getelementptr inbounds [32 x [64 x [64 x float]]], ptr %arg1, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 32
+  %wide.load.4 = load <8 x float>, ptr %89, align 64, !invariant.load !1, !noalias !7
+  %90 = fmul <8 x float> %wide.load.4, splat (float 1.250000e-01)
+  %91 = select <8 x i1> %88, <8 x float> splat (float -1.000000e+10), <8 x float> %90
+  %92 = fsub <8 x float> %91, %broadcast.splat11
+  %93 = fcmp uge <8 x float> %92, splat (float 0xC055F33340000000)
+  %94 = select <8 x i1> %93, <8 x float> %92, <8 x float> splat (float 0xC055F33340000000)
+  %95 = fcmp ule <8 x float> %94, splat (float 0x4056333340000000)
+  %96 = select <8 x i1> %95, <8 x float> %94, <8 x float> splat (float 0x4056333340000000)
+  %exp_f32.i50 = fmul <8 x float> %96, splat (float 0x3FF7154760000000)
+  %exp_f321.i51 = fadd <8 x float> splat (float 5.000000e-01), %exp_f32.i50
+  %97 = call <8 x float> @llvm.floor.v8f32(<8 x float> %exp_f321.i51)
+  %98 = fcmp uge <8 x float> %97, splat (float -1.270000e+02)
+  %99 = select <8 x i1> %98, <8 x float> %97, <8 x float> splat (float -1.270000e+02)
+  %100 = fcmp ule <8 x float> %99, splat (float 1.270000e+02)
+  %101 = select <8 x i1> %100, <8 x float> %99, <8 x float> splat (float 1.270000e+02)
+  %exp_f322.i52 = fmul <8 x float> splat (float 0x3FE6300000000000), %101
+  %102 = fsub <8 x float> %96, %exp_f322.i52
+  %exp_f323.i53 = fmul <8 x float> splat (float 0xBF2BD01060000000), %101
+  %103 = fsub <8 x float> %102, %exp_f323.i53
+  %exp_f324.i54 = fmul <8 x float> %103, splat (float 0x3F2A0D2CE0000000)
+  %exp_f325.i55 = fadd <8 x float> splat (float 0x3F56E879C0000000), %exp_f324.i54
+  %exp_f326.i56 = fmul <8 x float> %exp_f325.i55, %103
+  %exp_f327.i57 = fadd <8 x float> splat (float 0x3F81112100000000), %exp_f326.i56
+  %exp_f328.i58 = fmul <8 x float> %exp_f327.i57, %103
+  %exp_f329.i59 = fadd <8 x float> splat (float 0x3FA5553820000000), %exp_f328.i58
+  %exp_f3210.i60 = fmul <8 x float> %exp_f329.i59, %103
+  %exp_f3211.i61 = fadd <8 x float> splat (float 0x3FC5555540000000), %exp_f3210.i60
+  %exp_f3212.i62 = fmul <8 x float> %exp_f3211.i61, %103
+  %exp_f3213.i63 = fadd <8 x float> splat (float 5.000000e-01), %exp_f3212.i62
+  %exp_f3214.i64 = fmul <8 x float> %103, %103
+  %exp_f3215.i65 = fmul <8 x float> %exp_f3213.i63, %exp_f3214.i64
+  %exp_f3216.i66 = fadd <8 x float> %103, %exp_f3215.i65
+  %exp_f3217.i67 = fadd <8 x float> splat (float 1.000000e+00), %exp_f3216.i66
+  %104 = fptosi <8 x float> %101 to <8 x i32>
+  %105 = add <8 x i32> %104, splat (i32 127)
+  %106 = shl <8 x i32> %105, splat (i32 23)
+  %107 = bitcast <8 x i32> %106 to <8 x float>
+  %exp_f3218.i68 = fmul <8 x float> %exp_f3217.i67, %107
+  %108 = getelementptr inbounds [1 x [32 x [64 x [64 x float]]]], ptr %arg2, i64 0, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 32
+  store <8 x float> %exp_f3218.i68, ptr %108, align 64, !alias.scope !7
+  %109 = icmp samesign ult <8 x i64> %broadcast.splat, <i64 40, i64 41, i64 42, i64 43, i64 44, i64 45, i64 46, i64 47>
+  %110 = getelementptr inbounds [32 x [64 x [64 x float]]], ptr %arg1, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 40
+  %wide.load.5 = load <8 x float>, ptr %110, align 32, !invariant.load !1, !noalias !7
+  %111 = fmul <8 x float> %wide.load.5, splat (float 1.250000e-01)
+  %112 = select <8 x i1> %109, <8 x float> splat (float -1.000000e+10), <8 x float> %111
+  %113 = fsub <8 x float> %112, %broadcast.splat11
+  %114 = fcmp uge <8 x float> %113, splat (float 0xC055F33340000000)
+  %115 = select <8 x i1> %114, <8 x float> %113, <8 x float> splat (float 0xC055F33340000000)
+  %116 = fcmp ule <8 x float> %115, splat (float 0x4056333340000000)
+  %117 = select <8 x i1> %116, <8 x float> %115, <8 x float> splat (float 0x4056333340000000)
+  %exp_f32.i31 = fmul <8 x float> %117, splat (float 0x3FF7154760000000)
+  %exp_f321.i32 = fadd <8 x float> splat (float 5.000000e-01), %exp_f32.i31
+  %118 = call <8 x float> @llvm.floor.v8f32(<8 x float> %exp_f321.i32)
+  %119 = fcmp uge <8 x float> %118, splat (float -1.270000e+02)
+  %120 = select <8 x i1> %119, <8 x float> %118, <8 x float> splat (float -1.270000e+02)
+  %121 = fcmp ule <8 x float> %120, splat (float 1.270000e+02)
+  %122 = select <8 x i1> %121, <8 x float> %120, <8 x float> splat (float 1.270000e+02)
+  %exp_f322.i33 = fmul <8 x float> splat (float 0x3FE6300000000000), %122
+  %123 = fsub <8 x float> %117, %exp_f322.i33
+  %exp_f323.i34 = fmul <8 x float> splat (float 0xBF2BD01060000000), %122
+  %124 = fsub <8 x float> %123, %exp_f323.i34
+  %exp_f324.i35 = fmul <8 x float> %124, splat (float 0x3F2A0D2CE0000000)
+  %exp_f325.i36 = fadd <8 x float> splat (float 0x3F56E879C0000000), %exp_f324.i35
+  %exp_f326.i37 = fmul <8 x float> %exp_f325.i36, %124
+  %exp_f327.i38 = fadd <8 x float> splat (float 0x3F81112100000000), %exp_f326.i37
+  %exp_f328.i39 = fmul <8 x float> %exp_f327.i38, %124
+  %exp_f329.i40 = fadd <8 x float> splat (float 0x3FA5553820000000), %exp_f328.i39
+  %exp_f3210.i41 = fmul <8 x float> %exp_f329.i40, %124
+  %exp_f3211.i42 = fadd <8 x float> splat (float 0x3FC5555540000000), %exp_f3210.i41
+  %exp_f3212.i43 = fmul <8 x float> %exp_f3211.i42, %124
+  %exp_f3213.i44 = fadd <8 x float> splat (float 5.000000e-01), %exp_f3212.i43
+  %exp_f3214.i45 = fmul <8 x float> %124, %124
+  %exp_f3215.i46 = fmul <8 x float> %exp_f3213.i44, %exp_f3214.i45
+  %exp_f3216.i47 = fadd <8 x float> %124, %exp_f3215.i46
+  %exp_f3217.i48 = fadd <8 x float> splat (float 1.000000e+00), %exp_f3216.i47
+  %125 = fptosi <8 x float> %122 to <8 x i32>
+  %126 = add <8 x i32> %125, splat (i32 127)
+  %127 = shl <8 x i32> %126, splat (i32 23)
+  %128 = bitcast <8 x i32> %127 to <8 x float>
+  %exp_f3218.i49 = fmul <8 x float> %exp_f3217.i48, %128
+  %129 = getelementptr inbounds [1 x [32 x [64 x [64 x float]]]], ptr %arg2, i64 0, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 40
+  store <8 x float> %exp_f3218.i49, ptr %129, align 32, !alias.scope !7
+  %130 = icmp samesign ult <8 x i64> %broadcast.splat, <i64 48, i64 49, i64 50, i64 51, i64 52, i64 53, i64 54, i64 55>
+  %131 = getelementptr inbounds [32 x [64 x [64 x float]]], ptr %arg1, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 48
+  %wide.load.6 = load <8 x float>, ptr %131, align 64, !invariant.load !1, !noalias !7
+  %132 = fmul <8 x float> %wide.load.6, splat (float 1.250000e-01)
+  %133 = select <8 x i1> %130, <8 x float> splat (float -1.000000e+10), <8 x float> %132
+  %134 = fsub <8 x float> %133, %broadcast.splat11
+  %135 = fcmp uge <8 x float> %134, splat (float 0xC055F33340000000)
+  %136 = select <8 x i1> %135, <8 x float> %134, <8 x float> splat (float 0xC055F33340000000)
+  %137 = fcmp ule <8 x float> %136, splat (float 0x4056333340000000)
+  %138 = select <8 x i1> %137, <8 x float> %136, <8 x float> splat (float 0x4056333340000000)
+  %exp_f32.i12 = fmul <8 x float> %138, splat (float 0x3FF7154760000000)
+  %exp_f321.i13 = fadd <8 x float> splat (float 5.000000e-01), %exp_f32.i12
+  %139 = call <8 x float> @llvm.floor.v8f32(<8 x float> %exp_f321.i13)
+  %140 = fcmp uge <8 x float> %139, splat (float -1.270000e+02)
+  %141 = select <8 x i1> %140, <8 x float> %139, <8 x float> splat (float -1.270000e+02)
+  %142 = fcmp ule <8 x float> %141, splat (float 1.270000e+02)
+  %143 = select <8 x i1> %142, <8 x float> %141, <8 x float> splat (float 1.270000e+02)
+  %exp_f322.i14 = fmul <8 x float> splat (float 0x3FE6300000000000), %143
+  %144 = fsub <8 x float> %138, %exp_f322.i14
+  %exp_f323.i15 = fmul <8 x float> splat (float 0xBF2BD01060000000), %143
+  %145 = fsub <8 x float> %144, %exp_f323.i15
+  %exp_f324.i16 = fmul <8 x float> %145, splat (float 0x3F2A0D2CE0000000)
+  %exp_f325.i17 = fadd <8 x float> splat (float 0x3F56E879C0000000), %exp_f324.i16
+  %exp_f326.i18 = fmul <8 x float> %exp_f325.i17, %145
+  %exp_f327.i19 = fadd <8 x float> splat (float 0x3F81112100000000), %exp_f326.i18
+  %exp_f328.i20 = fmul <8 x float> %exp_f327.i19, %145
+  %exp_f329.i21 = fadd <8 x float> splat (float 0x3FA5553820000000), %exp_f328.i20
+  %exp_f3210.i22 = fmul <8 x float> %exp_f329.i21, %145
+  %exp_f3211.i23 = fadd <8 x float> splat (float 0x3FC5555540000000), %exp_f3210.i22
+  %exp_f3212.i24 = fmul <8 x float> %exp_f3211.i23, %145
+  %exp_f3213.i25 = fadd <8 x float> splat (float 5.000000e-01), %exp_f3212.i24
+  %exp_f3214.i26 = fmul <8 x float> %145, %145
+  %exp_f3215.i27 = fmul <8 x float> %exp_f3213.i25, %exp_f3214.i26
+  %exp_f3216.i28 = fadd <8 x float> %145, %exp_f3215.i27
+  %exp_f3217.i29 = fadd <8 x float> splat (float 1.000000e+00), %exp_f3216.i28
+  %146 = fptosi <8 x float> %143 to <8 x i32>
+  %147 = add <8 x i32> %146, splat (i32 127)
+  %148 = shl <8 x i32> %147, splat (i32 23)
+  %149 = bitcast <8 x i32> %148 to <8 x float>
+  %exp_f3218.i30 = fmul <8 x float> %exp_f3217.i29, %149
+  %150 = getelementptr inbounds [1 x [32 x [64 x [64 x float]]]], ptr %arg2, i64 0, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 48
+  store <8 x float> %exp_f3218.i30, ptr %150, align 64, !alias.scope !7
+  %151 = icmp samesign ult <8 x i64> %broadcast.splat, <i64 56, i64 57, i64 58, i64 59, i64 60, i64 61, i64 62, i64 63>
+  %152 = getelementptr inbounds [32 x [64 x [64 x float]]], ptr %arg1, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 56
+  %wide.load.7 = load <8 x float>, ptr %152, align 32, !invariant.load !1, !noalias !7
+  %153 = fmul <8 x float> %wide.load.7, splat (float 1.250000e-01)
+  %154 = select <8 x i1> %151, <8 x float> splat (float -1.000000e+10), <8 x float> %153
+  %155 = fsub <8 x float> %154, %broadcast.splat11
+  %156 = fcmp uge <8 x float> %155, splat (float 0xC055F33340000000)
+  %157 = select <8 x i1> %156, <8 x float> %155, <8 x float> splat (float 0xC055F33340000000)
+  %158 = fcmp ule <8 x float> %157, splat (float 0x4056333340000000)
+  %159 = select <8 x i1> %158, <8 x float> %157, <8 x float> splat (float 0x4056333340000000)
+  %exp_f32.i = fmul <8 x float> %159, splat (float 0x3FF7154760000000)
+  %exp_f321.i = fadd <8 x float> splat (float 5.000000e-01), %exp_f32.i
+  %160 = call <8 x float> @llvm.floor.v8f32(<8 x float> %exp_f321.i)
+  %161 = fcmp uge <8 x float> %160, splat (float -1.270000e+02)
+  %162 = select <8 x i1> %161, <8 x float> %160, <8 x float> splat (float -1.270000e+02)
+  %163 = fcmp ule <8 x float> %162, splat (float 1.270000e+02)
+  %164 = select <8 x i1> %163, <8 x float> %162, <8 x float> splat (float 1.270000e+02)
+  %exp_f322.i = fmul <8 x float> splat (float 0x3FE6300000000000), %164
+  %165 = fsub <8 x float> %159, %exp_f322.i
+  %exp_f323.i = fmul <8 x float> splat (float 0xBF2BD01060000000), %164
+  %166 = fsub <8 x float> %165, %exp_f323.i
+  %exp_f324.i = fmul <8 x float> %166, splat (float 0x3F2A0D2CE0000000)
+  %exp_f325.i = fadd <8 x float> splat (float 0x3F56E879C0000000), %exp_f324.i
+  %exp_f326.i = fmul <8 x float> %exp_f325.i, %166
+  %exp_f327.i = fadd <8 x float> splat (float 0x3F81112100000000), %exp_f326.i
+  %exp_f328.i = fmul <8 x float> %exp_f327.i, %166
+  %exp_f329.i = fadd <8 x float> splat (float 0x3FA5553820000000), %exp_f328.i
+  %exp_f3210.i = fmul <8 x float> %exp_f329.i, %166
+  %exp_f3211.i = fadd <8 x float> splat (float 0x3FC5555540000000), %exp_f3210.i
+  %exp_f3212.i = fmul <8 x float> %exp_f3211.i, %166
+  %exp_f3213.i = fadd <8 x float> splat (float 5.000000e-01), %exp_f3212.i
+  %exp_f3214.i = fmul <8 x float> %166, %166
+  %exp_f3215.i = fmul <8 x float> %exp_f3213.i, %exp_f3214.i
+  %exp_f3216.i = fadd <8 x float> %166, %exp_f3215.i
+  %exp_f3217.i = fadd <8 x float> splat (float 1.000000e+00), %exp_f3216.i
+  %167 = fptosi <8 x float> %164 to <8 x i32>
+  %168 = add <8 x i32> %167, splat (i32 127)
+  %169 = shl <8 x i32> %168, splat (i32 23)
+  %170 = bitcast <8 x i32> %169 to <8 x float>
+  %exp_f3218.i = fmul <8 x float> %exp_f3217.i, %170
+  %171 = getelementptr inbounds [1 x [32 x [64 x [64 x float]]]], ptr %arg2, i64 0, i64 0, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us, i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, i64 56
+  store <8 x float> %exp_f3218.i, ptr %171, align 32, !alias.scope !7
+  %invar.inc6.us = add nuw nsw i64 %subtract_exponential_fusion.1.clone.invar_address.dim.2.04.us, 1
+  %exitcond8 = icmp eq i64 %invar.inc6.us, 64
+  br i1 %exitcond8, label %subtract_exponential_fusion.1.clone.loop_exit.dim.2.us, label %vector.ph, !llvm.loop !10
+
+subtract_exponential_fusion.1.clone.loop_header.dim.2.preheader.us: ; preds = %1, %subtract_exponential_fusion.1.clone.loop_exit.dim.2.us
+  %subtract_exponential_fusion.1.clone.invar_address.dim.1.06.us = phi i64 [ %invar.inc5.us, %subtract_exponential_fusion.1.clone.loop_exit.dim.2.us ], [ %lo_dim_1, %1 ]
+  br label %vector.ph
+
+return:                                           ; preds = %subtract_exponential_fusion.1.clone.loop_exit.dim.2.us, %1
+  ret ptr null
+}
+
+; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none) uwtable
+define noalias noundef ptr @multiply_bitcast_fusion.3.clone(ptr readonly captures(none) %0) local_unnamed_addr #0 {
+  %workgroup_id_gep = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %workgroup_id = load ptr, ptr %workgroup_id_gep, align 8
+  %workgroup_id_x = load i64, ptr %workgroup_id, align 4
+  %args_gep = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %args = load ptr, ptr %args_gep, align 8
+  %arg0 = load ptr, ptr %args, align 8, !invariant.load !1, !dereferenceable !11, !align !3
+  %arg1_gep = getelementptr i8, ptr %args, i64 16
+  %arg1 = load ptr, ptr %arg1_gep, align 8, !invariant.load !1, !dereferenceable !11, !align !3
+  %arg2_gep = getelementptr i8, ptr %args, i64 32
+  %arg2 = load ptr, ptr %arg2_gep, align 8, !invariant.load !1, !dereferenceable !11, !align !3
+  %lo_dim_0_gep = getelementptr inbounds [2 x [1 x [2 x i64]]], ptr @multiply_bitcast_fusion.3.clone_parallel_bounds, i64 0, i64 %workgroup_id_x, i64 0, i64 0
+  %up_dim_0_gep = getelementptr inbounds [2 x [1 x [2 x i64]]], ptr @multiply_bitcast_fusion.3.clone_parallel_bounds, i64 0, i64 %workgroup_id_x, i64 0, i64 1
+  %lo_dim_0 = load i64, ptr %lo_dim_0_gep, align 16
+  %up_dim_0 = load i64, ptr %up_dim_0_gep, align 8
+  %.not2 = icmp ult i64 %lo_dim_0, %up_dim_0
+  br i1 %.not2, label %vector.ph, label %return
+
+vector.ph:                                        ; preds = %1, %multiply_bitcast_fusion.3.clone.loop_exit.dim.1
+  %multiply_bitcast_fusion.3.clone.invar_address.dim.0.03 = phi i64 [ %invar.inc, %multiply_bitcast_fusion.3.clone.loop_exit.dim.1 ], [ %lo_dim_0, %1 ]
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %2 = getelementptr inbounds [64 x [768 x float]], ptr %arg1, i64 0, i64 %multiply_bitcast_fusion.3.clone.invar_address.dim.0.03, i64 %index
+  %wide.load = load <8 x float>, ptr %2, align 32, !invariant.load !1, !noalias !12
+  %3 = fneg <8 x float> %wide.load
+  %4 = fcmp uge <8 x float> %3, splat (float 0xC055F33340000000)
+  %5 = select <8 x i1> %4, <8 x float> %3, <8 x float> splat (float 0xC055F33340000000)
+  %6 = fcmp ule <8 x float> %5, splat (float 0x4056333340000000)
+  %7 = select <8 x i1> %6, <8 x float> %5, <8 x float> splat (float 0x4056333340000000)
+  %exp_f32.i = fmul <8 x float> %7, splat (float 0x3FF7154760000000)
+  %exp_f321.i = fadd <8 x float> splat (float 5.000000e-01), %exp_f32.i
+  %8 = call <8 x float> @llvm.floor.v8f32(<8 x float> %exp_f321.i)
+  %9 = fcmp uge <8 x float> %8, splat (float -1.270000e+02)
+  %10 = select <8 x i1> %9, <8 x float> %8, <8 x float> splat (float -1.270000e+02)
+  %11 = fcmp ule <8 x float> %10, splat (float 1.270000e+02)
+  %12 = select <8 x i1> %11, <8 x float> %10, <8 x float> splat (float 1.270000e+02)
+  %exp_f322.i = fmul <8 x float> splat (float 0x3FE6300000000000), %12
+  %13 = fsub <8 x float> %7, %exp_f322.i
+  %exp_f323.i = fmul <8 x float> splat (float 0xBF2BD01060000000), %12
+  %14 = fsub <8 x float> %13, %exp_f323.i
+  %exp_f324.i = fmul <8 x float> %14, splat (float 0x3F2A0D2CE0000000)
+  %exp_f325.i = fadd <8 x float> splat (float 0x3F56E879C0000000), %exp_f324.i
+  %exp_f326.i = fmul <8 x float> %exp_f325.i, %14
+  %exp_f327.i = fadd <8 x float> splat (float 0x3F81112100000000), %exp_f326.i
+  %exp_f328.i = fmul <8 x float> %exp_f327.i, %14
+  %exp_f329.i = fadd <8 x float> splat (float 0x3FA5553820000000), %exp_f328.i
+  %exp_f3210.i = fmul <8 x float> %exp_f329.i, %14
+  %exp_f3211.i = fadd <8 x float> splat (float 0x3FC5555540000000), %exp_f3210.i
+  %exp_f3212.i = fmul <8 x float> %exp_f3211.i, %14
+  %exp_f3213.i = fadd <8 x float> splat (float 5.000000e-01), %exp_f3212.i
+  %exp_f3214.i = fmul <8 x float> %14, %14
+  %exp_f3215.i = fmul <8 x float> %exp_f3213.i, %exp_f3214.i
+  %exp_f3216.i = fadd <8 x float> %14, %exp_f3215.i
+  %exp_f3217.i = fadd <8 x float> splat (float 1.000000e+00), %exp_f3216.i
+  %15 = fptosi <8 x float> %12 to <8 x i32>
+  %16 = add <8 x i32> %15, splat (i32 127)
+  %17 = shl <8 x i32> %16, splat (i32 23)
+  %18 = bitcast <8 x i32> %17 to <8 x float>
+  %exp_f3218.i = fmul <8 x float> %exp_f3217.i, %18
+  %19 = fadd <8 x float> %exp_f3218.i, splat (float 1.000000e+00)
+  %20 = fdiv <8 x float> splat (float 1.000000e+00), %19
+  %21 = fmul <8 x float> %wide.load, %20
+  %22 = getelementptr inbounds [64 x [768 x float]], ptr %arg0, i64 0, i64 %multiply_bitcast_fusion.3.clone.invar_address.dim.0.03, i64 %index
+  %wide.load5 = load <8 x float>, ptr %22, align 32, !invariant.load !1, !noalias !12
+  %23 = fmul <8 x float> %wide.load5, %21
+  %24 = getelementptr inbounds [64 x [768 x float]], ptr %arg2, i64 0, i64 %multiply_bitcast_fusion.3.clone.invar_address.dim.0.03, i64 %index
+  store <8 x float> %23, ptr %24, align 32, !alias.scope !12
+  %index.next = add nuw i64 %index, 8
+  %25 = icmp eq i64 %index.next, 768
+  br i1 %25, label %multiply_bitcast_fusion.3.clone.loop_exit.dim.1, label %vector.body, !llvm.loop !15
+
+multiply_bitcast_fusion.3.clone.loop_exit.dim.1:  ; preds = %vector.body
+  %invar.inc = add nuw nsw i64 %multiply_bitcast_fusion.3.clone.invar_address.dim.0.03, 1
+  %exitcond4.not = icmp eq i64 %invar.inc, %up_dim_0
+  br i1 %exitcond4.not, label %return, label %vector.ph, !llvm.loop !18
+
+return:                                           ; preds = %multiply_bitcast_fusion.3.clone.loop_exit.dim.1, %1
+  ret ptr null
+}
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare <4 x float> @llvm.floor.v4f32(<4 x float>) #1
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare <8 x float> @llvm.floor.v8f32(<8 x float>) #1
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare <16 x float> @llvm.floor.v16f32(<16 x float>) #1
+
+attributes #0 = { nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none) uwtable "frame-pointer"="all" "prefer-vector-width"="256" }
+attributes #1 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+
+!llvm.module.flags = !{!0}
+
+!0 = !{i32 1, !"xla_dylib_index", i64 11}
+!1 = !{}
+!2 = !{i64 8192}
+!3 = !{i64 64}
+!4 = !{i64 524288}
+!5 = distinct !{!5, !6}
+!6 = !{!"llvm.loop.unroll.disable"}
+!7 = !{!8}
+!8 = !{!"result slice: {index:70, offset:1179648, size:524288}", !9}
+!9 = !{!"XLA host kernel subtract_exponential_fusion.1.clone AA domain"}
+!10 = distinct !{!10, !6}
+!11 = !{i64 196608}
+!12 = !{!13}
+!13 = !{!"result slice: {index:70, offset:9262006272, size:196608}", !14}
+!14 = !{!"XLA host kernel multiply_bitcast_fusion.3.clone AA domain"}
+!15 = distinct !{!15, !16, !17}
+!16 = !{!"llvm.loop.isvectorized", i32 1}
+!17 = !{!"llvm.loop.unroll.runtime.disable"}
+!18 = distinct !{!18, !6}

@@ -1,0 +1,17 @@
+Total bytes used: 80 (80B)
+
+Allocations sorted by size:
+
+cumulative_size; total_size - cumulative_size; allocation
+------------------------------------------------------------------------------
+       64B( 80%);        16B; allocation 0: size 64B, parameter 0, shape |u32[8,2]| at ShapeIndex {}:
+       72B( 90%);         8B; allocation 1: size 8B, output shape is |u32[1,2]|, maybe-live-out:
+       76B( 95%);         4B; allocation 2: size 4B, parameter 1, shape |s32[]| at ShapeIndex {}:
+       80B(100%);         0B; allocation 3: size 4B, constant:
+
+
+Allocations sorted by size with their values:
+allocation 0: size 64B, parameter 0, shape |u32[8,2]| at ShapeIndex {}:
+allocation 1: size 8B, output shape is |u32[1,2]|, maybe-live-out:
+allocation 2: size 4B, parameter 1, shape |s32[]| at ShapeIndex {}:
+allocation 3: size 4B, constant:

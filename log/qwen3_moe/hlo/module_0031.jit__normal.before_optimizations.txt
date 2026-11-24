@@ -1,0 +1,282 @@
+HloModule jit__normal, entry_computation_layout={(u32[2]{0})->f32[128,2048,768]{2,1,0}}, allow_spmd_sharding_propagation_to_parameters={true}, allow_spmd_sharding_propagation_to_output={true}
+
+%None.169 (Arg_0.109: s32[], Arg_1.110: u32[128,2048,768], Arg_2.111: u32[128,2048,768], Arg_3.112: u32[], Arg_4.113: u32[], Arg_5.114: u32[], Arg_6.115: u32[4], Arg_7.116: u32[4]) -> (s32[], u32[128,2048,768], u32[128,2048,768], u32[], u32[], /*index=5*/u32[], u32[4], u32[4]) {
+  %Arg_0.109 = s32[] parameter(0), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/closed_call"}
+  %constant.118 = s32[] constant(1)
+  %add.119 = s32[] add(%Arg_0.109, %constant.118), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %Arg_1.110 = u32[128,2048,768]{2,1,0} parameter(1), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/closed_call"}
+  %Arg_2.111 = u32[128,2048,768]{2,1,0} parameter(2), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/closed_call"}
+  %add.122 = u32[128,2048,768]{2,1,0} add(%Arg_1.110, %Arg_2.111), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %Arg_6.115 = u32[4]{0} parameter(6), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/closed_call"}
+  %slice.120 = u32[1]{0} slice(%Arg_6.115), slice={[0:1]}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %reshape.121 = u32[] reshape(%slice.120), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.123 = u32[128,2048,768]{2,1,0} broadcast(%reshape.121), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_left" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %shift-left.124 = u32[128,2048,768]{2,1,0} shift-left(%Arg_2.111, %broadcast.123), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_left" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.117 = u32[] constant(32)
+  %subtract.125 = u32[] subtract(%constant.117, %reshape.121), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.126 = u32[128,2048,768]{2,1,0} broadcast(%subtract.125), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_right_logical" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %shift-right-logical.127 = u32[128,2048,768]{2,1,0} shift-right-logical(%Arg_2.111, %broadcast.126), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_right_logical" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %or.128 = u32[128,2048,768]{2,1,0} or(%shift-left.124, %shift-right-logical.127), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/or" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %xor.129 = u32[128,2048,768]{2,1,0} xor(%add.122, %or.128), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/xor" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.132 = u32[128,2048,768]{2,1,0} add(%add.122, %xor.129), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %slice.130 = u32[1]{0} slice(%Arg_6.115), slice={[1:2]}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %reshape.131 = u32[] reshape(%slice.130), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.133 = u32[128,2048,768]{2,1,0} broadcast(%reshape.131), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_left" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %shift-left.134 = u32[128,2048,768]{2,1,0} shift-left(%xor.129, %broadcast.133), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_left" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %subtract.135 = u32[] subtract(%constant.117, %reshape.131), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.136 = u32[128,2048,768]{2,1,0} broadcast(%subtract.135), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_right_logical" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %shift-right-logical.137 = u32[128,2048,768]{2,1,0} shift-right-logical(%xor.129, %broadcast.136), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_right_logical" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %or.138 = u32[128,2048,768]{2,1,0} or(%shift-left.134, %shift-right-logical.137), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/or" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %xor.139 = u32[128,2048,768]{2,1,0} xor(%add.132, %or.138), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/xor" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.142 = u32[128,2048,768]{2,1,0} add(%add.132, %xor.139), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %slice.140 = u32[1]{0} slice(%Arg_6.115), slice={[2:3]}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %reshape.141 = u32[] reshape(%slice.140), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.143 = u32[128,2048,768]{2,1,0} broadcast(%reshape.141), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_left" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %shift-left.144 = u32[128,2048,768]{2,1,0} shift-left(%xor.139, %broadcast.143), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_left" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %subtract.145 = u32[] subtract(%constant.117, %reshape.141), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.146 = u32[128,2048,768]{2,1,0} broadcast(%subtract.145), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_right_logical" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %shift-right-logical.147 = u32[128,2048,768]{2,1,0} shift-right-logical(%xor.139, %broadcast.146), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_right_logical" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %or.148 = u32[128,2048,768]{2,1,0} or(%shift-left.144, %shift-right-logical.147), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/or" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %xor.149 = u32[128,2048,768]{2,1,0} xor(%add.142, %or.148), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/xor" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.152 = u32[128,2048,768]{2,1,0} add(%add.142, %xor.149), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %Arg_3.112 = u32[] parameter(3), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/closed_call"}
+  %broadcast.160 = u32[128,2048,768]{2,1,0} broadcast(%Arg_3.112), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.161 = u32[128,2048,768]{2,1,0} add(%add.152, %broadcast.160), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %slice.150 = u32[1]{0} slice(%Arg_6.115), slice={[3:4]}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %reshape.151 = u32[] reshape(%slice.150), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.153 = u32[128,2048,768]{2,1,0} broadcast(%reshape.151), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_left" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %shift-left.154 = u32[128,2048,768]{2,1,0} shift-left(%xor.149, %broadcast.153), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_left" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %subtract.155 = u32[] subtract(%constant.117, %reshape.151), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.156 = u32[128,2048,768]{2,1,0} broadcast(%subtract.155), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_right_logical" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %shift-right-logical.157 = u32[128,2048,768]{2,1,0} shift-right-logical(%xor.149, %broadcast.156), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/shift_right_logical" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %or.158 = u32[128,2048,768]{2,1,0} or(%shift-left.154, %shift-right-logical.157), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/or" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %xor.159 = u32[128,2048,768]{2,1,0} xor(%add.152, %or.158), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/xor" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %Arg_4.113 = u32[] parameter(4), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/closed_call"}
+  %broadcast.162 = u32[128,2048,768]{2,1,0} broadcast(%Arg_4.113), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.163 = u32[128,2048,768]{2,1,0} add(%xor.159, %broadcast.162), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.164 = s32[] add(%Arg_0.109, %constant.118), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %convert.165 = u32[] convert(%add.164), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/convert_element_type" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.166 = u32[128,2048,768]{2,1,0} broadcast(%convert.165), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.167 = u32[128,2048,768]{2,1,0} add(%add.163, %broadcast.166), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %Arg_5.114 = u32[] parameter(5), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/closed_call"}
+  %Arg_7.116 = u32[4]{0} parameter(7), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/closed_call"}
+  ROOT %tuple.168 = (s32[], u32[128,2048,768]{2,1,0}, u32[128,2048,768]{2,1,0}, u32[], u32[], /*index=5*/u32[], u32[4]{0}, u32[4]{0}) tuple(%add.119, %add.161, %add.167, %Arg_4.113, %Arg_5.114, /*index=5*/%Arg_3.112, %Arg_7.116, %Arg_6.115)
+}
+
+%region_0.181 (arg_tuple.98: (s32[], s32[], u32[128,2048,768], u32[128,2048,768], u32[], /*index=5*/u32[], u32[], u32[4], u32[4])) -> (s32[], s32[], u32[128,2048,768], u32[128,2048,768], u32[], /*index=5*/u32[], u32[], u32[4], u32[4]) {
+  %arg_tuple.98 = (s32[], s32[], u32[128,2048,768]{2,1,0}, u32[128,2048,768]{2,1,0}, u32[], /*index=5*/u32[], u32[], u32[4]{0}, u32[4]{0}) parameter(0)
+  %get-tuple-element.99 = s32[] get-tuple-element(%arg_tuple.98), index=0
+  %constant.108 = s32[] constant(1)
+  %add.179 = s32[] add(%get-tuple-element.99, %constant.108), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/body/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.100 = s32[] get-tuple-element(%arg_tuple.98), index=1
+  %get-tuple-element.101 = u32[128,2048,768]{2,1,0} get-tuple-element(%arg_tuple.98), index=2
+  %get-tuple-element.102 = u32[128,2048,768]{2,1,0} get-tuple-element(%arg_tuple.98), index=3
+  %get-tuple-element.103 = u32[] get-tuple-element(%arg_tuple.98), index=4
+  %get-tuple-element.104 = u32[] get-tuple-element(%arg_tuple.98), index=5
+  %get-tuple-element.105 = u32[] get-tuple-element(%arg_tuple.98), index=6
+  %get-tuple-element.106 = u32[4]{0} get-tuple-element(%arg_tuple.98), index=7
+  %get-tuple-element.107 = u32[4]{0} get-tuple-element(%arg_tuple.98), index=8
+  %call.170 = (s32[], u32[128,2048,768]{2,1,0}, u32[128,2048,768]{2,1,0}, u32[], u32[], /*index=5*/u32[], u32[4]{0}, u32[4]{0}) call(%get-tuple-element.100, %get-tuple-element.101, %get-tuple-element.102, %get-tuple-element.103, %get-tuple-element.104, /*index=5*/%get-tuple-element.105, %get-tuple-element.106, %get-tuple-element.107), to_apply=%None.169
+  %get-tuple-element.171 = s32[] get-tuple-element(%call.170), index=0
+  %get-tuple-element.172 = u32[128,2048,768]{2,1,0} get-tuple-element(%call.170), index=1
+  %get-tuple-element.173 = u32[128,2048,768]{2,1,0} get-tuple-element(%call.170), index=2
+  %get-tuple-element.174 = u32[] get-tuple-element(%call.170), index=3
+  %get-tuple-element.175 = u32[] get-tuple-element(%call.170), index=4
+  %get-tuple-element.176 = u32[] get-tuple-element(%call.170), index=5
+  %get-tuple-element.177 = u32[4]{0} get-tuple-element(%call.170), index=6
+  %get-tuple-element.178 = u32[4]{0} get-tuple-element(%call.170), index=7
+  ROOT %tuple.180 = (s32[], s32[], u32[128,2048,768]{2,1,0}, u32[128,2048,768]{2,1,0}, u32[], /*index=5*/u32[], u32[], u32[4]{0}, u32[4]{0}) tuple(%add.179, %get-tuple-element.171, %get-tuple-element.172, %get-tuple-element.173, %get-tuple-element.174, /*index=5*/%get-tuple-element.175, %get-tuple-element.176, %get-tuple-element.177, %get-tuple-element.178)
+}
+
+%region_1.194 (arg_tuple.182: (s32[], s32[], u32[128,2048,768], u32[128,2048,768], u32[], /*index=5*/u32[], u32[], u32[4], u32[4])) -> pred[] {
+  %arg_tuple.182 = (s32[], s32[], u32[128,2048,768]{2,1,0}, u32[128,2048,768]{2,1,0}, u32[], /*index=5*/u32[], u32[], u32[4]{0}, u32[4]{0}) parameter(0)
+  %get-tuple-element.184 = s32[] get-tuple-element(%arg_tuple.182), index=1
+  %get-tuple-element.185 = u32[128,2048,768]{2,1,0} get-tuple-element(%arg_tuple.182), index=2
+  %get-tuple-element.186 = u32[128,2048,768]{2,1,0} get-tuple-element(%arg_tuple.182), index=3
+  %get-tuple-element.187 = u32[] get-tuple-element(%arg_tuple.182), index=4
+  %get-tuple-element.188 = u32[] get-tuple-element(%arg_tuple.182), index=5
+  %get-tuple-element.189 = u32[] get-tuple-element(%arg_tuple.182), index=6
+  %get-tuple-element.190 = u32[4]{0} get-tuple-element(%arg_tuple.182), index=7
+  %get-tuple-element.191 = u32[4]{0} get-tuple-element(%arg_tuple.182), index=8
+  %get-tuple-element.183 = s32[] get-tuple-element(%arg_tuple.182), index=0
+  %constant.192 = s32[] constant(5)
+  ROOT %compare.193 = pred[] compare(%get-tuple-element.183, %constant.192), direction=LT, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while/cond/lt" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+}
+
+%_uniform.224 (Arg_0.54: u32[2], Arg_1.55: f32[], Arg_2.56: f32[]) -> f32[128,2048,768] {
+  %constant.69 = s32[] constant(0)
+  %iota.79 = u64[128]{0} iota(), iota_dimension=0, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.80 = u64[128,2048,768]{2,1,0} broadcast(%iota.79), dimensions={0}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.67 = u64[] constant(1572864)
+  %broadcast.68 = u64[128,2048,768]{2,1,0} broadcast(%constant.67), dimensions={}
+  %multiply.85 = u64[128,2048,768]{2,1,0} multiply(%broadcast.80, %broadcast.68), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %iota.81 = u64[2048]{0} iota(), iota_dimension=0, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.82 = u64[128,2048,768]{2,1,0} broadcast(%iota.81), dimensions={1}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.65 = u64[] constant(768)
+  %broadcast.66 = u64[128,2048,768]{2,1,0} broadcast(%constant.65), dimensions={}
+  %multiply.86 = u64[128,2048,768]{2,1,0} multiply(%broadcast.82, %broadcast.66), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.87 = u64[128,2048,768]{2,1,0} add(%multiply.85, %multiply.86), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %iota.83 = u64[768]{0} iota(), iota_dimension=0, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.84 = u64[128,2048,768]{2,1,0} broadcast(%iota.83), dimensions={2}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.88 = u64[128,2048,768]{2,1,0} add(%add.87, %broadcast.84), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.63 = u64[] constant(32)
+  %broadcast.64 = u64[128,2048,768]{2,1,0} broadcast(%constant.63), dimensions={}
+  %shift-right-logical.89 = u64[128,2048,768]{2,1,0} shift-right-logical(%add.88, %broadcast.64), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %convert.91 = u32[128,2048,768]{2,1,0} convert(%shift-right-logical.89), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %Arg_0.54 = u32[2]{0} parameter(0), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/pjit"}
+  %slice.75 = u32[1]{0} slice(%Arg_0.54), slice={[0:1]}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %reshape.76 = u32[] reshape(%slice.75), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.94 = u32[128,2048,768]{2,1,0} broadcast(%reshape.76), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.95 = u32[128,2048,768]{2,1,0} add(%convert.91, %broadcast.94), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %convert.90 = u32[128,2048,768]{2,1,0} convert(%add.88), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/iota_2x32_shape" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %slice.77 = u32[1]{0} slice(%Arg_0.54), slice={[1:2]}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/slice" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %reshape.78 = u32[] reshape(%slice.77), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.96 = u32[128,2048,768]{2,1,0} broadcast(%reshape.78), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.97 = u32[128,2048,768]{2,1,0} add(%convert.90, %broadcast.96), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %xor.92 = u32[] xor(%reshape.76, %reshape.78), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/xor" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.70 = u32[] constant(466688986)
+  %xor.93 = u32[] xor(%xor.92, %constant.70), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/xor" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.72 = u32[4]{0} constant({13, 15, 26, 6})
+  %constant.71 = u32[4]{0} constant({17, 29, 16, 24})
+  %tuple.195 = (s32[], s32[], u32[128,2048,768]{2,1,0}, u32[128,2048,768]{2,1,0}, u32[], /*index=5*/u32[], u32[], u32[4]{0}, u32[4]{0}) tuple(%constant.69, %constant.69, %add.95, %add.97, %reshape.78, /*index=5*/%xor.93, %reshape.76, %constant.72, %constant.71), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %while.196 = (s32[], s32[], u32[128,2048,768]{2,1,0}, u32[128,2048,768]{2,1,0}, u32[], /*index=5*/u32[], u32[], u32[4]{0}, u32[4]{0}) while(%tuple.195), condition=%region_1.194, body=%region_0.181, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.197 = s32[] get-tuple-element(%while.196), index=0, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.198 = s32[] get-tuple-element(%while.196), index=1, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.201 = u32[] get-tuple-element(%while.196), index=4, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.202 = u32[] get-tuple-element(%while.196), index=5, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.203 = u32[] get-tuple-element(%while.196), index=6, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.204 = u32[4]{0} get-tuple-element(%while.196), index=7, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.205 = u32[4]{0} get-tuple-element(%while.196), index=8, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %Arg_1.55 = f32[] parameter(1), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/pjit"}
+  %reshape.73 = f32[1,1,1]{2,1,0} reshape(%Arg_1.55), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.220 = f32[1,1,1]{2,1,0} broadcast(%reshape.73), dimensions={0,1,2}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %reshape.221 = f32[] reshape(%broadcast.220), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.222 = f32[128,2048,768]{2,1,0} broadcast(%reshape.221), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.199 = u32[128,2048,768]{2,1,0} get-tuple-element(%while.196), index=2, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %get-tuple-element.200 = u32[128,2048,768]{2,1,0} get-tuple-element(%while.196), index=3, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/while" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %xor.206 = u32[128,2048,768]{2,1,0} xor(%get-tuple-element.199, %get-tuple-element.200), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/xor" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.61 = u32[] constant(9)
+  %broadcast.62 = u32[128,2048,768]{2,1,0} broadcast(%constant.61), dimensions={}
+  %shift-right-logical.207 = u32[128,2048,768]{2,1,0} shift-right-logical(%xor.206, %broadcast.62), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/shift_right_logical" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.59 = u32[] constant(1065353216)
+  %broadcast.60 = u32[128,2048,768]{2,1,0} broadcast(%constant.59), dimensions={}
+  %or.208 = u32[128,2048,768]{2,1,0} or(%shift-right-logical.207, %broadcast.60), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/or" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %bitcast-convert.209 = f32[128,2048,768]{2,1,0} bitcast-convert(%or.208), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/bitcast_convert_type" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.57 = f32[] constant(1)
+  %broadcast.58 = f32[128,2048,768]{2,1,0} broadcast(%constant.57), dimensions={}
+  %subtract.210 = f32[128,2048,768]{2,1,0} subtract(%bitcast-convert.209, %broadcast.58), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %Arg_2.56 = f32[] parameter(2), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/pjit"}
+  %reshape.74 = f32[1,1,1]{2,1,0} reshape(%Arg_2.56), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/broadcast_in_dim" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %subtract.211 = f32[1,1,1]{2,1,0} subtract(%reshape.74, %reshape.73), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/sub" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.212 = f32[1,1,1]{2,1,0} broadcast(%subtract.211), dimensions={0,1,2}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %reshape.213 = f32[] reshape(%broadcast.212), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.214 = f32[128,2048,768]{2,1,0} broadcast(%reshape.213), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.215 = f32[128,2048,768]{2,1,0} multiply(%subtract.210, %broadcast.214), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.216 = f32[1,1,1]{2,1,0} broadcast(%reshape.73), dimensions={0,1,2}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %reshape.217 = f32[] reshape(%broadcast.216), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %broadcast.218 = f32[128,2048,768]{2,1,0} broadcast(%reshape.217), dimensions={}, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.219 = f32[128,2048,768]{2,1,0} add(%multiply.215, %broadcast.218), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/add" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  ROOT %maximum.223 = f32[128,2048,768]{2,1,0} maximum(%broadcast.222, %add.219), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/jit(_uniform)/max" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+}
+
+%_normal_real.266 (Arg_0.3: u32[2]) -> f32[128,2048,768] {
+  %Arg_0.3 = u32[2]{0} parameter(0), metadata={op_name="jit(_normal)/jit(main)/pjit"}
+  %constant.52 = f32[] constant(-0.99999994)
+  %constant.53 = f32[] constant(1)
+  %call.225 = f32[128,2048,768]{2,1,0} call(%Arg_0.3, %constant.52, %constant.53), to_apply=%_uniform.224
+  %abs.261 = f32[128,2048,768]{2,1,0} abs(%call.225), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.8 = f32[] constant(1)
+  %broadcast.9 = f32[128,2048,768]{2,1,0} broadcast(%constant.8), dimensions={}
+  %compare.262 = pred[128,2048,768]{2,1,0} compare(%abs.261, %broadcast.9), direction=EQ, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.6 = f32[] constant(inf)
+  %broadcast.7 = f32[128,2048,768]{2,1,0} broadcast(%constant.6), dimensions={}
+  %multiply.263 = f32[128,2048,768]{2,1,0} multiply(%call.225, %broadcast.7), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %negate.226 = f32[128,2048,768]{2,1,0} negate(%call.225), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.227 = f32[128,2048,768]{2,1,0} multiply(%call.225, %negate.226), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %log-plus-one.228 = f32[128,2048,768]{2,1,0} log-plus-one(%multiply.227), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %negate.229 = f32[128,2048,768]{2,1,0} negate(%log-plus-one.228), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.50 = f32[] constant(5)
+  %broadcast.51 = f32[128,2048,768]{2,1,0} broadcast(%constant.50), dimensions={}
+  %compare.230 = pred[128,2048,768]{2,1,0} compare(%negate.229, %broadcast.51), direction=LT, metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.12 = f32[] constant(1.50140941)
+  %broadcast.13 = f32[128,2048,768]{2,1,0} broadcast(%constant.12), dimensions={}
+  %constant.10 = f32[] constant(2.83297682)
+  %broadcast.11 = f32[128,2048,768]{2,1,0} broadcast(%constant.10), dimensions={}
+  %select.257 = f32[128,2048,768]{2,1,0} select(%compare.230, %broadcast.13, %broadcast.11), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.16 = f32[] constant(0.246640727)
+  %broadcast.17 = f32[128,2048,768]{2,1,0} broadcast(%constant.16), dimensions={}
+  %constant.14 = f32[] constant(1.00167406)
+  %broadcast.15 = f32[128,2048,768]{2,1,0} broadcast(%constant.14), dimensions={}
+  %select.254 = f32[128,2048,768]{2,1,0} select(%compare.230, %broadcast.17, %broadcast.15), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.20 = f32[] constant(-0.00417768164)
+  %broadcast.21 = f32[128,2048,768]{2,1,0} broadcast(%constant.20), dimensions={}
+  %constant.18 = f32[] constant(0.00943887047)
+  %broadcast.19 = f32[128,2048,768]{2,1,0} broadcast(%constant.18), dimensions={}
+  %select.251 = f32[128,2048,768]{2,1,0} select(%compare.230, %broadcast.21, %broadcast.19), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.24 = f32[] constant(-0.00125372503)
+  %broadcast.25 = f32[128,2048,768]{2,1,0} broadcast(%constant.24), dimensions={}
+  %constant.22 = f32[] constant(-0.0076224613)
+  %broadcast.23 = f32[128,2048,768]{2,1,0} broadcast(%constant.22), dimensions={}
+  %select.248 = f32[128,2048,768]{2,1,0} select(%compare.230, %broadcast.25, %broadcast.23), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.28 = f32[] constant(0.00021858087)
+  %broadcast.29 = f32[128,2048,768]{2,1,0} broadcast(%constant.28), dimensions={}
+  %constant.26 = f32[] constant(0.00573950773)
+  %broadcast.27 = f32[128,2048,768]{2,1,0} broadcast(%constant.26), dimensions={}
+  %select.245 = f32[128,2048,768]{2,1,0} select(%compare.230, %broadcast.29, %broadcast.27), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.32 = f32[] constant(-4.39150654e-06)
+  %broadcast.33 = f32[128,2048,768]{2,1,0} broadcast(%constant.32), dimensions={}
+  %constant.30 = f32[] constant(-0.00367342844)
+  %broadcast.31 = f32[128,2048,768]{2,1,0} broadcast(%constant.30), dimensions={}
+  %select.242 = f32[128,2048,768]{2,1,0} select(%compare.230, %broadcast.33, %broadcast.31), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.36 = f32[] constant(-3.5233877e-06)
+  %broadcast.37 = f32[128,2048,768]{2,1,0} broadcast(%constant.36), dimensions={}
+  %constant.34 = f32[] constant(0.00134934322)
+  %broadcast.35 = f32[128,2048,768]{2,1,0} broadcast(%constant.34), dimensions={}
+  %select.239 = f32[128,2048,768]{2,1,0} select(%compare.230, %broadcast.37, %broadcast.35), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.40 = f32[] constant(3.43273939e-07)
+  %broadcast.41 = f32[128,2048,768]{2,1,0} broadcast(%constant.40), dimensions={}
+  %constant.38 = f32[] constant(0.000100950558)
+  %broadcast.39 = f32[128,2048,768]{2,1,0} broadcast(%constant.38), dimensions={}
+  %select.236 = f32[128,2048,768]{2,1,0} select(%compare.230, %broadcast.41, %broadcast.39), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.44 = f32[] constant(2.81022636e-08)
+  %broadcast.45 = f32[128,2048,768]{2,1,0} broadcast(%constant.44), dimensions={}
+  %constant.42 = f32[] constant(-0.000200214257)
+  %broadcast.43 = f32[128,2048,768]{2,1,0} broadcast(%constant.42), dimensions={}
+  %select.235 = f32[128,2048,768]{2,1,0} select(%compare.230, %broadcast.45, %broadcast.43), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.48 = f32[] constant(2.5)
+  %broadcast.49 = f32[128,2048,768]{2,1,0} broadcast(%constant.48), dimensions={}
+  %subtract.231 = f32[128,2048,768]{2,1,0} subtract(%negate.229, %broadcast.49), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %sqrt.232 = f32[128,2048,768]{2,1,0} sqrt(%negate.229), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.46 = f32[] constant(3)
+  %broadcast.47 = f32[128,2048,768]{2,1,0} broadcast(%constant.46), dimensions={}
+  %subtract.233 = f32[128,2048,768]{2,1,0} subtract(%sqrt.232, %broadcast.47), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %select.234 = f32[128,2048,768]{2,1,0} select(%compare.230, %subtract.231, %subtract.233), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.237 = f32[128,2048,768]{2,1,0} multiply(%select.235, %select.234), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.238 = f32[128,2048,768]{2,1,0} add(%select.236, %multiply.237), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.240 = f32[128,2048,768]{2,1,0} multiply(%add.238, %select.234), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.241 = f32[128,2048,768]{2,1,0} add(%select.239, %multiply.240), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.243 = f32[128,2048,768]{2,1,0} multiply(%add.241, %select.234), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.244 = f32[128,2048,768]{2,1,0} add(%select.242, %multiply.243), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.246 = f32[128,2048,768]{2,1,0} multiply(%add.244, %select.234), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.247 = f32[128,2048,768]{2,1,0} add(%select.245, %multiply.246), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.249 = f32[128,2048,768]{2,1,0} multiply(%add.247, %select.234), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.250 = f32[128,2048,768]{2,1,0} add(%select.248, %multiply.249), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.252 = f32[128,2048,768]{2,1,0} multiply(%add.250, %select.234), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.253 = f32[128,2048,768]{2,1,0} add(%select.251, %multiply.252), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.255 = f32[128,2048,768]{2,1,0} multiply(%add.253, %select.234), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.256 = f32[128,2048,768]{2,1,0} add(%select.254, %multiply.255), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.258 = f32[128,2048,768]{2,1,0} multiply(%add.256, %select.234), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %add.259 = f32[128,2048,768]{2,1,0} add(%select.257, %multiply.258), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %multiply.260 = f32[128,2048,768]{2,1,0} multiply(%add.259, %call.225), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %select.264 = f32[128,2048,768]{2,1,0} select(%compare.262, %multiply.263, %multiply.260), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/erf_inv" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+  %constant.4 = f32[] constant(1.41421354)
+  %broadcast.5 = f32[128,2048,768]{2,1,0} broadcast(%constant.4), dimensions={}
+  ROOT %multiply.265 = f32[128,2048,768]{2,1,0} multiply(%select.264, %broadcast.5), metadata={op_name="jit(_normal)/jit(main)/jit(_normal_real)/mul" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=140}
+}
+
+ENTRY %main.268 (Arg_0.1: u32[2]) -> f32[128,2048,768] {
+  %Arg_0.1 = u32[2]{0} parameter(0), metadata={op_name="key"}
+  %custom-call.2 = u32[2]{0} custom-call(%Arg_0.1), custom_call_target="Sharding", sharding={replicated}
+  ROOT %call.267 = f32[128,2048,768]{2,1,0} call(%custom-call.2), to_apply=%_normal_real.266
+}
+

@@ -1,0 +1,42 @@
+HloModule jit__mean, is_scheduled=true, entry_computation_layout={(f32[1,64,2048]{2,1,0})->f32[]}, allow_spmd_sharding_propagation_to_parameters={true}, allow_spmd_sharding_propagation_to_output={true}
+
+%region_0.7.clone (Arg_0.0: f32[], Arg_1.0: f32[]) -> f32[] {
+  %Arg_0.0 = f32[] parameter(0), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+  %Arg_1.0 = f32[] parameter(1), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+  ROOT %add.0 = f32[] add(%Arg_0.0, %Arg_1.0), metadata={op_name="jit(_mean)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+}
+
+%region_0.7.clone.1 (Arg_0.2: f32[], Arg_1.1: f32[]) -> f32[] {
+  %Arg_0.2 = f32[] parameter(0), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+  %Arg_1.1 = f32[] parameter(1), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+  ROOT %add.1 = f32[] add(%Arg_0.2, %Arg_1.1), metadata={op_name="jit(_mean)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+}
+
+%fused_computation (param_0.2: f32[1,1,2]) -> f32[] {
+  %param_0.2 = f32[1,1,2]{2,1,0} parameter(0)
+  %constant.4 = f32[] constant(0)
+  %reduce.2 = f32[] reduce(%param_0.2, %constant.4), dimensions={0,1,2}, to_apply=%region_0.7.clone.1, metadata={op_name="jit(_mean)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+  %constant.1 = f32[] constant(7.62939453e-06)
+  ROOT %multiply.1 = f32[] multiply(%reduce.2, %constant.1), metadata={op_name="jit(_mean)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+}
+
+%region_0.7 (Arg_0.4: f32[], Arg_1.5: f32[]) -> f32[] {
+  %Arg_0.4 = f32[] parameter(0), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+  %Arg_1.5 = f32[] parameter(1), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+  ROOT %add.6 = f32[] add(%Arg_0.4, %Arg_1.5), metadata={op_name="jit(_mean)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+}
+
+%parallel_reduce-window (p: f32[1,64,2048], p.1: f32[]) -> f32[1,2,64] {
+  %p = f32[1,64,2048]{2,1,0} parameter(0)
+  %p.1 = f32[] parameter(1)
+  ROOT %reduce-window.clone = f32[1,2,64]{2,1,0} reduce-window(%p, %p.1), window={size=1x32x32 stride=1x32x32}, to_apply=%region_0.7, backend_config={"outer_dimension_partitions":["1","2"]}
+}
+
+ENTRY %main.10 (Arg_0.1: f32[1,64,2048]) -> f32[] {
+  %Arg_0.1 = f32[1,64,2048]{2,1,0} parameter(0), metadata={op_name="a"}
+  %constant.3 = f32[] constant(0)
+  %call = f32[1,2,64]{2,1,0} call(%Arg_0.1, %constant.3), to_apply=%parallel_reduce-window
+  %reduce-window.1 = f32[1,1,2]{2,1,0} reduce-window(%call, %constant.3), window={size=1x2x32 stride=1x2x32}, to_apply=%region_0.7.clone
+  ROOT %reduce_multiply_fusion = f32[] fusion(%reduce-window.1), kind=kLoop, calls=%fused_computation, metadata={op_name="jit(_mean)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+}
+

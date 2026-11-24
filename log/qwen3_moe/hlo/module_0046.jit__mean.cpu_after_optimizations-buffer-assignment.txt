@@ -1,0 +1,140 @@
+BufferAssignment:
+allocation 0: size 524288, parameter 0, shape |f32[1,64,2048]| at ShapeIndex {}:
+ value: <15 Arg_0.1 @0> (size=524288,offset=0): f32[1,64,2048]{2,1,0}
+allocation 1: size 4, output shape is |f32[]|, maybe-live-out:
+ value: <18 reduce_multiply_fusion @0> (size=4,offset=0): f32[]
+allocation 2: size 4, constant:
+ value: <16 constant.3 @0> (size=4,offset=0): f32[]
+allocation 3: size 4, thread-local:
+ value: <5 add.0 @0> (size=4,offset=0): f32[]
+allocation 4: size 4, thread-local:
+ value: <0 Arg_0.4 @0> (size=4,offset=0): f32[]
+allocation 5: size 4, thread-local:
+ value: <1 Arg_1.5 @0> (size=4,offset=0): f32[]
+allocation 6: size 4, thread-local:
+ value: <2 add.6 @0> (size=4,offset=0): f32[]
+allocation 7: size 4, thread-local:
+ value: <6 Arg_0.2 @0> (size=4,offset=0): f32[]
+allocation 8: size 4, thread-local:
+ value: <7 Arg_1.1 @0> (size=4,offset=0): f32[]
+allocation 9: size 4, thread-local:
+ value: <8 add.1 @0> (size=4,offset=0): f32[]
+allocation 10: size 4, thread-local:
+ value: <3 Arg_0.0 @0> (size=4,offset=0): f32[]
+allocation 11: size 4, thread-local:
+ value: <4 Arg_1.0 @0> (size=4,offset=0): f32[]
+allocation 12: size 520, preallocated-temp:
+ value: <14 reduce-window.clone @0> (size=512,offset=0): f32[1,2,64]{2,1,0}
+ value: <17 reduce-window.1 @0> (size=8,offset=512): f32[1,1,2]{2,1,0}
+
+Total bytes used: 524852 (512.6KiB)
+
+Used values:
+<0 Arg_0.4 @0>
+ positions:
+  Arg_0.4
+ uses:
+  add.6, operand 0
+ from instruction: %Arg_0.4 = f32[] parameter(0), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+<1 Arg_1.5 @0>
+ positions:
+  Arg_1.5
+ uses:
+  add.6, operand 1
+ from instruction: %Arg_1.5 = f32[] parameter(1), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+<2 add.6 @0>
+ positions:
+  add.6
+ uses:
+ from instruction: %add.6 = f32[] add(%Arg_0.4, %Arg_1.5), metadata={op_name="jit(_mean)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+<3 Arg_0.0 @0>
+ positions:
+  Arg_0.0
+ uses:
+  add.0, operand 0
+ from instruction: %Arg_0.0 = f32[] parameter(0), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+<4 Arg_1.0 @0>
+ positions:
+  Arg_1.0
+ uses:
+  add.0, operand 1
+ from instruction: %Arg_1.0 = f32[] parameter(1), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+<5 add.0 @0>
+ positions:
+  add.0
+ uses:
+ from instruction: %add.0 = f32[] add(%Arg_0.0, %Arg_1.0), metadata={op_name="jit(_mean)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+<6 Arg_0.2 @0>
+ positions:
+  Arg_0.2
+ uses:
+  add.1, operand 0
+ from instruction: %Arg_0.2 = f32[] parameter(0), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+<7 Arg_1.1 @0>
+ positions:
+  Arg_1.1
+ uses:
+  add.1, operand 1
+ from instruction: %Arg_1.1 = f32[] parameter(1), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+<8 add.1 @0>
+ positions:
+  add.1
+ uses:
+ from instruction: %add.1 = f32[] add(%Arg_0.2, %Arg_1.1), metadata={op_name="jit(_mean)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+<14 reduce-window.clone @0>
+ positions:
+  reduce-window.clone
+  call
+ uses:
+  reduce-window.1, operand 0
+ from instruction: %reduce-window.clone = f32[1,2,64]{2,1,0} reduce-window(%p, %p.1), window={size=1x32x32 stride=1x32x32}, to_apply=%region_0.7, backend_config={"outer_dimension_partitions":["1","2"]}
+<15 Arg_0.1 @0>
+ positions:
+  Arg_0.1
+  p
+ uses:
+  call, operand 0
+  reduce-window.clone, operand 0
+ from instruction: %Arg_0.1 = f32[1,64,2048]{2,1,0} parameter(0), metadata={op_name="a"}
+<16 constant.3 @0>
+ positions:
+  constant.3
+  p.1
+ uses:
+  reduce-window.1, operand 1
+  call, operand 1
+  reduce-window.clone, operand 1
+ from instruction: %constant.3 = f32[] constant(0)
+<17 reduce-window.1 @0>
+ positions:
+  reduce-window.1
+ uses:
+  reduce_multiply_fusion, operand 0
+ from instruction: %reduce-window.1 = f32[1,1,2]{2,1,0} reduce-window(%call, %constant.3), window={size=1x2x32 stride=1x2x32}, to_apply=%region_0.7.clone
+<18 reduce_multiply_fusion @0>
+ positions:
+  reduce_multiply_fusion
+ uses:
+ from instruction: %reduce_multiply_fusion = f32[] fusion(%reduce-window.1), kind=kLoop, calls=%fused_computation, metadata={op_name="jit(_mean)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+
+
+HloLiveRange (max 8):
+  InstructionSequence:
+    0:Arg_0.1
+    1:constant.3
+    2:p
+    3:p.1
+    4:reduce-window.clone
+    5:call
+    6:reduce-window.1
+    7:reduce_multiply_fusion
+  BufferLiveRange:
+    reduce-window.clone{}:4-6
+    Arg_0.1{}:0-8
+    constant.3{}:1-6
+    reduce-window.1{}:6-7
+    reduce_multiply_fusion{}:7-8
+  Live ranges at 7 (peak):
+    Arg_0.1{}: 524288 bytes (cumulative: 524288 bytes)
+    reduce-window.1{}: 8 bytes (cumulative: 524296 bytes)
+    reduce_multiply_fusion{}: 4 bytes (cumulative: 524300 bytes)

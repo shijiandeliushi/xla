@@ -1,0 +1,1227 @@
+digraph G {
+rankdir = TB;
+compound = true;
+label = <<b>module_0000.jit_qwen3_moe_layer.cpu_after_optimizations<br/>Computation main.429<br/>ENTRY computation</b>>;
+labelloc = t;
+// Disable the tooltip.  Interestingly, "" doesn't work!
+tooltip = " ";
+// DOT graphs accept a stylesheet as a URI.  So naturally, an inline
+// stylesheet is a data URI!
+stylesheet=<
+  data:text/css,
+  @import url(https://fonts.googleapis.com/css?family=Roboto:400,700);
+  svg text {
+    font-family: 'Roboto';
+    font-size: 12px;
+  }
+
+    %23node74:hover ~ %23edge117 text { fill: %231976d2; }
+  %23node74:hover ~ %23edge117 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node74:hover ~ %23edge117 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node75:hover ~ %23edge117 text { fill: %23d32f2f; }
+  %23node75:hover ~ %23edge117 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node75:hover ~ %23edge117 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node1:hover ~ %23edge116 text { fill: %231976d2; }
+  %23node1:hover ~ %23edge116 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node1:hover ~ %23edge116 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node74:hover ~ %23edge116 text { fill: %23d32f2f; }
+  %23node74:hover ~ %23edge116 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node74:hover ~ %23edge116 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node76:hover ~ %23edge110 text { fill: %231976d2; }
+  %23node76:hover ~ %23edge110 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node76:hover ~ %23edge110 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node70:hover ~ %23edge110 text { fill: %23d32f2f; }
+  %23node70:hover ~ %23edge110 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node70:hover ~ %23edge110 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node67:hover ~ %23edge119 text { fill: %231976d2; }
+  %23node67:hover ~ %23edge119 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node67:hover ~ %23edge119 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node77:hover ~ %23edge119 text { fill: %23d32f2f; }
+  %23node77:hover ~ %23edge119 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node77:hover ~ %23edge119 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node70:hover ~ %23edge108 text { fill: %231976d2; }
+  %23node70:hover ~ %23edge108 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node70:hover ~ %23edge108 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node68:hover ~ %23edge108 text { fill: %23d32f2f; }
+  %23node68:hover ~ %23edge108 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node68:hover ~ %23edge108 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node69:hover ~ %23edge106 text { fill: %231976d2; }
+  %23node69:hover ~ %23edge106 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node69:hover ~ %23edge106 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node68:hover ~ %23edge106 text { fill: %23d32f2f; }
+  %23node68:hover ~ %23edge106 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node68:hover ~ %23edge106 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node12:hover ~ %23edge105 text { fill: %231976d2; }
+  %23node12:hover ~ %23edge105 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node12:hover ~ %23edge105 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node67:hover ~ %23edge105 text { fill: %23d32f2f; }
+  %23node67:hover ~ %23edge105 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node67:hover ~ %23edge105 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node77:hover ~ %23edge104 text { fill: %231976d2; }
+  %23node77:hover ~ %23edge104 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node77:hover ~ %23edge104 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node66:hover ~ %23edge104 text { fill: %23d32f2f; }
+  %23node66:hover ~ %23edge104 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node66:hover ~ %23edge104 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node69:hover ~ %23edge102 text { fill: %231976d2; }
+  %23node69:hover ~ %23edge102 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node69:hover ~ %23edge102 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node65:hover ~ %23edge102 text { fill: %23d32f2f; }
+  %23node65:hover ~ %23edge102 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node65:hover ~ %23edge102 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node66:hover ~ %23edge101 text { fill: %231976d2; }
+  %23node66:hover ~ %23edge101 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node66:hover ~ %23edge101 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node65:hover ~ %23edge101 text { fill: %23d32f2f; }
+  %23node65:hover ~ %23edge101 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node65:hover ~ %23edge101 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node64:hover ~ %23edge97 text { fill: %231976d2; }
+  %23node64:hover ~ %23edge97 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node64:hover ~ %23edge97 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node63:hover ~ %23edge97 text { fill: %23d32f2f; }
+  %23node63:hover ~ %23edge97 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node63:hover ~ %23edge97 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node4:hover ~ %23edge107 text { fill: %231976d2; }
+  %23node4:hover ~ %23edge107 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node4:hover ~ %23edge107 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node68:hover ~ %23edge107 text { fill: %23d32f2f; }
+  %23node68:hover ~ %23edge107 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node68:hover ~ %23edge107 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node78:hover ~ %23edge96 text { fill: %231976d2; }
+  %23node78:hover ~ %23edge96 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node78:hover ~ %23edge96 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node62:hover ~ %23edge96 text { fill: %23d32f2f; }
+  %23node62:hover ~ %23edge96 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node62:hover ~ %23edge96 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node2:hover ~ %23edge112 text { fill: %231976d2; }
+  %23node2:hover ~ %23edge112 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node2:hover ~ %23edge112 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node72:hover ~ %23edge112 text { fill: %23d32f2f; }
+  %23node72:hover ~ %23edge112 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node72:hover ~ %23edge112 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node12:hover ~ %23edge94 text { fill: %231976d2; }
+  %23node12:hover ~ %23edge94 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node12:hover ~ %23edge94 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node61:hover ~ %23edge94 text { fill: %23d32f2f; }
+  %23node61:hover ~ %23edge94 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node61:hover ~ %23edge94 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node1:hover ~ %23edge113 text { fill: %231976d2; }
+  %23node1:hover ~ %23edge113 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node1:hover ~ %23edge113 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node72:hover ~ %23edge113 text { fill: %23d32f2f; }
+  %23node72:hover ~ %23edge113 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node72:hover ~ %23edge113 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node63:hover ~ %23edge95 text { fill: %231976d2; }
+  %23node63:hover ~ %23edge95 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node63:hover ~ %23edge95 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node62:hover ~ %23edge95 text { fill: %23d32f2f; }
+  %23node62:hover ~ %23edge95 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node62:hover ~ %23edge95 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node22:hover ~ %23edge93 text { fill: %231976d2; }
+  %23node22:hover ~ %23edge93 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node22:hover ~ %23edge93 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node60:hover ~ %23edge93 text { fill: %23d32f2f; }
+  %23node60:hover ~ %23edge93 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node60:hover ~ %23edge93 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node13:hover ~ %23edge92 text { fill: %231976d2; }
+  %23node13:hover ~ %23edge92 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node13:hover ~ %23edge92 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node59:hover ~ %23edge92 text { fill: %23d32f2f; }
+  %23node59:hover ~ %23edge92 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node59:hover ~ %23edge92 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node58:hover ~ %23edge89 text { fill: %231976d2; }
+  %23node58:hover ~ %23edge89 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node58:hover ~ %23edge89 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge89 text { fill: %23d32f2f; }
+  %23node57:hover ~ %23edge89 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node57:hover ~ %23edge89 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node75:hover ~ %23edge115 text { fill: %231976d2; }
+  %23node75:hover ~ %23edge115 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node75:hover ~ %23edge115 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node73:hover ~ %23edge115 text { fill: %23d32f2f; }
+  %23node73:hover ~ %23edge115 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node73:hover ~ %23edge115 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node59:hover ~ %23edge88 text { fill: %231976d2; }
+  %23node59:hover ~ %23edge88 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node59:hover ~ %23edge88 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge88 text { fill: %23d32f2f; }
+  %23node57:hover ~ %23edge88 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node57:hover ~ %23edge88 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node56:hover ~ %23edge84 text { fill: %231976d2; }
+  %23node56:hover ~ %23edge84 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node56:hover ~ %23edge84 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node55:hover ~ %23edge84 text { fill: %23d32f2f; }
+  %23node55:hover ~ %23edge84 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node55:hover ~ %23edge84 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node54:hover ~ %23edge80 text { fill: %231976d2; }
+  %23node54:hover ~ %23edge80 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node54:hover ~ %23edge80 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node53:hover ~ %23edge80 text { fill: %23d32f2f; }
+  %23node53:hover ~ %23edge80 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node53:hover ~ %23edge80 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge78 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge78 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge78 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node52:hover ~ %23edge78 text { fill: %23d32f2f; }
+  %23node52:hover ~ %23edge78 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node52:hover ~ %23edge78 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node10:hover ~ %23edge75 text { fill: %231976d2; }
+  %23node10:hover ~ %23edge75 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node10:hover ~ %23edge75 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node51:hover ~ %23edge75 text { fill: %23d32f2f; }
+  %23node51:hover ~ %23edge75 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node51:hover ~ %23edge75 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node23:hover ~ %23edge74 text { fill: %231976d2; }
+  %23node23:hover ~ %23edge74 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node23:hover ~ %23edge74 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node50:hover ~ %23edge74 text { fill: %23d32f2f; }
+  %23node50:hover ~ %23edge74 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node50:hover ~ %23edge74 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node24:hover ~ %23edge73 text { fill: %231976d2; }
+  %23node24:hover ~ %23edge73 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node24:hover ~ %23edge73 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node50:hover ~ %23edge73 text { fill: %23d32f2f; }
+  %23node50:hover ~ %23edge73 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node50:hover ~ %23edge73 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge76 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge76 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge76 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node51:hover ~ %23edge76 text { fill: %23d32f2f; }
+  %23node51:hover ~ %23edge76 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node51:hover ~ %23edge76 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge72 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge72 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge72 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node49:hover ~ %23edge72 text { fill: %23d32f2f; }
+  %23node49:hover ~ %23edge72 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node49:hover ~ %23edge72 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node10:hover ~ %23edge67 text { fill: %231976d2; }
+  %23node10:hover ~ %23edge67 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node10:hover ~ %23edge67 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node47:hover ~ %23edge67 text { fill: %23d32f2f; }
+  %23node47:hover ~ %23edge67 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node47:hover ~ %23edge67 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node26:hover ~ %23edge66 text { fill: %231976d2; }
+  %23node26:hover ~ %23edge66 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node26:hover ~ %23edge66 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node46:hover ~ %23edge66 text { fill: %23d32f2f; }
+  %23node46:hover ~ %23edge66 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node46:hover ~ %23edge66 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node82:hover ~ %23edge83 text { fill: %231976d2; }
+  %23node82:hover ~ %23edge83 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node82:hover ~ %23edge83 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node54:hover ~ %23edge83 text { fill: %23d32f2f; }
+  %23node54:hover ~ %23edge83 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node54:hover ~ %23edge83 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node27:hover ~ %23edge65 text { fill: %231976d2; }
+  %23node27:hover ~ %23edge65 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node27:hover ~ %23edge65 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node46:hover ~ %23edge65 text { fill: %23d32f2f; }
+  %23node46:hover ~ %23edge65 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node46:hover ~ %23edge65 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge64 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge64 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge64 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node45:hover ~ %23edge64 text { fill: %23d32f2f; }
+  %23node45:hover ~ %23edge64 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node45:hover ~ %23edge64 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node11:hover ~ %23edge63 text { fill: %231976d2; }
+  %23node11:hover ~ %23edge63 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node11:hover ~ %23edge63 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node45:hover ~ %23edge63 text { fill: %23d32f2f; }
+  %23node45:hover ~ %23edge63 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node45:hover ~ %23edge63 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node5:hover ~ %23edge100 text { fill: %231976d2; }
+  %23node5:hover ~ %23edge100 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node5:hover ~ %23edge100 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node65:hover ~ %23edge100 text { fill: %23d32f2f; }
+  %23node65:hover ~ %23edge100 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node65:hover ~ %23edge100 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge68 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge68 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge68 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node47:hover ~ %23edge68 text { fill: %23d32f2f; }
+  %23node47:hover ~ %23edge68 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node47:hover ~ %23edge68 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge62 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge62 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge62 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node44:hover ~ %23edge62 text { fill: %23d32f2f; }
+  %23node44:hover ~ %23edge62 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node44:hover ~ %23edge62 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node9:hover ~ %23edge61 text { fill: %231976d2; }
+  %23node9:hover ~ %23edge61 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node9:hover ~ %23edge61 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node44:hover ~ %23edge61 text { fill: %23d32f2f; }
+  %23node44:hover ~ %23edge61 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node44:hover ~ %23edge61 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge60 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge60 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge60 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node43:hover ~ %23edge60 text { fill: %23d32f2f; }
+  %23node43:hover ~ %23edge60 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node43:hover ~ %23edge60 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge28 text { fill: %231976d2; }
+  %23node57:hover ~ %23edge28 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node57:hover ~ %23edge28 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node29:hover ~ %23edge28 text { fill: %23d32f2f; }
+  %23node29:hover ~ %23edge28 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node29:hover ~ %23edge28 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node65:hover ~ %23edge13 text { fill: %231976d2; }
+  %23node65:hover ~ %23edge13 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node65:hover ~ %23edge13 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node21:hover ~ %23edge13 text { fill: %23d32f2f; }
+  %23node21:hover ~ %23edge13 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node21:hover ~ %23edge13 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node14:hover ~ %23edge40 text { fill: %231976d2; }
+  %23node14:hover ~ %23edge40 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node14:hover ~ %23edge40 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node35:hover ~ %23edge40 text { fill: %23d32f2f; }
+  %23node35:hover ~ %23edge40 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node35:hover ~ %23edge40 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node46:hover ~ %23edge26 text { fill: %231976d2; }
+  %23node46:hover ~ %23edge26 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node46:hover ~ %23edge26 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node28:hover ~ %23edge26 text { fill: %23d32f2f; }
+  %23node28:hover ~ %23edge26 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node28:hover ~ %23edge26 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge22 text { fill: %231976d2; }
+  %23node57:hover ~ %23edge22 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node57:hover ~ %23edge22 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node26:hover ~ %23edge22 text { fill: %23d32f2f; }
+  %23node26:hover ~ %23edge22 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node26:hover ~ %23edge22 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node55:hover ~ %23edge79 text { fill: %231976d2; }
+  %23node55:hover ~ %23edge79 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node55:hover ~ %23edge79 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node53:hover ~ %23edge79 text { fill: %23d32f2f; }
+  %23node53:hover ~ %23edge79 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node53:hover ~ %23edge79 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge16 text { fill: %231976d2; }
+  %23node57:hover ~ %23edge16 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node57:hover ~ %23edge16 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node23:hover ~ %23edge16 text { fill: %23d32f2f; }
+  %23node23:hover ~ %23edge16 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node23:hover ~ %23edge16 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node36:hover ~ %23edge124 text { fill: %231976d2; }
+  %23node36:hover ~ %23edge124 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node36:hover ~ %23edge124 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node83:hover ~ %23edge124 text { fill: %23d32f2f; }
+  %23node83:hover ~ %23edge124 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node83:hover ~ %23edge124 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node73:hover ~ %23edge114 text { fill: %231976d2; }
+  %23node73:hover ~ %23edge114 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node73:hover ~ %23edge114 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node72:hover ~ %23edge114 text { fill: %23d32f2f; }
+  %23node72:hover ~ %23edge114 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node72:hover ~ %23edge114 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node49:hover ~ %23edge21 text { fill: %231976d2; }
+  %23node49:hover ~ %23edge21 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node49:hover ~ %23edge21 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node25:hover ~ %23edge21 text { fill: %23d32f2f; }
+  %23node25:hover ~ %23edge21 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node25:hover ~ %23edge21 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge24 text { fill: %231976d2; }
+  %23node57:hover ~ %23edge24 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node57:hover ~ %23edge24 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node27:hover ~ %23edge24 text { fill: %23d32f2f; }
+  %23node27:hover ~ %23edge24 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node27:hover ~ %23edge24 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node51:hover ~ %23edge19 text { fill: %231976d2; }
+  %23node51:hover ~ %23edge19 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node51:hover ~ %23edge19 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node24:hover ~ %23edge19 text { fill: %23d32f2f; }
+  %23node24:hover ~ %23edge19 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node24:hover ~ %23edge19 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node12:hover ~ %23edge111 text { fill: %231976d2; }
+  %23node12:hover ~ %23edge111 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node12:hover ~ %23edge111 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node71:hover ~ %23edge111 text { fill: %23d32f2f; }
+  %23node71:hover ~ %23edge111 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node71:hover ~ %23edge111 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node61:hover ~ %23edge15 text { fill: %231976d2; }
+  %23node61:hover ~ %23edge15 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node61:hover ~ %23edge15 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node22:hover ~ %23edge15 text { fill: %23d32f2f; }
+  %23node22:hover ~ %23edge15 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node22:hover ~ %23edge15 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node45:hover ~ %23edge27 text { fill: %231976d2; }
+  %23node45:hover ~ %23edge27 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node45:hover ~ %23edge27 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node28:hover ~ %23edge27 text { fill: %23d32f2f; }
+  %23node28:hover ~ %23edge27 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node28:hover ~ %23edge27 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node62:hover ~ %23edge14 text { fill: %231976d2; }
+  %23node62:hover ~ %23edge14 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node62:hover ~ %23edge14 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node22:hover ~ %23edge14 text { fill: %23d32f2f; }
+  %23node22:hover ~ %23edge14 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node22:hover ~ %23edge14 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node60:hover ~ %23edge3 text { fill: %231976d2; }
+  %23node60:hover ~ %23edge3 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node60:hover ~ %23edge3 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node13:hover ~ %23edge3 text { fill: %23d32f2f; }
+  %23node13:hover ~ %23edge3 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node13:hover ~ %23edge3 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node6:hover ~ %23edge4 text { fill: %231976d2; }
+  %23node6:hover ~ %23edge4 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node6:hover ~ %23edge4 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node13:hover ~ %23edge4 text { fill: %23d32f2f; }
+  %23node13:hover ~ %23edge4 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node13:hover ~ %23edge4 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node12:hover ~ %23edge103 text { fill: %231976d2; }
+  %23node12:hover ~ %23edge103 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node12:hover ~ %23edge103 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node65:hover ~ %23edge103 text { fill: %23d32f2f; }
+  %23node65:hover ~ %23edge103 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node65:hover ~ %23edge103 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node11:hover ~ %23edge71 text { fill: %231976d2; }
+  %23node11:hover ~ %23edge71 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node11:hover ~ %23edge71 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node49:hover ~ %23edge71 text { fill: %23d32f2f; }
+  %23node49:hover ~ %23edge71 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node49:hover ~ %23edge71 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node44:hover ~ %23edge29 text { fill: %231976d2; }
+  %23node44:hover ~ %23edge29 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node44:hover ~ %23edge29 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node29:hover ~ %23edge29 text { fill: %23d32f2f; }
+  %23node29:hover ~ %23edge29 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node29:hover ~ %23edge29 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge18 text { fill: %231976d2; }
+  %23node57:hover ~ %23edge18 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node57:hover ~ %23edge18 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node24:hover ~ %23edge18 text { fill: %23d32f2f; }
+  %23node24:hover ~ %23edge18 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node24:hover ~ %23edge18 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node63:hover ~ %23edge120 text { fill: %231976d2; }
+  %23node63:hover ~ %23edge120 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node63:hover ~ %23edge120 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node78:hover ~ %23edge120 text { fill: %23d32f2f; }
+  %23node78:hover ~ %23edge120 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node78:hover ~ %23edge120 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node30:hover ~ %23edge57 text { fill: %231976d2; }
+  %23node30:hover ~ %23edge57 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node30:hover ~ %23edge57 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node42:hover ~ %23edge57 text { fill: %23d32f2f; }
+  %23node42:hover ~ %23edge57 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node42:hover ~ %23edge57 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node9:hover ~ %23edge77 text { fill: %231976d2; }
+  %23node9:hover ~ %23edge77 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node9:hover ~ %23edge77 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node52:hover ~ %23edge77 text { fill: %23d32f2f; }
+  %23node52:hover ~ %23edge77 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node52:hover ~ %23edge77 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge5 text { fill: %231976d2; }
+  %23node57:hover ~ %23edge5 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node57:hover ~ %23edge5 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node14:hover ~ %23edge5 text { fill: %23d32f2f; }
+  %23node14:hover ~ %23edge5 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node14:hover ~ %23edge5 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node15:hover ~ %23edge9 text { fill: %231976d2; }
+  %23node15:hover ~ %23edge9 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node15:hover ~ %23edge9 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node19:hover ~ %23edge9 text { fill: %23d32f2f; }
+  %23node19:hover ~ %23edge9 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node19:hover ~ %23edge9 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node31:hover ~ %23edge44 text { fill: %231976d2; }
+  %23node31:hover ~ %23edge44 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node31:hover ~ %23edge44 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node36:hover ~ %23edge44 text { fill: %23d32f2f; }
+  %23node36:hover ~ %23edge44 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node36:hover ~ %23edge44 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node52:hover ~ %23edge17 text { fill: %231976d2; }
+  %23node52:hover ~ %23edge17 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node52:hover ~ %23edge17 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node23:hover ~ %23edge17 text { fill: %23d32f2f; }
+  %23node23:hover ~ %23edge17 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node23:hover ~ %23edge17 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node79:hover ~ %23edge122 text { fill: %231976d2; }
+  %23node79:hover ~ %23edge122 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node79:hover ~ %23edge122 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node80:hover ~ %23edge122 text { fill: %23d32f2f; }
+  %23node80:hover ~ %23edge122 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node80:hover ~ %23edge122 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node11:hover ~ %23edge55 text { fill: %231976d2; }
+  %23node11:hover ~ %23edge55 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node11:hover ~ %23edge55 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node41:hover ~ %23edge55 text { fill: %23d32f2f; }
+  %23node41:hover ~ %23edge55 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node41:hover ~ %23edge55 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node8:hover ~ %23edge6 text { fill: %231976d2; }
+  %23node8:hover ~ %23edge6 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node8:hover ~ %23edge6 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node14:hover ~ %23edge6 text { fill: %23d32f2f; }
+  %23node14:hover ~ %23edge6 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node14:hover ~ %23edge6 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node12:hover ~ %23edge109 text { fill: %231976d2; }
+  %23node12:hover ~ %23edge109 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node12:hover ~ %23edge109 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node68:hover ~ %23edge109 text { fill: %23d32f2f; }
+  %23node68:hover ~ %23edge109 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node68:hover ~ %23edge109 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node80:hover ~ %23edge90 text { fill: %231976d2; }
+  %23node80:hover ~ %23edge90 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node80:hover ~ %23edge90 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node58:hover ~ %23edge90 text { fill: %23d32f2f; }
+  %23node58:hover ~ %23edge90 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node58:hover ~ %23edge90 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node81:hover ~ %23edge11 text { fill: %231976d2; }
+  %23node81:hover ~ %23edge11 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node81:hover ~ %23edge11 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge11 text { fill: %23d32f2f; }
+  %23node20:hover ~ %23edge11 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node20:hover ~ %23edge11 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node7:hover ~ %23edge87 text { fill: %231976d2; }
+  %23node7:hover ~ %23edge87 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node7:hover ~ %23edge87 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge87 text { fill: %23d32f2f; }
+  %23node57:hover ~ %23edge87 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node57:hover ~ %23edge87 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node38:hover ~ %23edge38 text { fill: %231976d2; }
+  %23node38:hover ~ %23edge38 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node38:hover ~ %23edge38 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node34:hover ~ %23edge38 text { fill: %23d32f2f; }
+  %23node34:hover ~ %23edge38 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node34:hover ~ %23edge38 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node47:hover ~ %23edge25 text { fill: %231976d2; }
+  %23node47:hover ~ %23edge25 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node47:hover ~ %23edge25 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node27:hover ~ %23edge25 text { fill: %23d32f2f; }
+  %23node27:hover ~ %23edge25 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node27:hover ~ %23edge25 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node29:hover ~ %23edge58 text { fill: %231976d2; }
+  %23node29:hover ~ %23edge58 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node29:hover ~ %23edge58 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node42:hover ~ %23edge58 text { fill: %23d32f2f; }
+  %23node42:hover ~ %23edge58 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node42:hover ~ %23edge58 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node40:hover ~ %23edge35 text { fill: %231976d2; }
+  %23node40:hover ~ %23edge35 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node40:hover ~ %23edge35 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node32:hover ~ %23edge35 text { fill: %23d32f2f; }
+  %23node32:hover ~ %23edge35 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node32:hover ~ %23edge35 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge85 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge85 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge85 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node55:hover ~ %23edge85 text { fill: %23d32f2f; }
+  %23node55:hover ~ %23edge85 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node55:hover ~ %23edge85 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge30 text { fill: %231976d2; }
+  %23node57:hover ~ %23edge30 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node57:hover ~ %23edge30 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node30:hover ~ %23edge30 text { fill: %23d32f2f; }
+  %23node30:hover ~ %23edge30 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node30:hover ~ %23edge30 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node55:hover ~ %23edge123 text { fill: %231976d2; }
+  %23node55:hover ~ %23edge123 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node55:hover ~ %23edge123 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node82:hover ~ %23edge123 text { fill: %23d32f2f; }
+  %23node82:hover ~ %23edge123 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node82:hover ~ %23edge123 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node10:hover ~ %23edge51 text { fill: %231976d2; }
+  %23node10:hover ~ %23edge51 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node10:hover ~ %23edge51 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node39:hover ~ %23edge51 text { fill: %23d32f2f; }
+  %23node39:hover ~ %23edge51 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node39:hover ~ %23edge51 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node3:hover ~ %23edge2 text { fill: %231976d2; }
+  %23node3:hover ~ %23edge2 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node3:hover ~ %23edge2 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node12:hover ~ %23edge2 text { fill: %23d32f2f; }
+  %23node12:hover ~ %23edge2 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node12:hover ~ %23edge2 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node43:hover ~ %23edge31 text { fill: %231976d2; }
+  %23node43:hover ~ %23edge31 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node43:hover ~ %23edge31 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node30:hover ~ %23edge31 text { fill: %23d32f2f; }
+  %23node30:hover ~ %23edge31 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node30:hover ~ %23edge31 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge86 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge86 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge86 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node56:hover ~ %23edge86 text { fill: %23d32f2f; }
+  %23node56:hover ~ %23edge86 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node56:hover ~ %23edge86 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node48:hover ~ %23edge23 text { fill: %231976d2; }
+  %23node48:hover ~ %23edge23 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node48:hover ~ %23edge23 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node26:hover ~ %23edge23 text { fill: %23d32f2f; }
+  %23node26:hover ~ %23edge23 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node26:hover ~ %23edge23 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node42:hover ~ %23edge32 text { fill: %231976d2; }
+  %23node42:hover ~ %23edge32 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node42:hover ~ %23edge32 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node31:hover ~ %23edge32 text { fill: %23d32f2f; }
+  %23node31:hover ~ %23edge32 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node31:hover ~ %23edge32 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node71:hover ~ %23edge118 text { fill: %231976d2; }
+  %23node71:hover ~ %23edge118 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node71:hover ~ %23edge118 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node76:hover ~ %23edge118 text { fill: %23d32f2f; }
+  %23node76:hover ~ %23edge118 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node76:hover ~ %23edge118 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node21:hover ~ %23edge99 text { fill: %231976d2; }
+  %23node21:hover ~ %23edge99 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node21:hover ~ %23edge99 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node64:hover ~ %23edge99 text { fill: %23d32f2f; }
+  %23node64:hover ~ %23edge99 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node64:hover ~ %23edge99 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node41:hover ~ %23edge33 text { fill: %231976d2; }
+  %23node41:hover ~ %23edge33 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node41:hover ~ %23edge33 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node31:hover ~ %23edge33 text { fill: %23d32f2f; }
+  %23node31:hover ~ %23edge33 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node31:hover ~ %23edge33 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge34 text { fill: %231976d2; }
+  %23node57:hover ~ %23edge34 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node57:hover ~ %23edge34 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node32:hover ~ %23edge34 text { fill: %23d32f2f; }
+  %23node32:hover ~ %23edge34 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node32:hover ~ %23edge34 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node21:hover ~ %23edge98 text { fill: %231976d2; }
+  %23node21:hover ~ %23edge98 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node21:hover ~ %23edge98 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node63:hover ~ %23edge98 text { fill: %23d32f2f; }
+  %23node63:hover ~ %23edge98 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node63:hover ~ %23edge98 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node25:hover ~ %23edge46 text { fill: %231976d2; }
+  %23node25:hover ~ %23edge46 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node25:hover ~ %23edge46 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node36:hover ~ %23edge46 text { fill: %23d32f2f; }
+  %23node36:hover ~ %23edge46 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node36:hover ~ %23edge46 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node50:hover ~ %23edge20 text { fill: %231976d2; }
+  %23node50:hover ~ %23edge20 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node50:hover ~ %23edge20 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node25:hover ~ %23edge20 text { fill: %23d32f2f; }
+  %23node25:hover ~ %23edge20 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node25:hover ~ %23edge20 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node57:hover ~ %23edge36 text { fill: %231976d2; }
+  %23node57:hover ~ %23edge36 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node57:hover ~ %23edge36 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node33:hover ~ %23edge36 text { fill: %23d32f2f; }
+  %23node33:hover ~ %23edge36 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node33:hover ~ %23edge36 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node1:hover ~ %23edge91 text { fill: %231976d2; }
+  %23node1:hover ~ %23edge91 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node1:hover ~ %23edge91 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node59:hover ~ %23edge91 text { fill: %23d32f2f; }
+  %23node59:hover ~ %23edge91 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node59:hover ~ %23edge91 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node9:hover ~ %23edge69 text { fill: %231976d2; }
+  %23node9:hover ~ %23edge69 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node9:hover ~ %23edge69 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node48:hover ~ %23edge69 text { fill: %23d32f2f; }
+  %23node48:hover ~ %23edge69 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node48:hover ~ %23edge69 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node39:hover ~ %23edge37 text { fill: %231976d2; }
+  %23node39:hover ~ %23edge37 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node39:hover ~ %23edge37 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node33:hover ~ %23edge37 text { fill: %23d32f2f; }
+  %23node33:hover ~ %23edge37 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node33:hover ~ %23edge37 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node72:hover ~ %23edge1 text { fill: %231976d2; }
+  %23node72:hover ~ %23edge1 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node72:hover ~ %23edge1 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node12:hover ~ %23edge1 text { fill: %23d32f2f; }
+  %23node12:hover ~ %23edge1 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node12:hover ~ %23edge1 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node59:hover ~ %23edge41 text { fill: %231976d2; }
+  %23node59:hover ~ %23edge41 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node59:hover ~ %23edge41 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node36:hover ~ %23edge41 text { fill: %23d32f2f; }
+  %23node36:hover ~ %23edge41 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node36:hover ~ %23edge41 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node34:hover ~ %23edge42 text { fill: %231976d2; }
+  %23node34:hover ~ %23edge42 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node34:hover ~ %23edge42 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node36:hover ~ %23edge42 text { fill: %23d32f2f; }
+  %23node36:hover ~ %23edge42 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node36:hover ~ %23edge42 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node35:hover ~ %23edge10 text { fill: %231976d2; }
+  %23node35:hover ~ %23edge10 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node35:hover ~ %23edge10 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge10 text { fill: %23d32f2f; }
+  %23node20:hover ~ %23edge10 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node20:hover ~ %23edge10 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node53:hover ~ %23edge43 text { fill: %231976d2; }
+  %23node53:hover ~ %23edge43 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node53:hover ~ %23edge43 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node36:hover ~ %23edge43 text { fill: %23d32f2f; }
+  %23node36:hover ~ %23edge43 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node36:hover ~ %23edge43 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node68:hover ~ %23edge12 text { fill: %231976d2; }
+  %23node68:hover ~ %23edge12 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node68:hover ~ %23edge12 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node21:hover ~ %23edge12 text { fill: %23d32f2f; }
+  %23node21:hover ~ %23edge12 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node21:hover ~ %23edge12 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node28:hover ~ %23edge45 text { fill: %231976d2; }
+  %23node28:hover ~ %23edge45 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node28:hover ~ %23edge45 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node36:hover ~ %23edge45 text { fill: %23d32f2f; }
+  %23node36:hover ~ %23edge45 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node36:hover ~ %23edge45 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node19:hover ~ %23edge7 text { fill: %231976d2; }
+  %23node19:hover ~ %23edge7 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node19:hover ~ %23edge7 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge7 text { fill: %23d32f2f; }
+  %23node20:hover ~ %23edge7 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node20:hover ~ %23edge7 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node32:hover ~ %23edge50 text { fill: %231976d2; }
+  %23node32:hover ~ %23edge50 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node32:hover ~ %23edge50 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node38:hover ~ %23edge50 text { fill: %23d32f2f; }
+  %23node38:hover ~ %23edge50 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node38:hover ~ %23edge50 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node16:hover ~ %23edge8 text { fill: %231976d2; }
+  %23node16:hover ~ %23edge8 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node16:hover ~ %23edge8 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node19:hover ~ %23edge8 text { fill: %23d32f2f; }
+  %23node19:hover ~ %23edge8 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node19:hover ~ %23edge8 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node37:hover ~ %23edge39 text { fill: %231976d2; }
+  %23node37:hover ~ %23edge39 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node37:hover ~ %23edge39 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node34:hover ~ %23edge39 text { fill: %23d32f2f; }
+  %23node34:hover ~ %23edge39 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node34:hover ~ %23edge39 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node11:hover ~ %23edge47 text { fill: %231976d2; }
+  %23node11:hover ~ %23edge47 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node11:hover ~ %23edge47 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node37:hover ~ %23edge47 text { fill: %23d32f2f; }
+  %23node37:hover ~ %23edge47 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node37:hover ~ %23edge47 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge48 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge48 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge48 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node37:hover ~ %23edge48 text { fill: %23d32f2f; }
+  %23node37:hover ~ %23edge48 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node37:hover ~ %23edge48 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node33:hover ~ %23edge49 text { fill: %231976d2; }
+  %23node33:hover ~ %23edge49 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node33:hover ~ %23edge49 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node38:hover ~ %23edge49 text { fill: %23d32f2f; }
+  %23node38:hover ~ %23edge49 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node38:hover ~ %23edge49 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node55:hover ~ %23edge82 text { fill: %231976d2; }
+  %23node55:hover ~ %23edge82 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node55:hover ~ %23edge82 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node54:hover ~ %23edge82 text { fill: %23d32f2f; }
+  %23node54:hover ~ %23edge82 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node54:hover ~ %23edge82 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge52 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge52 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge52 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node39:hover ~ %23edge52 text { fill: %23d32f2f; }
+  %23node39:hover ~ %23edge52 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node39:hover ~ %23edge52 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node9:hover ~ %23edge53 text { fill: %231976d2; }
+  %23node9:hover ~ %23edge53 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node9:hover ~ %23edge53 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node40:hover ~ %23edge53 text { fill: %23d32f2f; }
+  %23node40:hover ~ %23edge53 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node40:hover ~ %23edge53 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge56 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge56 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge56 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node41:hover ~ %23edge56 text { fill: %23d32f2f; }
+  %23node41:hover ~ %23edge56 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node41:hover ~ %23edge56 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node82:hover ~ %23edge81 text { fill: %231976d2; }
+  %23node82:hover ~ %23edge81 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node82:hover ~ %23edge81 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node53:hover ~ %23edge81 text { fill: %23d32f2f; }
+  %23node53:hover ~ %23edge81 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node53:hover ~ %23edge81 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge70 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge70 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge70 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node48:hover ~ %23edge70 text { fill: %23d32f2f; }
+  %23node48:hover ~ %23edge70 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node48:hover ~ %23edge70 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node20:hover ~ %23edge54 text { fill: %231976d2; }
+  %23node20:hover ~ %23edge54 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node20:hover ~ %23edge54 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node40:hover ~ %23edge54 text { fill: %23d32f2f; }
+  %23node40:hover ~ %23edge54 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node40:hover ~ %23edge54 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node59:hover ~ %23edge121 text { fill: %231976d2; }
+  %23node59:hover ~ %23edge121 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node59:hover ~ %23edge121 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node79:hover ~ %23edge121 text { fill: %23d32f2f; }
+  %23node79:hover ~ %23edge121 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node79:hover ~ %23edge121 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node10:hover ~ %23edge59 text { fill: %231976d2; }
+  %23node10:hover ~ %23edge59 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node10:hover ~ %23edge59 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node43:hover ~ %23edge59 text { fill: %23d32f2f; }
+  %23node43:hover ~ %23edge59 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node43:hover ~ %23edge59 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+>
+
+187651522685312 [label=<<b>Parameter 0</b><br/>f32[1,16,1024]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+187651522701088 [label=<<b>Parameter 1</b><br/>f32[1024]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#cbae82", fillcolor="#ffe0b2"];
+187651522704720 [label=<<b>Parameter 9</b><br/>f32[1024,1536]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+187651522699648 [label=<<b>Parameter 8</b><br/>f32[16,64]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#cbae82", fillcolor="#ffe0b2"];
+187651522768768 [label=<<b>Parameter 5</b><br/>f32[4,64]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#cbae82", fillcolor="#ffe0b2"];
+187651522833232 [label=<<b>Parameter 6</b><br/>f32[1024,1024]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+187651522841680 [label=<<b>Parameter 7</b><br/>f32[1024]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#cbae82", fillcolor="#ffe0b2"];
+187651522845264 [label=<<b>Parameter 10</b><br/>f32[1024,8]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+187651522778928 [label=<<b>Parameter 3</b><br/>f32[8,1024,768]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+187651522884896 [label=<<b>Parameter 4</b><br/>f32[8,1024,768]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+187651522888080 [label=<<b>Parameter 2</b><br/>f32[8,768,1024]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+187651523686272 [label=<<b>dot</b><br/>lhs_contracting_dims={1}, rhs_contracting_dims={0}<br/>f32[16,1536]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651523689024 [label=<<b>dot.1</b><br/>lhs_contracting_dims={1}, rhs_contracting_dims={0}<br/>f32[16,1024]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651523692832 [label=<<b>dot.2</b><br/>lhs_contracting_dims={1}, rhs_contracting_dims={0}<br/>f32[16,8]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+subgraph cluster_187651523746544 {
+style=rounded; color=black;
+label = <Subcomputation for <b>sort</b><br/>compare-greater-than.1>;
+labelloc = t;
+tooltip = " ";
+187651523736192 [label=<<b>Parameter 0</b><br/>f32[]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#cbae82", fillcolor="#ffe0b2"];
+187651523736464 [label=<<b>Parameter 1</b><br/>f32[]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#cbae82", fillcolor="#ffe0b2"];
+187651523737088 [label=<<b>Parameter 2</b><br/>s32[]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#cbae82", fillcolor="#ffe0b2"];
+187651523747200 [label=<<b>Parameter 3</b><br/>s32[]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#cbae82", fillcolor="#ffe0b2"];
+187651523808576 [label=<<b>select_compare_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>pred[]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+
+}  // cluster_187651523746544
+
+187651523704112 [label=<<b>sort</b><br/>dimensions={2}<br/>is_stable=true<br/>(f32[1,16,8]{2,1,0}, s32[1,16,8]{2,1,0})>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9e9e9e", fillcolor="white"];
+187651522845984 [label=<<b>dot.3</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={2}, rhs_batch_dims={0}, rhs_contracting_dims={2}<br/>f32[16,16,16]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651522833856 [label=<<b>dot.4</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={2}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,16,64]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651522420432 [label=<<b>dot.5</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651523594272 [label=<<b>dot.6</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651523656640 [label=<<b>dot.7</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,1024]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651523461104 [label=<<b>dot.8</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651523571120 [label=<<b>dot.9</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651522577776 [label=<<b>dot.10</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,1024]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651522677392 [label=<<b>dot.11</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651522597536 [label=<<b>dot.12</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651522598464 [label=<<b>dot.13</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,1024]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651523547792 [label=<<b>dot.14</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651522688224 [label=<<b>dot.15</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651522889056 [label=<<b>dot.16</b><br/>lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}<br/>f32[16,1024]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="white", color="#003c8f", fillcolor="#1565c0"];
+187651523481776 [label=<<b>bitcast.21</b><br/>f32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9e9e9e", fillcolor="white"];
+187651523776592 [label=<<b>add_add_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,1024]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523449808 [label=<<b>select_bitcast_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,768,1024]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523813856 [label=<<b>multiply_bitcast_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651522494704 [label=<<b>select_bitcast_fusion.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024,768]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523573776 [label=<<b>select_bitcast_fusion.2</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024,768]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523544736 [label=<<b>select_bitcast_fusion.3</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,768,1024]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523462592 [label=<<b>multiply_bitcast_fusion.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651522573792 [label=<<b>select_bitcast_fusion.4</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024,768]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523820368 [label=<<b>select_bitcast_fusion.5</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024,768]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524088032 [label=<<b>select_bitcast_fusion.6</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,768,1024]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523759968 [label=<<b>multiply_bitcast_fusion.2</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524189376 [label=<<b>select_bitcast_fusion.7</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024,768]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524308480 [label=<<b>select_bitcast_fusion.8</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024,768]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524051760 [label=<<b>select_bitcast_fusion.9</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,768,1024]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523981344 [label=<<b>multiply_bitcast_fusion.3</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,768]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524000448 [label=<<b>select_bitcast_fusion.10</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024,768]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524143392 [label=<<b>select_bitcast_fusion.11</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024,768]{2,1,0}<br/><b>operand 1</b> = tuple-element 1 of sort s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524247184 [label=<<b>broadcast_divide_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,4]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524257856 [label=<<b>divide_reduce_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524268640 [label=<<b>subtract_exponential_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,4]{2,1,0}<br/><b>operand 1</b> = tuple-element 0 of sort f32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524283552 [label=<<b>slice_reduce_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16]{1,0}<br/><b>operand</b> = tuple-element 0 of sort f32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524290176 [label=<<b>multiply_bitcast_fusion.4</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524342896 [label=<<b>add_rsqrt_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524361232 [label=<<b>bitcast_add_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,1024]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524365568 [label=<<b>copy_bitcast_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524371712 [label=<<b>broadcast_bitcast_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,16,64]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524387776 [label=<<b>divide_bitcast_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,16,16]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524395632 [label=<<b>subtract_exponential_fusion.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,16,16]{3,2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524471456 [label=<<b>select_reduce_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,16]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524499440 [label=<<b>broadcast_bitcast_fusion.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,16,64]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524567504 [label=<<b>add_rsqrt_fusion.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,4]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524585968 [label=<<b>bitcast_multiply_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,4,64]{3,2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524592432 [label=<<b>copy_bitcast_fusion.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,16,64]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524650288 [label=<<b>negate_power_fusion</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[32]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524662128 [label=<<b>add_rsqrt_fusion.2</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,16]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524677760 [label=<<b>bitcast_multiply_fusion.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,16,64]{3,2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524684224 [label=<<b>multiply_bitcast_fusion.5</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[16,1024]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651524695920 [label=<<b>add_rsqrt_fusion.3</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651522555552 [label=<<b>wrapped_multiply</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,1024]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651522599552 [label=<<b>wrapped_reduce-window</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,32]{2,1,0}<br/><b>operand 1</b> = f32[] 0>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523515168 [label=<<b>wrapped_reduce-window.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,16,2]{3,2,1,0}<br/><b>operand 1</b> = f32[] 0>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523634720 [label=<<b>wrapped_reduce-window.2</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,4,2]{3,2,1,0}<br/><b>operand 1</b> = f32[] 0>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651522680256 [label=<<b>wrapped_reduce</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,16]{2,1,0}<br/><b>operand 1</b> = f32[] 0>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523590944 [label=<<b>wrapped_multiply.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,1024]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651522888704 [label=<<b>wrapped_reduce-window.3</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16,32]{2,1,0}<br/><b>operand 1</b> = f32[] 0>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651523235328 [label=<<b>wrapped_iota</b><br/>fusion:kLoop<br/>kind=kLoop<br/>s32[1,16,8]{2,1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+187651521924656 [label=<<b>wrapped_reduce.1</b><br/>fusion:kLoop<br/>kind=kLoop<br/>f32[1,16]{1,0}<br/><b>operand 1</b> = f32[] 0>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#9ea7aa", fillcolor="#cfd8dc"];
+cluster_187651522809040 [label=<ROOT>, shape=circle, tooltip=" ", style="filled", fontcolor="black", color="#8c7b75", fillcolor="#bcaaa4"];
+187651524684224 -> 187651523686272 [arrowhead=normal tooltip="multiply_bitcast_fusion.5 -> dot"  headlabel="0", labeldistance=2];
+187651522704720 -> 187651523686272 [arrowhead=normal tooltip="Arg_9.10 -> dot"  headlabel="1", labeldistance=2];
+187651524365568 -> 187651523689024 [arrowhead=normal tooltip="copy_bitcast_fusion -> dot.1"  headlabel="0", labeldistance=2];
+187651522833232 -> 187651523689024 [arrowhead=normal tooltip="Arg_6.7 -> dot.1"  headlabel="1", labeldistance=2];
+187651524290176 -> 187651523692832 [arrowhead=normal tooltip="multiply_bitcast_fusion.4 -> dot.2"  headlabel="0", labeldistance=2];
+187651522845264 -> 187651523692832 [arrowhead=normal tooltip="Arg_10.11 -> dot.2"  headlabel="1", labeldistance=2];
+187651523808576 -> 187651523704112 [ltail="cluster_187651523746544", style="dashed" tooltip="compare-greater-than.1 -> sort"];
+187651523736464 -> 187651523808576 [arrowhead=empty tooltip="p.0.rhs.1 -> select_compare_fusion"  headlabel="0", labeldistance=2];
+187651523736192 -> 187651523808576 [arrowhead=empty tooltip="p.0.lhs.1 -> select_compare_fusion"  headlabel="1", labeldistance=2];
+187651523481776 -> 187651523704112 [arrowhead=empty tooltip="bitcast.21 -> sort"  headlabel="0", labeldistance=2];
+187651523235328 -> 187651523704112 [arrowhead=empty tooltip="wrapped_iota -> sort"  headlabel="1", labeldistance=2];
+187651524592432 -> 187651522845984 [arrowhead=normal tooltip="copy_bitcast_fusion.1 -> dot.3"  headlabel="0", labeldistance=2];
+187651524499440 -> 187651522845984 [arrowhead=normal tooltip="broadcast_bitcast_fusion.1 -> dot.3"  headlabel="1", labeldistance=2];
+187651524387776 -> 187651522833856 [arrowhead=normal tooltip="divide_bitcast_fusion -> dot.4"  headlabel="0", labeldistance=2];
+187651524371712 -> 187651522833856 [arrowhead=normal tooltip="broadcast_bitcast_fusion -> dot.4"  headlabel="1", labeldistance=2];
+187651524290176 -> 187651522420432 [arrowhead=normal tooltip="multiply_bitcast_fusion.4 -> dot.5"  headlabel="0", labeldistance=2];
+187651524143392 -> 187651522420432 [arrowhead=normal tooltip="select_bitcast_fusion.11 -> dot.5"  headlabel="1", labeldistance=2];
+187651524290176 -> 187651523594272 [arrowhead=normal tooltip="multiply_bitcast_fusion.4 -> dot.6"  headlabel="0", labeldistance=2];
+187651524000448 -> 187651523594272 [arrowhead=normal tooltip="select_bitcast_fusion.10 -> dot.6"  headlabel="1", labeldistance=2];
+187651523981344 -> 187651523656640 [arrowhead=normal tooltip="multiply_bitcast_fusion.3 -> dot.7"  headlabel="0", labeldistance=2];
+187651524051760 -> 187651523656640 [arrowhead=normal tooltip="select_bitcast_fusion.9 -> dot.7"  headlabel="1", labeldistance=2];
+187651524290176 -> 187651523461104 [arrowhead=normal tooltip="multiply_bitcast_fusion.4 -> dot.8"  headlabel="0", labeldistance=2];
+187651524308480 -> 187651523461104 [arrowhead=normal tooltip="select_bitcast_fusion.8 -> dot.8"  headlabel="1", labeldistance=2];
+187651524290176 -> 187651523571120 [arrowhead=normal tooltip="multiply_bitcast_fusion.4 -> dot.9"  headlabel="0", labeldistance=2];
+187651524189376 -> 187651523571120 [arrowhead=normal tooltip="select_bitcast_fusion.7 -> dot.9"  headlabel="1", labeldistance=2];
+187651523759968 -> 187651522577776 [arrowhead=normal tooltip="multiply_bitcast_fusion.2 -> dot.10"  headlabel="0", labeldistance=2];
+187651524088032 -> 187651522577776 [arrowhead=normal tooltip="select_bitcast_fusion.6 -> dot.10"  headlabel="1", labeldistance=2];
+187651524290176 -> 187651522677392 [arrowhead=normal tooltip="multiply_bitcast_fusion.4 -> dot.11"  headlabel="0", labeldistance=2];
+187651523820368 -> 187651522677392 [arrowhead=normal tooltip="select_bitcast_fusion.5 -> dot.11"  headlabel="1", labeldistance=2];
+187651524290176 -> 187651522597536 [arrowhead=normal tooltip="multiply_bitcast_fusion.4 -> dot.12"  headlabel="0", labeldistance=2];
+187651522573792 -> 187651522597536 [arrowhead=normal tooltip="select_bitcast_fusion.4 -> dot.12"  headlabel="1", labeldistance=2];
+187651523462592 -> 187651522598464 [arrowhead=normal tooltip="multiply_bitcast_fusion.1 -> dot.13"  headlabel="0", labeldistance=2];
+187651523544736 -> 187651522598464 [arrowhead=normal tooltip="select_bitcast_fusion.3 -> dot.13"  headlabel="1", labeldistance=2];
+187651524290176 -> 187651523547792 [arrowhead=normal tooltip="multiply_bitcast_fusion.4 -> dot.14"  headlabel="0", labeldistance=2];
+187651523573776 -> 187651523547792 [arrowhead=normal tooltip="select_bitcast_fusion.2 -> dot.14"  headlabel="1", labeldistance=2];
+187651524290176 -> 187651522688224 [arrowhead=normal tooltip="multiply_bitcast_fusion.4 -> dot.15"  headlabel="0", labeldistance=2];
+187651522494704 -> 187651522688224 [arrowhead=normal tooltip="select_bitcast_fusion.1 -> dot.15"  headlabel="1", labeldistance=2];
+187651523813856 -> 187651522889056 [arrowhead=normal tooltip="multiply_bitcast_fusion -> dot.16"  headlabel="0", labeldistance=2];
+187651523449808 -> 187651522889056 [arrowhead=normal tooltip="select_bitcast_fusion -> dot.16"  headlabel="1", labeldistance=2];
+187651523692832 -> 187651523481776 [arrowhead=empty tooltip="dot.2 -> bitcast.21" ];
+187651524361232 -> 187651523776592 [arrowhead=normal tooltip="bitcast_add_fusion -> add_add_fusion"  headlabel="0", labeldistance=2];
+187651522889056 -> 187651523776592 [arrowhead=normal tooltip="dot.16 -> add_add_fusion"  headlabel="1", labeldistance=2];
+187651524247184 -> 187651523776592 [arrowhead=empty tooltip="broadcast_divide_fusion -> add_add_fusion"  headlabel="2", labeldistance=2];
+187651522598464 -> 187651523776592 [arrowhead=normal tooltip="dot.13 -> add_add_fusion"  headlabel="3", labeldistance=2];
+187651522577776 -> 187651523776592 [arrowhead=normal tooltip="dot.10 -> add_add_fusion"  headlabel="4", labeldistance=2];
+187651523656640 -> 187651523776592 [arrowhead=normal tooltip="dot.7 -> add_add_fusion"  headlabel="5", labeldistance=2];
+187651522888080 -> 187651523449808 [arrowhead=normal tooltip="Arg_2.3 -> select_bitcast_fusion"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651523449808 [arrowhead=empty tooltip="sort -> select_bitcast_fusion"  headlabel="1", labeldistance=2];
+187651522688224 -> 187651523813856 [arrowhead=normal tooltip="dot.15 -> multiply_bitcast_fusion"  headlabel="0", labeldistance=2];
+187651523547792 -> 187651523813856 [arrowhead=normal tooltip="dot.14 -> multiply_bitcast_fusion"  headlabel="1", labeldistance=2];
+187651522884896 -> 187651522494704 [arrowhead=normal tooltip="Arg_4.5 -> select_bitcast_fusion.1"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651522494704 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.1"  headlabel="1", labeldistance=2];
+187651522778928 -> 187651523573776 [arrowhead=normal tooltip="Arg_3.4 -> select_bitcast_fusion.2"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651523573776 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.2"  headlabel="1", labeldistance=2];
+187651522888080 -> 187651523544736 [arrowhead=normal tooltip="Arg_2.3 -> select_bitcast_fusion.3"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651523544736 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.3"  headlabel="1", labeldistance=2];
+187651522597536 -> 187651523462592 [arrowhead=normal tooltip="dot.12 -> multiply_bitcast_fusion.1"  headlabel="0", labeldistance=2];
+187651522677392 -> 187651523462592 [arrowhead=normal tooltip="dot.11 -> multiply_bitcast_fusion.1"  headlabel="1", labeldistance=2];
+187651522884896 -> 187651522573792 [arrowhead=normal tooltip="Arg_4.5 -> select_bitcast_fusion.4"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651522573792 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.4"  headlabel="1", labeldistance=2];
+187651522778928 -> 187651523820368 [arrowhead=normal tooltip="Arg_3.4 -> select_bitcast_fusion.5"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651523820368 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.5"  headlabel="1", labeldistance=2];
+187651522888080 -> 187651524088032 [arrowhead=normal tooltip="Arg_2.3 -> select_bitcast_fusion.6"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651524088032 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.6"  headlabel="1", labeldistance=2];
+187651523571120 -> 187651523759968 [arrowhead=normal tooltip="dot.9 -> multiply_bitcast_fusion.2"  headlabel="0", labeldistance=2];
+187651523461104 -> 187651523759968 [arrowhead=normal tooltip="dot.8 -> multiply_bitcast_fusion.2"  headlabel="1", labeldistance=2];
+187651522884896 -> 187651524189376 [arrowhead=normal tooltip="Arg_4.5 -> select_bitcast_fusion.7"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651524189376 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.7"  headlabel="1", labeldistance=2];
+187651522778928 -> 187651524308480 [arrowhead=normal tooltip="Arg_3.4 -> select_bitcast_fusion.8"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651524308480 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.8"  headlabel="1", labeldistance=2];
+187651522888080 -> 187651524051760 [arrowhead=normal tooltip="Arg_2.3 -> select_bitcast_fusion.9"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651524051760 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.9"  headlabel="1", labeldistance=2];
+187651523594272 -> 187651523981344 [arrowhead=normal tooltip="dot.6 -> multiply_bitcast_fusion.3"  headlabel="0", labeldistance=2];
+187651522420432 -> 187651523981344 [arrowhead=normal tooltip="dot.5 -> multiply_bitcast_fusion.3"  headlabel="1", labeldistance=2];
+187651522884896 -> 187651524000448 [arrowhead=normal tooltip="Arg_4.5 -> select_bitcast_fusion.10"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651524000448 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.10"  headlabel="1", labeldistance=2];
+187651522778928 -> 187651524143392 [arrowhead=normal tooltip="Arg_3.4 -> select_bitcast_fusion.11"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651524143392 [arrowhead=empty tooltip="sort -> select_bitcast_fusion.11"  headlabel="1", labeldistance=2];
+187651524268640 -> 187651524247184 [arrowhead=empty tooltip="subtract_exponential_fusion -> broadcast_divide_fusion"  headlabel="0", labeldistance=2];
+187651524257856 -> 187651524247184 [arrowhead=empty tooltip="divide_reduce_fusion -> broadcast_divide_fusion"  headlabel="1", labeldistance=2];
+187651521924656 -> 187651524247184 [arrowhead=empty tooltip="wrapped_reduce.1 -> broadcast_divide_fusion"  headlabel="2", labeldistance=2];
+187651524268640 -> 187651524257856 [arrowhead=empty tooltip="subtract_exponential_fusion -> divide_reduce_fusion"  headlabel="0", labeldistance=2];
+187651521924656 -> 187651524257856 [arrowhead=empty tooltip="wrapped_reduce.1 -> divide_reduce_fusion"  headlabel="1", labeldistance=2];
+187651524283552 -> 187651524268640 [arrowhead=empty tooltip="slice_reduce_fusion -> subtract_exponential_fusion"  headlabel="0", labeldistance=2];
+187651523704112 -> 187651524268640 [arrowhead=empty tooltip="sort -> subtract_exponential_fusion"  headlabel="1", labeldistance=2];
+187651523704112 -> 187651524283552 [arrowhead=empty tooltip="sort -> slice_reduce_fusion" ];
+187651522841680 -> 187651524290176 [arrowhead=empty tooltip="Arg_7.8 -> multiply_bitcast_fusion.4"  headlabel="0", labeldistance=2];
+187651524361232 -> 187651524290176 [arrowhead=normal tooltip="bitcast_add_fusion -> multiply_bitcast_fusion.4"  headlabel="1", labeldistance=2];
+187651524342896 -> 187651524290176 [arrowhead=empty tooltip="add_rsqrt_fusion -> multiply_bitcast_fusion.4"  headlabel="2", labeldistance=2];
+187651522888704 -> 187651524342896 [arrowhead=empty tooltip="wrapped_reduce-window.3 -> add_rsqrt_fusion" ];
+187651522685312 -> 187651524361232 [arrowhead=normal tooltip="Arg_0.1 -> bitcast_add_fusion"  headlabel="0", labeldistance=2];
+187651523689024 -> 187651524361232 [arrowhead=normal tooltip="dot.1 -> bitcast_add_fusion"  headlabel="1", labeldistance=2];
+187651522833856 -> 187651524365568 [arrowhead=normal tooltip="dot.4 -> copy_bitcast_fusion" ];
+187651523686272 -> 187651524371712 [arrowhead=normal tooltip="dot -> broadcast_bitcast_fusion" ];
+187651524395632 -> 187651524387776 [arrowhead=normal tooltip="subtract_exponential_fusion.1 -> divide_bitcast_fusion"  headlabel="0", labeldistance=2];
+187651522680256 -> 187651524387776 [arrowhead=empty tooltip="wrapped_reduce -> divide_bitcast_fusion"  headlabel="1", labeldistance=2];
+187651524471456 -> 187651524395632 [arrowhead=empty tooltip="select_reduce_fusion -> subtract_exponential_fusion.1"  headlabel="0", labeldistance=2];
+187651522845984 -> 187651524395632 [arrowhead=normal tooltip="dot.3 -> subtract_exponential_fusion.1"  headlabel="1", labeldistance=2];
+187651522845984 -> 187651524471456 [arrowhead=normal tooltip="dot.3 -> select_reduce_fusion" ];
+187651522768768 -> 187651524499440 [arrowhead=empty tooltip="Arg_5.6 -> broadcast_bitcast_fusion.1"  headlabel="0", labeldistance=2];
+187651524567504 -> 187651524499440 [arrowhead=empty tooltip="add_rsqrt_fusion.1 -> broadcast_bitcast_fusion.1"  headlabel="1", labeldistance=2];
+187651524650288 -> 187651524499440 [arrowhead=empty tooltip="negate_power_fusion -> broadcast_bitcast_fusion.1"  headlabel="2", labeldistance=2];
+187651523686272 -> 187651524499440 [arrowhead=normal tooltip="dot -> broadcast_bitcast_fusion.1"  headlabel="3", labeldistance=2];
+187651523634720 -> 187651524567504 [arrowhead=empty tooltip="wrapped_reduce-window.2 -> add_rsqrt_fusion.1" ];
+187651523686272 -> 187651524585968 [arrowhead=normal tooltip="dot -> bitcast_multiply_fusion" ];
+187651524650288 -> 187651524592432 [arrowhead=empty tooltip="negate_power_fusion -> copy_bitcast_fusion.1"  headlabel="0", labeldistance=2];
+187651522699648 -> 187651524592432 [arrowhead=empty tooltip="Arg_8.9 -> copy_bitcast_fusion.1"  headlabel="1", labeldistance=2];
+187651524662128 -> 187651524592432 [arrowhead=empty tooltip="add_rsqrt_fusion.2 -> copy_bitcast_fusion.1"  headlabel="2", labeldistance=2];
+187651523686272 -> 187651524592432 [arrowhead=normal tooltip="dot -> copy_bitcast_fusion.1"  headlabel="3", labeldistance=2];
+187651523515168 -> 187651524662128 [arrowhead=empty tooltip="wrapped_reduce-window.1 -> add_rsqrt_fusion.2" ];
+187651523686272 -> 187651524677760 [arrowhead=normal tooltip="dot -> bitcast_multiply_fusion.1" ];
+187651522701088 -> 187651524684224 [arrowhead=empty tooltip="Arg_1.2 -> multiply_bitcast_fusion.5"  headlabel="0", labeldistance=2];
+187651522685312 -> 187651524684224 [arrowhead=normal tooltip="Arg_0.1 -> multiply_bitcast_fusion.5"  headlabel="1", labeldistance=2];
+187651524695920 -> 187651524684224 [arrowhead=empty tooltip="add_rsqrt_fusion.3 -> multiply_bitcast_fusion.5"  headlabel="2", labeldistance=2];
+187651522599552 -> 187651524695920 [arrowhead=empty tooltip="wrapped_reduce-window -> add_rsqrt_fusion.3" ];
+187651522685312 -> 187651522555552 [arrowhead=normal tooltip="Arg_0.1 -> wrapped_multiply" ];
+187651522555552 -> 187651522599552 [arrowhead=normal tooltip="wrapped_multiply -> wrapped_reduce-window"  headlabel="0", labeldistance=2];
+187651524677760 -> 187651523515168 [arrowhead=normal tooltip="bitcast_multiply_fusion.1 -> wrapped_reduce-window.1"  headlabel="0", labeldistance=2];
+187651524585968 -> 187651523634720 [arrowhead=normal tooltip="bitcast_multiply_fusion -> wrapped_reduce-window.2"  headlabel="0", labeldistance=2];
+187651524395632 -> 187651522680256 [arrowhead=normal tooltip="subtract_exponential_fusion.1 -> wrapped_reduce"  headlabel="0", labeldistance=2];
+187651524361232 -> 187651523590944 [arrowhead=normal tooltip="bitcast_add_fusion -> wrapped_multiply.1" ];
+187651523590944 -> 187651522888704 [arrowhead=normal tooltip="wrapped_multiply.1 -> wrapped_reduce-window.3"  headlabel="0", labeldistance=2];
+187651524268640 -> 187651521924656 [arrowhead=empty tooltip="subtract_exponential_fusion -> wrapped_reduce.1"  headlabel="0", labeldistance=2];
+187651523776592 -> cluster_187651522809040 [tooltip=" "];
+}

@@ -1,0 +1,9 @@
+HloModule jit_squeeze, entry_computation_layout={(u32[1,2]{1,0})->u32[2]{0}}, allow_spmd_sharding_propagation_to_parameters={true}, allow_spmd_sharding_propagation_to_output={true}
+
+ENTRY %main.5 (Arg_0.1: u32[1,2]) -> u32[2] {
+  %Arg_0.1 = u32[1,2]{1,0} parameter(0), metadata={op_name="args[0]"}
+  %custom-call.2 = u32[1,2]{1,0} custom-call(%Arg_0.1), custom_call_target="Sharding", sharding={replicated}, backend_config="unspecified_dims=[0]"
+  %reshape.3 = u32[2]{0} reshape(%custom-call.2), metadata={op_name="jit(squeeze)/jit(main)/squeeze" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=133}
+  ROOT %custom-call.4 = u32[2]{0} custom-call(%reshape.3), custom_call_target="Sharding", sharding={replicated}
+}
+

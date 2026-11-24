@@ -1,0 +1,17 @@
+01_dot: GEMM tile 优化 (ARM NEON → 8,8,1)
+
+测试矩阵大小: 512x512x512 (f32)
+测试方法: 同一二进制，运行时通过 xla_backend_extra_options 切换 tile
+
+结果:
+  tile (8,8,1) : 31.52ms  ← 最优 (我们的默认值)
+  tile (12,12,1): 32.03ms
+  tile (11,9,1) : 33.06ms  ← Broadwell 默认 (基线)
+  tile (6,6,1)  : 33.27ms
+  tile (4,4,1)  : 33.28ms
+
+vs 基线提升: +4.7%
+
+修改文件: xla/service/cpu/dot_op_emitter.cc
+  GetGemmTileSize(): vector_register_byte_size()<=16 → (8,8,1)
+  GetGemvTilingFactor(): vector_register_byte_size()<=16 → 4

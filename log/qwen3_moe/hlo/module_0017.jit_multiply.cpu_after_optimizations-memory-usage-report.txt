@@ -1,0 +1,15 @@
+Total bytes used: 41943044 (40.00MiB)
+
+Allocations sorted by size:
+
+cumulative_size; total_size - cumulative_size; allocation
+------------------------------------------------------------------------------
+  20.00MiB( 50%);   20.00MiB; allocation 0: size 20.00MiB, output shape is |f32[2048,2560]|, maybe-live-out:
+  40.00MiB(100%);         4B; allocation 1: size 20.00MiB, parameter 0, shape |f32[2048,2560]| at ShapeIndex {}:
+  40.00MiB(100%);         0B; allocation 2: size 4B, parameter 1, shape |f32[]| at ShapeIndex {}:
+
+
+Allocations sorted by size with their values:
+allocation 0: size 20.00MiB, output shape is |f32[2048,2560]|, maybe-live-out:
+allocation 1: size 20.00MiB, parameter 0, shape |f32[2048,2560]| at ShapeIndex {}:
+allocation 2: size 4B, parameter 1, shape |f32[]| at ShapeIndex {}:

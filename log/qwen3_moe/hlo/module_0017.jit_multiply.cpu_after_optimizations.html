@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body {height: 100%; text-align: center;}
+    #rendered {height: 70%; width: 80%; border:1px solid black; margin: auto; }
+    #label {width: 80%; margin: auto;}
+    #performance_note { font-size: small; color: gray; }
+    #frames_list {
+      list-style: none; text-align: left; height: 20%; overflow: scroll;
+    }
+    #frames_list   li { padding: 0.2em; margin: 0.2em; }
+    .selected { background-color: #e0e0e0; }
+    .selected a { color: black; text-decoration: none; }
+    #rendered svg { height: 100% !important; width: 100% !important; }
+  </style>
+</head>
+<body>
+  <script src="https://www.gstatic.com/external_hosted/hpcc_js_wasm/index.min.js"
+      integrity="sha384-LigJPbR3TOfU/Xbb+PjiN1dGJYPweLk7kiGnaMgmxnUmKWaCFKbb5tH6iLlyVhPZ"
+      crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/external_hosted/svg_pan_zoom/svg-pan-zoom.js">
+  </script>
+
+  <title>Fusion Explorer: jit_multiply_main.5</title>
+  <div id='rendered'><center>Loading...</center></div>
+  <ul id='frames_list'></ul>
+  <p>Use j/k for keyboard navigation.</p>
+  <p id='performance_note'>Loading data...</p>
+  <script>
+  <!--
+  const renderCache = {};
+
+  const cssregex = new RegExp('stylesheet=<([^]*)\n>\n', 'gm');
+  const hpccWasm = window["@hpcc-js/wasm"];
+
+  const getIdFromHash = () => {
+    let hash = window.location.hash;
+    if (hash.indexOf('frame') == -1) {
+      return 0;
+    }
+    return parseInt(window.location.hash.substring('#frame'.length, window.location.hash.length));
+  }
+
+  const renderCurrentFrame = () => {
+    if (!window.loaded) { return; }
+    const frames_list = document.getElementById('frames_list');
+    const currId = getIdFromHash();
+
+    for (let selected of frames_list.getElementsByClassName('selected')) {
+        selected.classList.remove('selected');
+    }
+
+    const selected = frames_list.children[currId];
+    selected.classList.add('selected');
+    selected.scrollIntoView();
+
+    const frame = frames[currId];
+    const dot_ptr = frame[0];
+    let dot_txt = window.dots[dot_ptr];
+    const label = frame[1];
+    document.getElementById('performance_note').innerText = "Rendering...";
+    const results = cssregex.exec(dot_txt)
+    let css_data = ''
+    if (results !== null) {
+        css_data = results[1].replace(/\s*data:.*\s*,/,''); // Strip content-type field.
+        // CSS inside DOT is URL-escaped, so we must unescape it
+        // before we can insert it into SVG.
+        css_data = unescape(css_data);
+        dot_txt = dot_txt.replace(cssregex, ''); // Remove the stylesheet
+    }
+
+    let render_start = performance.now();
+    const render_callback = svg => {
+      renderCache[dot_ptr] = svg;
+      var area = document.getElementById('rendered');
+      area.innerHTML = `${svg}<style>${css_data}</style>`;
+      var panzoom = svgPanZoom(area.children[0], {
+          zoomEnabled: true, controlIconsEnabled: true, maxZoom: 200, });
+      var to_highlight = frame[2].length ?
+        document.querySelector(`${frame[2]}`) : null;
+      if (to_highlight) {
+        to_highlight.style.setProperty('fill', 'red');
+      }
+      document.getElementById('performance_note').innerText =
+        `Rendering took ${(performance.now() - render_start).toFixed(2)}ms`;
+
+      // Change cursor.
+      let text_nodes = document.getElementsByTagName("text");
+      for (var el of text_nodes) {
+        if (title_to_id.has(el.innerHTML)) {
+          el.style.cursor = "pointer";
+        }
+      }
+    };
+    if (renderCache[dot_ptr]) {
+      render_callback(renderCache[dot_ptr]);
+    } else {
+      hpccWasm.graphviz.layout(dot_txt, "svg", "dot").then(render_callback);
+    }
+  };
+
+  const update = (delta) => {
+    let currId = getIdFromHash();
+    currId = (currId + delta + frames.length) % frames.length;
+    window.location.hash = `#frame${currId}`
+  };
+
+  const renderFrameList = () => {
+    const currId = getIdFromHash();
+    const frames_list = document.getElementById('frames_list');
+    for (let i=0; i<frames.length; i++) {
+      const f = frames[i];
+      let frame_descr = f[1];
+      const rendered = document.createElement("li");
+      if (frame_descr == "") {
+        frame_descr = "Unnamed state";
+      }
+      rendered.innerHTML = `<a href="#frame${i}">${frame_descr}</a>`;
+      if (i == currId) {
+        rendered.classList.add('selected');
+      }
+      frames_list.appendChild(rendered);
+    }
+  };
+
+  const decompress = async function(compressed) {
+    const ds = new DecompressionStream('gzip');
+    const in_fetch = await fetch(`data:application/octet-stream;base64,${compressed}`);
+    const in_blob = await in_fetch.blob();
+    const out_stream = in_blob.stream().pipeThrough(ds);
+    const out_blob = await new Response(out_stream).blob();
+    return await out_blob.text();
+  }
+
+  const dots_compressed = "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";
+  const frames = [[0, "jit_multiply_main.5", ""]];
+  let loaded = false;
+
+  window.addEventListener('hashchange', () => {
+    renderCurrentFrame();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented) {
+      return;
+    }
+    if (event.key == "j") {
+      update(1);
+    } else if (event.key == "k") {
+      update(-1);
+    } else {
+      return;
+    }
+    event.preventDefault();
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    decompress(dots_compressed).then(text => {
+      window.dots = JSON.parse(text);
+      window.loaded = true;
+      renderFrameList();
+      renderCurrentFrame();
+    });
+
+    window.title_to_id = new Map();
+    for (let i=0; i < frames.length; i++) {
+       title_to_id.set(frames[i][1], i);
+     }
+
+    // Navigate to next elements on click.
+    document.addEventListener("click", (event) => {
+      let txt = event.target.innerHTML;
+      if (title_to_id.has(txt)) {
+        let id = title_to_id.get(txt);
+        window.location.hash = `#frame${id}`;
+      }
+    });
+  });
+
+  //-->
+  </script>
+  </body>
+</html>
+  

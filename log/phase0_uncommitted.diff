@@ -1,0 +1,254 @@
+diff --git a/xla/backends/cpu/codegen/dot/dot_kernel_emitter.cc b/xla/backends/cpu/codegen/dot/dot_kernel_emitter.cc
+index 1e158daec9..4427d8cea5 100644
+--- a/xla/backends/cpu/codegen/dot/dot_kernel_emitter.cc
++++ b/xla/backends/cpu/codegen/dot/dot_kernel_emitter.cc
+@@ -57,7 +57,8 @@ DotKernelEmitter::DotKernelEmitter(const HloInstruction* instr,
+       target_machine_(target_machine) {}
+ 
+ absl::StatusOr<DotKernelEmitter::KernelDefinition>
+-DotKernelEmitter::EmitKernelDefinition() {
++DotKernelEmitter::EmitKernelDefinition() 
++{
+   const HloModuleConfig& config = instr_->GetModule()->config();
+ 
+   DotImplementationStrategy strategy = GetDotImplementationStrategy(
+@@ -104,6 +105,16 @@ DotKernelEmitter::EmitKernelDefinition() {
+           *target_machine_,
+           /*allow_runtime_calls=*/false));
+ 
++  // Dump generated LLVM IR for dot kernel analysis
++  {
++    std::string ir_str;
++    llvm::raw_string_ostream rso(ir_str);
++    llvm_module->print(rso, nullptr);
++    std::string dump_path = "/tmp/" + llvm_module->getName().str() + ".dot_kernel.ll";
++    FILE* f = fopen(dump_path.c_str(), "w");
++    if (f) { fwrite(ir_str.data(), 1, ir_str.size(), f); fclose(f); }
++  }
++
+   LlvmKernelSource source(std::move(ctx), std::move(llvm_module));
+ 
+   KernelSpec spec(kernel_prototype.function->getName(),
+diff --git a/xla/backends/cpu/codegen/ir_compiler.cc b/xla/backends/cpu/codegen/ir_compiler.cc
+index f38905605b..27c0a5a466 100644
+--- a/xla/backends/cpu/codegen/ir_compiler.cc
++++ b/xla/backends/cpu/codegen/ir_compiler.cc
+@@ -155,10 +155,11 @@ static llvm::PipelineTuningOptions GetPipelineTuningOptions(
+   auto pto_from_options = [&](const IrCompiler::Options opts) {
+     llvm::PipelineTuningOptions pto;
+     pto.LoopVectorization = !opts.optimize_for_size;
+-    pto.SLPVectorization =
+-        !opts.optimize_for_size && !opts.disable_slp_vectorizer;
+     pto.LoopUnrolling = !opts.disable_loop_unrolling;
+ 
++    // SLP is disabled for now - not within current per-operator optimization scope.
++    pto.SLPVectorization = false;
++
+     return pto;
+   };
+ 
+@@ -268,6 +269,8 @@ IrCompiler::TargetMachineBuilder IrCompiler::InferTargetMachineBuilder(
+ 
+ llvm::Expected<std::unique_ptr<llvm::MemoryBuffer>> IrCompiler::operator()(
+     llvm::Module& module) {
++  fprintf(stderr, "=== IrCompiler::operator() called, module=%s ===\n",
++          module.getName().str().c_str());
+   absl::string_view module_name = module.getName();
+   XLA_SCOPED_LOGGING_TIMER_LEVEL(
+       absl::StrCat("Compiled LLVM module: ", module_name), 1);
+@@ -275,6 +278,16 @@ llvm::Expected<std::unique_ptr<llvm::MemoryBuffer>> IrCompiler::operator()(
+   VLOG(2) << "IR before optimizations";
+   XLA_VLOG_LINES(2, llvm_ir::DumpToString(&module));
+ 
++  // Dump LLVM IR before optimization for analysis
++  {
++    std::string dump_path = "/tmp/" + std::string(module_name) + ".before-opt.ll";
++    std::string ir_str;
++    llvm::raw_string_ostream rso(ir_str);
++    module.print(rso, nullptr);
++    FILE* f = fopen(dump_path.c_str(), "w");
++    if (f) { fwrite(ir_str.data(), 1, ir_str.size(), f); fclose(f); }
++  }
++
+   // Get a target machine for compilation. If compilations run concurrently on
+   // multiple threads, `IrCompiler` user (in most cases `SimpleOrcJIT`)
+   // must guarantee that target machine builder will return a unique
+@@ -305,6 +318,16 @@ llvm::Expected<std::unique_ptr<llvm::MemoryBuffer>> IrCompiler::operator()(
+   VLOG(2) << "IR after optimizations";
+   XLA_VLOG_LINES(2, llvm_ir::DumpToString(&module));
+ 
++  // Dump LLVM IR after optimization for analysis
++  {
++    std::string dump_path = "/tmp/" + module.getName().str() + ".after-opt.ll";
++    std::string ir_str;
++    llvm::raw_string_ostream rso(ir_str);
++    module.print(rso, nullptr);
++    FILE* f = fopen(dump_path.c_str(), "w");
++    if (f) { fwrite(ir_str.data(), 1, ir_str.size(), f); fclose(f); }
++  }
++
+   {  // Synchronize access to user-defined hooks.
+     absl::MutexLock lock(mutex_);
+     if (hooks_.post_optimization) {
+diff --git a/xla/service/cpu/dot_op_emitter.cc b/xla/service/cpu/dot_op_emitter.cc
+index c93e5e3056..c56263589b 100644
+--- a/xla/service/cpu/dot_op_emitter.cc
++++ b/xla/service/cpu/dot_op_emitter.cc
+@@ -129,6 +129,7 @@ bool CanEmitTiledLlvmIrGemm(
+   CHECK(IsAlignedGemm(dot_info, target_machine_features));
+ 
+   if (ShouldUseMultiThreadedEigen(config)) {
++    fprintf(stderr, "DOT_CANEMIT: rejected by multi_threaded_eigen=true\n");
+     return false;
+   }
+ 
+@@ -156,11 +157,11 @@ bool CanEmitTiledLlvmIrGemm(
+   if (dot_info.result_shape.element_type() == F16 ||
+       dot_info.result_shape.element_type() == C64 ||
+       dot_info.result_shape.element_type() == C128) {
+-    // TODO(sanjoy): This is probably easy to fix, but I want to keep the CL
+-    // adding this comment NFC.
++    fprintf(stderr, "DOT_CANEMIT: rejected by unsupported element type\n");
+     return false;
+   }
+ 
++  fprintf(stderr, "DOT_CANEMIT: Tiled GEMM accepted! M=%d K=%d N=%d\n", m, k, n);
+   return true;
+ }
+ 
+@@ -294,8 +295,8 @@ class DotOpEmitter {
+   // When doing a tiled GEMV in LLVM IR, a "tile" consists of this many vector
+   // registers.
+   int64_t GetGemvTilingFactor() const {
+-    // ARM NEON (128-bit vectors, 32 registers) → smaller tiling factor
+-    // x86 AVX (256-bit vectors) → larger tiling factor (default 8)
++    // ARM NEON (128-bit vectors, 32 registers) → smaller tiling factor: 4
++    // x86 AVX (256-bit vectors) → larger tiling factor: 8
+     const int64_t kDefaultTilingFactor =
+         target_machine_features_.vector_register_byte_size(
+             *b_->GetInsertBlock()->getParent()) <= 16
+@@ -306,8 +307,8 @@ class DotOpEmitter {
+   }
+ 
+   std::tuple<int64_t, int64_t, int64_t> GetGemmTileSize() const {
+-    // ARM NEON (128-bit vectors) → smaller tiles for embedded L1/L2 caches
+-    // x86 AVX (256-bit+) → Broadwell-tuned defaults (11, 9, 1)
++    // ARM NEON (128-bit vectors) → smaller tiles for embedded L1/L2 caches: (8,8,1)
++    // x86 AVX (256-bit+) → Broadwell-tuned defaults: (11,9,1)
+     const bool is_arm_neon =
+         target_machine_features_.vector_register_byte_size(
+             *b_->GetInsertBlock()->getParent()) <= 16;
+@@ -394,6 +395,16 @@ void DotOpEmitter::EmitTiledLlvmIrGemm() {
+       /*min_vectorization_width=*/std::min<int64_t>(4, max_target_vector_width),
+       /*tile_size_m=*/tile_size_m, /*tile_size_k=*/tile_size_k, /*lhs=*/lhs,
+       /*rhs=*/rhs, /*result=*/target, b_, hlo_module_config_);
++
++  // Dump generated LLVM IR for dot analysis
++  {
++    std::string ir_str;
++    llvm::raw_string_ostream rso(ir_str);
++    b_->GetInsertBlock()->getModule()->print(rso, nullptr);
++    std::string dump_path = "/tmp/dot_kernel.ll";
++    FILE* f = fopen(dump_path.c_str(), "w");
++    if (f) { fwrite(ir_str.data(), 1, ir_str.size(), f); fclose(f); }
++  }
+ }
+ 
+ int64_t DotOpEmitter::EmitTiledLlvmIrGemv() {
+@@ -584,7 +595,16 @@ absl::StatusOr<uint64_t> DotOpEmitter::Emit() {
+       return EmitTiledLlvmIrGemv();
+ 
+     case DotImplementationStrategy::kTiledLlvmIrGemm:
++      fprintf(stderr, "DOT_IR_DUMP: entering kTiledLlvmIrGemm path\\n");
+       EmitTiledLlvmIrGemm();
++      // Dump LLVM IR to file
++      {
++        std::string ir_str;
++        llvm::raw_string_ostream ros(ir_str);
++        b_->GetInsertBlock()->getModule()->print(ros, nullptr);
++        FILE* f = fopen("/tmp/xla_dot_ir.ll", "w");
++        if (f) { fwrite(ir_str.data(), 1, ir_str.size(), f); fclose(f); }
++      }
+       return 1;
+ 
+     case DotImplementationStrategy::kEigen:
+@@ -1124,7 +1144,8 @@ absl::StatusOr<DotOpWorkGroupDim> EmitNonBatchDotOperation(
+     llvm::Value* work_group_id, llvm::Value* executable_run_options_value,
+     llvm::IRBuilderBase* b, const HloModuleConfig& hlo_module_config,
+     const TargetMachineFeatures& target_machine_features,
+-    bool allow_runtime_calls, bool allow_parallelism) {
++    bool allow_runtime_calls, bool allow_parallelism) 
++    {
+   PrimitiveType type = target_array.GetShape().element_type();
+   TF_RET_CHECK(PRED == type || S8 == type || U8 == type || S16 == type ||
+                U16 == type || S32 == type || U32 == type || S64 == type ||
+@@ -1471,7 +1492,8 @@ absl::StatusOr<DotOpWorkGroupDim> EmitDotOperation(
+     llvm::Value* executable_run_options_value, llvm::IRBuilderBase* b,
+     const HloModuleConfig& hlo_module_config,
+     const TargetMachineFeatures& target_machine_features,
+-    bool allow_runtime_calls, bool allow_parallelism) {
++    bool allow_runtime_calls, bool allow_parallelism) 
++    {
+   if (IsBatchDot(dot)) {
+     TF_RET_CHECK(addend_array == nullptr);
+     return EmitBatchDotOperation(dot, target_array, lhs_array, rhs_array,
+diff --git a/xla/service/cpu/ir_emitter.cc b/xla/service/cpu/ir_emitter.cc
+index ffa2bbeb91..e43d93a8b7 100644
+--- a/xla/service/cpu/ir_emitter.cc
++++ b/xla/service/cpu/ir_emitter.cc
+@@ -770,7 +770,8 @@ absl::Status IrEmitter::HandleReduceWindow(HloInstruction* reduce_window) {
+   return status;
+ }
+ 
+-absl::Status IrEmitter::HandleDot(HloInstruction* dot) {
++absl::Status IrEmitter::HandleDot(HloInstruction* dot) 
++{
+   auto lhs = dot->operand(0);
+   auto rhs = dot->operand(1);
+   TF_RETURN_IF_ERROR(ElementTypesSameAndSupported(
+diff --git a/xla/service/cpu/thunk_emitter.cc b/xla/service/cpu/thunk_emitter.cc
+index 85fd32ca8f..1e3fe08316 100644
+--- a/xla/service/cpu/thunk_emitter.cc
++++ b/xla/service/cpu/thunk_emitter.cc
+@@ -1056,11 +1056,30 @@ absl::StatusOr<ThunkSequence> ThunkEmitter::EmitDotThunk(
+       hlo_module_config_, *instruction, target_machine_features_,
+       /*allow_runtime_calls=*/true);
+ 
++  // Debug: print dot strategy selection
++  {
++    const Shape& lhs = instruction->operand(0)->shape();
++    const Shape& rhs = instruction->operand(1)->shape();
++    const Shape& out = instruction->shape();
++    const char* sname = "unknown";
++    switch (strategy) {
++      case DotImplementationStrategy::kNaiveLlvmIr: sname = "Naive"; break;
++      case DotImplementationStrategy::kTiledLlvmIrGemv: sname = "TiledGEMV"; break;
++      case DotImplementationStrategy::kTiledLlvmIrGemm: sname = "TiledGEMM"; break;
++      case DotImplementationStrategy::kEigen: sname = "Eigen"; break;
++    }
++    fprintf(stderr, "DOT_DEBUG: %s x %s -> %s  strategy=%s\n",
++            ShapeUtil::HumanString(lhs).c_str(),
++            ShapeUtil::HumanString(rhs).c_str(),
++            ShapeUtil::HumanString(out).c_str(), sname);
++  }
++
+   switch (strategy) {
+     // Emit host kernel implementing dot instruction.
+     case DotImplementationStrategy::kNaiveLlvmIr:
+     case DotImplementationStrategy::kTiledLlvmIrGemm:
+-    case DotImplementationStrategy::kTiledLlvmIrGemv: {
++    case DotImplementationStrategy::kTiledLlvmIrGemv: 
++    {
+       DotKernelEmitter emitter(instruction, &buffer_assignment_,
+                                &target_machine_features_);
+       TF_ASSIGN_OR_RETURN(KernelDefinition kernel_definition,
+@@ -1077,7 +1096,8 @@ absl::StatusOr<ThunkSequence> ThunkEmitter::EmitDotThunk(
+     }
+ 
+     // Emit DotThunk implementing dot instruction as a library call.
+-    case DotImplementationStrategy::kEigen: {
++    case DotImplementationStrategy::kEigen: 
++    {
+       TF_ASSIGN_OR_RETURN(BufferAllocation::Slice lhs_slice,
+                           GetAllocationSlice(lhs));
+       TF_ASSIGN_OR_RETURN(BufferAllocation::Slice rhs_slice,

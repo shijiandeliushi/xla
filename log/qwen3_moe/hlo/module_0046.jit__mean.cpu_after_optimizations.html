@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body {height: 100%; text-align: center;}
+    #rendered {height: 70%; width: 80%; border:1px solid black; margin: auto; }
+    #label {width: 80%; margin: auto;}
+    #performance_note { font-size: small; color: gray; }
+    #frames_list {
+      list-style: none; text-align: left; height: 20%; overflow: scroll;
+    }
+    #frames_list   li { padding: 0.2em; margin: 0.2em; }
+    .selected { background-color: #e0e0e0; }
+    .selected a { color: black; text-decoration: none; }
+    #rendered svg { height: 100% !important; width: 100% !important; }
+  </style>
+</head>
+<body>
+  <script src="https://www.gstatic.com/external_hosted/hpcc_js_wasm/index.min.js"
+      integrity="sha384-LigJPbR3TOfU/Xbb+PjiN1dGJYPweLk7kiGnaMgmxnUmKWaCFKbb5tH6iLlyVhPZ"
+      crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/external_hosted/svg_pan_zoom/svg-pan-zoom.js">
+  </script>
+
+  <title>Fusion Explorer: jit__mean_main.10</title>
+  <div id='rendered'><center>Loading...</center></div>
+  <ul id='frames_list'></ul>
+  <p>Use j/k for keyboard navigation.</p>
+  <p id='performance_note'>Loading data...</p>
+  <script>
+  <!--
+  const renderCache = {};
+
+  const cssregex = new RegExp('stylesheet=<([^]*)\n>\n', 'gm');
+  const hpccWasm = window["@hpcc-js/wasm"];
+
+  const getIdFromHash = () => {
+    let hash = window.location.hash;
+    if (hash.indexOf('frame') == -1) {
+      return 0;
+    }
+    return parseInt(window.location.hash.substring('#frame'.length, window.location.hash.length));
+  }
+
+  const renderCurrentFrame = () => {
+    if (!window.loaded) { return; }
+    const frames_list = document.getElementById('frames_list');
+    const currId = getIdFromHash();
+
+    for (let selected of frames_list.getElementsByClassName('selected')) {
+        selected.classList.remove('selected');
+    }
+
+    const selected = frames_list.children[currId];
+    selected.classList.add('selected');
+    selected.scrollIntoView();
+
+    const frame = frames[currId];
+    const dot_ptr = frame[0];
+    let dot_txt = window.dots[dot_ptr];
+    const label = frame[1];
+    document.getElementById('performance_note').innerText = "Rendering...";
+    const results = cssregex.exec(dot_txt)
+    let css_data = ''
+    if (results !== null) {
+        css_data = results[1].replace(/\s*data:.*\s*,/,''); // Strip content-type field.
+        // CSS inside DOT is URL-escaped, so we must unescape it
+        // before we can insert it into SVG.
+        css_data = unescape(css_data);
+        dot_txt = dot_txt.replace(cssregex, ''); // Remove the stylesheet
+    }
+
+    let render_start = performance.now();
+    const render_callback = svg => {
+      renderCache[dot_ptr] = svg;
+      var area = document.getElementById('rendered');
+      area.innerHTML = `${svg}<style>${css_data}</style>`;
+      var panzoom = svgPanZoom(area.children[0], {
+          zoomEnabled: true, controlIconsEnabled: true, maxZoom: 200, });
+      var to_highlight = frame[2].length ?
+        document.querySelector(`${frame[2]}`) : null;
+      if (to_highlight) {
+        to_highlight.style.setProperty('fill', 'red');
+      }
+      document.getElementById('performance_note').innerText =
+        `Rendering took ${(performance.now() - render_start).toFixed(2)}ms`;
+
+      // Change cursor.
+      let text_nodes = document.getElementsByTagName("text");
+      for (var el of text_nodes) {
+        if (title_to_id.has(el.innerHTML)) {
+          el.style.cursor = "pointer";
+        }
+      }
+    };
+    if (renderCache[dot_ptr]) {
+      render_callback(renderCache[dot_ptr]);
+    } else {
+      hpccWasm.graphviz.layout(dot_txt, "svg", "dot").then(render_callback);
+    }
+  };
+
+  const update = (delta) => {
+    let currId = getIdFromHash();
+    currId = (currId + delta + frames.length) % frames.length;
+    window.location.hash = `#frame${currId}`
+  };
+
+  const renderFrameList = () => {
+    const currId = getIdFromHash();
+    const frames_list = document.getElementById('frames_list');
+    for (let i=0; i<frames.length; i++) {
+      const f = frames[i];
+      let frame_descr = f[1];
+      const rendered = document.createElement("li");
+      if (frame_descr == "") {
+        frame_descr = "Unnamed state";
+      }
+      rendered.innerHTML = `<a href="#frame${i}">${frame_descr}</a>`;
+      if (i == currId) {
+        rendered.classList.add('selected');
+      }
+      frames_list.appendChild(rendered);
+    }
+  };
+
+  const decompress = async function(compressed) {
+    const ds = new DecompressionStream('gzip');
+    const in_fetch = await fetch(`data:application/octet-stream;base64,${compressed}`);
+    const in_blob = await in_fetch.blob();
+    const out_stream = in_blob.stream().pipeThrough(ds);
+    const out_blob = await new Response(out_stream).blob();
+    return await out_blob.text();
+  }
+
+  const dots_compressed = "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";
+  const frames = [[0, "jit__mean_main.10", ""]];
+  let loaded = false;
+
+  window.addEventListener('hashchange', () => {
+    renderCurrentFrame();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented) {
+      return;
+    }
+    if (event.key == "j") {
+      update(1);
+    } else if (event.key == "k") {
+      update(-1);
+    } else {
+      return;
+    }
+    event.preventDefault();
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    decompress(dots_compressed).then(text => {
+      window.dots = JSON.parse(text);
+      window.loaded = true;
+      renderFrameList();
+      renderCurrentFrame();
+    });
+
+    window.title_to_id = new Map();
+    for (let i=0; i < frames.length; i++) {
+       title_to_id.set(frames[i][1], i);
+     }
+
+    // Navigate to next elements on click.
+    document.addEventListener("click", (event) => {
+      let txt = event.target.innerHTML;
+      if (title_to_id.has(txt)) {
+        let id = title_to_id.get(txt);
+        window.location.hash = `#frame${id}`;
+      }
+    });
+  });
+
+  //-->
+  </script>
+  </body>
+</html>
+  

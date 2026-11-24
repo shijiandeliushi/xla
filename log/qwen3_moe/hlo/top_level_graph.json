@@ -1,0 +1,4571 @@
+{
+ "nodes": {
+  "97502012804736": {
+   "label": "Parameter 0 | f32[1,64,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "Arg_0.1"
+  },
+  "97502013003904": {
+   "label": "Parameter 1 | f32[2048]",
+   "fill": "ffe0b2",
+   "name": "Arg_1.2"
+  },
+  "97502013438832": {
+   "label": "Parameter 2 | f32[128,768,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "Arg_2.3"
+  },
+  "97502013944512": {
+   "label": "Parameter 3 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "Arg_3.4"
+  },
+  "97502013538192": {
+   "label": "Parameter 4 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "Arg_4.5"
+  },
+  "97502013010640": {
+   "label": "Parameter 5 | f32[4,64]{1,0}",
+   "fill": "ffe0b2",
+   "name": "Arg_5.6"
+  },
+  "97502012932752": {
+   "label": "Parameter 6 | f32[2048,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "Arg_6.7"
+  },
+  "97502014224000": {
+   "label": "Parameter 7 | f32[2048]",
+   "fill": "ffe0b2",
+   "name": "Arg_7.8"
+  },
+  "97502012343104": {
+   "label": "Parameter 8 | f32[32,64]{1,0}",
+   "fill": "ffe0b2",
+   "name": "Arg_8.9"
+  },
+  "97502013017104": {
+   "label": "Parameter 9 | f32[2048,2560]{1,0}",
+   "fill": "ffb74d",
+   "name": "Arg_9.10"
+  },
+  "97502013495920": {
+   "label": "Parameter 10 | f32[2048,128]{1,0}",
+   "fill": "ffb74d",
+   "name": "Arg_10.11"
+  },
+  "97502013041872": {
+   "label": "reduce.277 | Subcomputation: add | dimensions={2} | f32[1,64]{1,0} | operand 1 = f32[] 0",
+   "fill": "e1bee7",
+   "name": "reduce.277"
+  },
+  "97502015797840": {
+   "label": "iota | iota_dimension=2 | s32[1,64,128]{2,1,0}",
+   "fill": "?",
+   "name": "iota"
+  },
+  "97502015826160": {
+   "label": "Parameter 0 | f32[]",
+   "fill": "ffe0b2",
+   "name": "p.0.lhs.1"
+  },
+  "97502015793664": {
+   "label": "Parameter 1 | f32[]",
+   "fill": "ffe0b2",
+   "name": "p.0.rhs.2"
+  },
+  "97502015827520": {
+   "label": "Parameter 2 | s32[]",
+   "fill": "ffe0b2"
+  },
+  "97502015828112": {
+   "label": "Parameter 3 | s32[]",
+   "fill": "ffe0b2"
+  },
+  "97502015815920": {
+   "label": "select_compare_fusion | fusion:kLoop | kind=kLoop | pred[]",
+   "fill": "cfd8dc",
+   "name": "compare-greater-than.6"
+  },
+  "97502013430544": {
+   "label": "sort | dimensions={2} | is_stable=true | (f32[1,64,128]{2,1,0}, s32[1,64,128]{2,1,0})",
+   "fill": "?",
+   "name": "sort"
+  },
+  "97502014874848": {
+   "label": "dot | lhs_batch_dims={0}, lhs_contracting_dims={2}, rhs_batch_dims={0}, rhs_contracting_dims={2} | f32[32,64,64]{2,1,0}",
+   "fill": "1565c0",
+   "name": "dot"
+  },
+  "97502013535808": {
+   "label": "dot.1 | lhs_batch_dims={0}, lhs_contracting_dims={2}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[32,64,64]{2,1,0}",
+   "fill": "1565c0",
+   "name": "dot.1"
+  },
+  "97502015513424": {
+   "label": "dot.2 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.2"
+  },
+  "97502013091024": {
+   "label": "dot.3 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.3"
+  },
+  "97502013936224": {
+   "label": "dot.4 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,2048]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.4"
+  },
+  "97502012878720": {
+   "label": "dot.5 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.5"
+  },
+  "97502012353792": {
+   "label": "dot.6 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.6"
+  },
+  "97502015407472": {
+   "label": "dot.7 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,2048]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.7"
+  },
+  "97502014721296": {
+   "label": "dot.8 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.8"
+  },
+  "97502013633472": {
+   "label": "dot.9 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.9"
+  },
+  "97502012945968": {
+   "label": "dot.10 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,2048]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.10"
+  },
+  "97502013692912": {
+   "label": "dot.11 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.11"
+  },
+  "97502013896272": {
+   "label": "dot.12 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.12"
+  },
+  "97502015550032": {
+   "label": "dot.13 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,2048]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.13"
+  },
+  "97502012564032": {
+   "label": "dot.14 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.14"
+  },
+  "97502014325696": {
+   "label": "dot.15 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.15"
+  },
+  "97502012703296": {
+   "label": "dot.16 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,2048]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.16"
+  },
+  "97502014203392": {
+   "label": "dot.17 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.17"
+  },
+  "97502013489568": {
+   "label": "dot.18 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.18"
+  },
+  "97502012542256": {
+   "label": "dot.19 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,2048]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.19"
+  },
+  "97502014000160": {
+   "label": "dot.20 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.20"
+  },
+  "97502012907968": {
+   "label": "dot.21 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.21"
+  },
+  "97502012813152": {
+   "label": "dot.22 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,2048]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.22"
+  },
+  "97502014968672": {
+   "label": "dot.23 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.23"
+  },
+  "97502012910112": {
+   "label": "dot.24 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,768]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.24"
+  },
+  "97502014748880": {
+   "label": "dot.25 | lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1} | f32[64,2048]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.25"
+  },
+  "97502013474768": {
+   "label": "dot.26 | lhs_contracting_dims={1}, rhs_contracting_dims={0} | f32[64,2560]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.26"
+  },
+  "97502013695904": {
+   "label": "dot.27 | lhs_contracting_dims={1}, rhs_contracting_dims={0} | f32[64,2048]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.27"
+  },
+  "97502013046528": {
+   "label": "dot.28 | lhs_contracting_dims={1}, rhs_contracting_dims={0} | f32[64,128]{1,0}",
+   "fill": "1565c0",
+   "name": "dot.28"
+  },
+  "97502016037648": {
+   "label": "reduce-window.2 | Subcomputation: add | window={size=1x1x1x32 stride=1x1x1x32} | f32[1,64,4,2]{3,2,1,0} | operand 1 = f32[] 0",
+   "fill": "e1bee7",
+   "name": "reduce-window.2"
+  },
+  "97502015805264": {
+   "label": "reduce.215 | Subcomputation: max | dimensions={3} | f32[1,32,64]{2,1,0} | operand 1 = f32[] -inf",
+   "fill": "e1bee7",
+   "name": "reduce.215"
+  },
+  "97502015763024": {
+   "label": "reduce.227 | Subcomputation: add | dimensions={3} | f32[1,32,64]{2,1,0} | operand 1 = f32[] 0",
+   "fill": "e1bee7",
+   "name": "reduce.227"
+  },
+  "97502015924352": {
+   "label": "reduce-window.6 | Subcomputation: add | window={size=1x1x32 stride=1x1x32} | f32[1,64,2]{2,1,0} | operand 1 = f32[] 0",
+   "fill": "e1bee7",
+   "name": "reduce-window.6"
+  },
+  "97502014808496": {
+   "label": "reduce-window.7 | Subcomputation: add | window={size=1x1x32 stride=1x1x32} | f32[1,64,2]{2,1,0} | operand 1 = f32[] 0",
+   "fill": "e1bee7",
+   "name": "reduce-window.7"
+  },
+  "97502012999792": {
+   "label": "bitcast.21 | f32[1,64,128]{2,1,0}",
+   "fill": "?",
+   "name": "bitcast.21"
+  },
+  "97502017154256": {
+   "label": "broadcast_divide_fusion | fusion:kLoop | kind=kLoop | f32[1,64,8]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "broadcast_divide_fusion"
+  },
+  "97502017166784": {
+   "label": "divide_reduce_fusion | fusion:kLoop | kind=kLoop | f32[1,64]{1,0}",
+   "fill": "cfd8dc",
+   "name": "divide_reduce_fusion"
+  },
+  "97502017180608": {
+   "label": "subtract_exponential_fusion | fusion:kLoop | kind=kLoop | f32[1,64,8]{2,1,0} | operand 1 = tuple-element 0 of sort f32[1,64,128]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "subtract_exponential_fusion"
+  },
+  "97502017193488": {
+   "label": "slice_reduce_fusion | fusion:kLoop | kind=kLoop | f32[1,64]{1,0} | operand = tuple-element 0 of sort f32[1,64,128]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "slice_reduce_fusion"
+  },
+  "97502017218480": {
+   "label": "add_rsqrt_fusion | fusion:kLoop | kind=kLoop | f32[1,64]{1,0}",
+   "fill": "cfd8dc",
+   "name": "add_rsqrt_fusion"
+  },
+  "97502017392336": {
+   "label": "add_rsqrt_fusion.1 | fusion:kLoop | kind=kLoop | f32[1,64,4]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "add_rsqrt_fusion.1"
+  },
+  "97502017554208": {
+   "label": "negate_power_fusion | fusion:kLoop | kind=kLoop | f32[32]",
+   "fill": "cfd8dc",
+   "name": "negate_power_fusion"
+  },
+  "97502017570752": {
+   "label": "add_rsqrt_fusion.2 | fusion:kLoop | kind=kLoop | f32[1,64,32]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "add_rsqrt_fusion.2"
+  },
+  "97502017617920": {
+   "label": "add_rsqrt_fusion.3 | fusion:kLoop | kind=kLoop | f32[1,64]{1,0}",
+   "fill": "cfd8dc",
+   "name": "add_rsqrt_fusion.3"
+  },
+  "97502014809072": {
+   "label": "multiply.41.clone | f32[1,64,2048]{2,1,0}",
+   "fill": "?",
+   "name": "parallel_multiply.41"
+  },
+  "97502015696400": {
+   "label": "Parameter 0 | f32[1,64,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p"
+  },
+  "97502014735952": {
+   "label": "call.22 | f32[1,64,2048]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.22"
+  },
+  "97502014810208": {
+   "label": "multiply.238.clone | f32[1,64,2048]{2,1,0}",
+   "fill": "?",
+   "name": "parallel_multiply.238"
+  },
+  "97502014208192": {
+   "label": "Parameter 0 | f32[1,64,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.1"
+  },
+  "97502015362896": {
+   "label": "call.23 | f32[1,64,2048]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.23"
+  },
+  "97502014752576": {
+   "label": "reduce-window.clone | Subcomputation: add | window={size=1x1x32 stride=1x1x32} | f32[1,64,64]{2,1,0}",
+   "fill": "e1bee7",
+   "name": "parallel_reduce-window"
+  },
+  "97502012766576": {
+   "label": "Parameter 0 | f32[1,64,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.2"
+  },
+  "97502013168448": {
+   "label": "Parameter 1 | f32[]",
+   "fill": "ffe0b2",
+   "name": "p.3"
+  },
+  "97502015252720": {
+   "label": "call.24 | f32[1,64,64]{2,1,0} | operand 1 = f32[] 0",
+   "fill": "2e7d32",
+   "name": "call.24"
+  },
+  "97502012844928": {
+   "label": "reduce-window.1.clone | Subcomputation: add | window={size=1x1x1x32 stride=1x1x1x32} | f32[1,64,32,2]{3,2,1,0}",
+   "fill": "e1bee7",
+   "name": "parallel_reduce-window.1"
+  },
+  "97502012903888": {
+   "label": "Parameter 0 | f32[1,64,32,64]{3,2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.4"
+  },
+  "97502013526624": {
+   "label": "Parameter 1 | f32[]",
+   "fill": "ffe0b2",
+   "name": "p.5"
+  },
+  "97502015400272": {
+   "label": "call.25 | f32[1,64,32,2]{3,2,1,0} | operand 1 = f32[] 0",
+   "fill": "2e7d32",
+   "name": "call.25"
+  },
+  "97502015074960": {
+   "label": "reduce-window.3.clone | Subcomputation: max | window={size=1x1x1x32 stride=1x1x1x32} | f32[1,32,64,2]{3,2,1,0}",
+   "fill": "e1bee7",
+   "name": "parallel_reduce-window.3"
+  },
+  "97502015697776": {
+   "label": "Parameter 0 | f32[1,32,64,64]{3,2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.6"
+  },
+  "97502014238368": {
+   "label": "Parameter 1 | f32[]",
+   "fill": "ffe0b2",
+   "name": "p.7"
+  },
+  "97502015662432": {
+   "label": "call.26 | f32[1,32,64,2]{3,2,1,0} | operand 1 = f32[] -inf",
+   "fill": "2e7d32",
+   "name": "call.26"
+  },
+  "97502015437376": {
+   "label": "reduce-window.4.clone | Subcomputation: add | window={size=1x1x1x32 stride=1x1x1x32} | f32[1,32,64,2]{3,2,1,0}",
+   "fill": "e1bee7",
+   "name": "parallel_reduce-window.4"
+  },
+  "97502015915024": {
+   "label": "Parameter 0 | f32[1,32,64,64]{3,2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.8"
+  },
+  "97502015950800": {
+   "label": "Parameter 1 | f32[]",
+   "fill": "ffe0b2",
+   "name": "p.9"
+  },
+  "97502015747472": {
+   "label": "call.27 | f32[1,32,64,2]{3,2,1,0} | operand 1 = f32[] 0",
+   "fill": "2e7d32",
+   "name": "call.27"
+  },
+  "97502015734096": {
+   "label": "reduce-window.5.clone | Subcomputation: add | window={size=1x1x32 stride=1x1x32} | f32[1,64,64]{2,1,0}",
+   "fill": "e1bee7",
+   "name": "parallel_reduce-window.5"
+  },
+  "97502013703728": {
+   "label": "Parameter 0 | f32[1,64,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.10"
+  },
+  "97502014783648": {
+   "label": "Parameter 1 | f32[]",
+   "fill": "ffe0b2",
+   "name": "p.11"
+  },
+  "97502014893024": {
+   "label": "call.28 | f32[1,64,64]{2,1,0} | operand 1 = f32[] 0",
+   "fill": "2e7d32",
+   "name": "call.28"
+  },
+  "97502015946896": {
+   "label": "add_add_fusion.clone | fusion:kLoop | kind=kLoop | f32[1,64,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_add_add_fusion"
+  },
+  "97502015543248": {
+   "label": "Parameter 0 | f32[1,64,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.12"
+  },
+  "97502014746448": {
+   "label": "Parameter 1 | f32[64,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.13"
+  },
+  "97502016581408": {
+   "label": "Parameter 2 | f32[1,64,8]{2,1,0}",
+   "fill": "ffe0b2",
+   "name": "p.14"
+  },
+  "97502016578576": {
+   "label": "Parameter 3 | f32[64,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.15"
+  },
+  "97502016576352": {
+   "label": "Parameter 4 | f32[64,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.16"
+  },
+  "97502015585952": {
+   "label": "Parameter 5 | f32[64,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.17"
+  },
+  "97502016277552": {
+   "label": "Parameter 6 | f32[64,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.18"
+  },
+  "97502016439536": {
+   "label": "Parameter 7 | f32[64,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.19"
+  },
+  "97502016382336": {
+   "label": "Parameter 8 | f32[64,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.20"
+  },
+  "97502016624224": {
+   "label": "Parameter 9 | f32[64,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.21"
+  },
+  "97502014296528": {
+   "label": "call.29 | f32[1,64,2048]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.29"
+  },
+  "97502016011776": {
+   "label": "select_bitcast_fusion.clone | fusion:kLoop | kind=kLoop | f32[64,768,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion"
+  },
+  "97502017547632": {
+   "label": "Parameter 0 | f32[128,768,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.22"
+  },
+  "97502017516656": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.23"
+  },
+  "97502015180688": {
+   "label": "call.30 | f32[64,768,2048]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.30"
+  },
+  "97502015713376": {
+   "label": "multiply_bitcast_fusion.clone | fusion:kLoop | kind=kLoop | f32[64,768]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion"
+  },
+  "97502016833808": {
+   "label": "Parameter 0 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.24"
+  },
+  "97502015007328": {
+   "label": "Parameter 1 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.25"
+  },
+  "97502014002368": {
+   "label": "call.31 | f32[64,768]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.31"
+  },
+  "97502015709696": {
+   "label": "select_bitcast_fusion.1.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.1"
+  },
+  "97502012364832": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.26"
+  },
+  "97502014249568": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.27"
+  },
+  "97502014010832": {
+   "label": "call.32 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.32"
+  },
+  "97502015985072": {
+   "label": "select_bitcast_fusion.2.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.2"
+  },
+  "97502016164640": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.28"
+  },
+  "97502013894496": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.29"
+  },
+  "97502016404464": {
+   "label": "call.33 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.33"
+  },
+  "97502014918128": {
+   "label": "select_bitcast_fusion.3.clone | fusion:kLoop | kind=kLoop | f32[64,768,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.3"
+  },
+  "97502012723376": {
+   "label": "Parameter 0 | f32[128,768,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.30"
+  },
+  "97502013425872": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.31"
+  },
+  "97502016213632": {
+   "label": "call.34 | f32[64,768,2048]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.34"
+  },
+  "97502013518656": {
+   "label": "multiply_bitcast_fusion.1.clone | fusion:kLoop | kind=kLoop | f32[64,768]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion.1"
+  },
+  "97502012540080": {
+   "label": "Parameter 0 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.32"
+  },
+  "97502014106832": {
+   "label": "Parameter 1 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.33"
+  },
+  "97502013451984": {
+   "label": "call.35 | f32[64,768]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.35"
+  },
+  "97502013216112": {
+   "label": "select_bitcast_fusion.4.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.4"
+  },
+  "97502017609152": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.34"
+  },
+  "97502017603872": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.35"
+  },
+  "97502013679328": {
+   "label": "call.36 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.36"
+  },
+  "97502017472368": {
+   "label": "select_bitcast_fusion.5.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.5"
+  },
+  "97502017351792": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.36"
+  },
+  "97502017344768": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.37"
+  },
+  "97502017597040": {
+   "label": "call.37 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.37"
+  },
+  "97502017275344": {
+   "label": "select_bitcast_fusion.6.clone | fusion:kLoop | kind=kLoop | f32[64,768,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.6"
+  },
+  "97502017199616": {
+   "label": "Parameter 0 | f32[128,768,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.38"
+  },
+  "97502017196832": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.39"
+  },
+  "97502017340352": {
+   "label": "call.38 | f32[64,768,2048]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.38"
+  },
+  "97502017126784": {
+   "label": "multiply_bitcast_fusion.2.clone | fusion:kLoop | kind=kLoop | f32[64,768]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion.2"
+  },
+  "97502017117344": {
+   "label": "Parameter 0 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.40"
+  },
+  "97502017112992": {
+   "label": "Parameter 1 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.41"
+  },
+  "97502017109616": {
+   "label": "call.39 | f32[64,768]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.39"
+  },
+  "97502017020320": {
+   "label": "select_bitcast_fusion.7.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.7"
+  },
+  "97502016934400": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.42"
+  },
+  "97502016933632": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.43"
+  },
+  "97502017099168": {
+   "label": "call.40 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.40"
+  },
+  "97502016822400": {
+   "label": "select_bitcast_fusion.8.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.8"
+  },
+  "97502016728912": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.44"
+  },
+  "97502016709216": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.45"
+  },
+  "97502016920800": {
+   "label": "call.41 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.41"
+  },
+  "97502016620224": {
+   "label": "select_bitcast_fusion.9.clone | fusion:kLoop | kind=kLoop | f32[64,768,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.9"
+  },
+  "97502015206544": {
+   "label": "Parameter 0 | f32[128,768,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.46"
+  },
+  "97502015207328": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.47"
+  },
+  "97502016703904": {
+   "label": "call.42 | f32[64,768,2048]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.42"
+  },
+  "97502015413376": {
+   "label": "multiply_bitcast_fusion.3.clone | fusion:kLoop | kind=kLoop | f32[64,768]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion.3"
+  },
+  "97502015093984": {
+   "label": "Parameter 0 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.48"
+  },
+  "97502015101024": {
+   "label": "Parameter 1 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.49"
+  },
+  "97502015094816": {
+   "label": "call.43 | f32[64,768]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.43"
+  },
+  "97502015343664": {
+   "label": "select_bitcast_fusion.10.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.10"
+  },
+  "97502015247424": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.50"
+  },
+  "97502015243424": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.51"
+  },
+  "97502015084576": {
+   "label": "call.44 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.44"
+  },
+  "97502015599392": {
+   "label": "select_bitcast_fusion.11.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.11"
+  },
+  "97502016517600": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.52"
+  },
+  "97502016030016": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.53"
+  },
+  "97502015240864": {
+   "label": "call.45 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.45"
+  },
+  "97502016369184": {
+   "label": "select_bitcast_fusion.12.clone | fusion:kLoop | kind=kLoop | f32[64,768,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.12"
+  },
+  "97502016069376": {
+   "label": "Parameter 0 | f32[128,768,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.54"
+  },
+  "97502016036832": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.55"
+  },
+  "97502015371872": {
+   "label": "call.46 | f32[64,768,2048]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.46"
+  },
+  "97502015628368": {
+   "label": "multiply_bitcast_fusion.4.clone | fusion:kLoop | kind=kLoop | f32[64,768]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion.4"
+  },
+  "97502015297632": {
+   "label": "Parameter 0 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.56"
+  },
+  "97502015327808": {
+   "label": "Parameter 1 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.57"
+  },
+  "97502015591456": {
+   "label": "call.47 | f32[64,768]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.47"
+  },
+  "97502014799168": {
+   "label": "select_bitcast_fusion.13.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.13"
+  },
+  "97502015545632": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.58"
+  },
+  "97502013784256": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.59"
+  },
+  "97502014937744": {
+   "label": "call.48 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.48"
+  },
+  "97502013995680": {
+   "label": "select_bitcast_fusion.14.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.14"
+  },
+  "97502012551040": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.60"
+  },
+  "97502014212144": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.61"
+  },
+  "97502015293232": {
+   "label": "call.49 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.49"
+  },
+  "97502015890736": {
+   "label": "select_bitcast_fusion.15.clone | fusion:kLoop | kind=kLoop | f32[64,768,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.15"
+  },
+  "97502013677008": {
+   "label": "Parameter 0 | f32[128,768,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.62"
+  },
+  "97502014255792": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.63"
+  },
+  "97502013900400": {
+   "label": "call.50 | f32[64,768,2048]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.50"
+  },
+  "97502012736240": {
+   "label": "multiply_bitcast_fusion.5.clone | fusion:kLoop | kind=kLoop | f32[64,768]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion.5"
+  },
+  "97502015705872": {
+   "label": "Parameter 0 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.64"
+  },
+  "97502017557264": {
+   "label": "Parameter 1 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.65"
+  },
+  "97502015764256": {
+   "label": "call.51 | f32[64,768]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.51"
+  },
+  "97502015540608": {
+   "label": "select_bitcast_fusion.16.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.16"
+  },
+  "97502014260256": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.66"
+  },
+  "97502013533600": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.67"
+  },
+  "97502013532464": {
+   "label": "call.52 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.52"
+  },
+  "97502012948704": {
+   "label": "select_bitcast_fusion.17.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.17"
+  },
+  "97502014734144": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.68"
+  },
+  "97502015916192": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.69"
+  },
+  "97502017266832": {
+   "label": "call.53 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.53"
+  },
+  "97502013907968": {
+   "label": "select_bitcast_fusion.18.clone | fusion:kLoop | kind=kLoop | f32[64,768,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.18"
+  },
+  "97502015918816": {
+   "label": "Parameter 0 | f32[128,768,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.70"
+  },
+  "97502013993536": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.71"
+  },
+  "97502012916592": {
+   "label": "call.54 | f32[64,768,2048]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.54"
+  },
+  "97502014876528": {
+   "label": "multiply_bitcast_fusion.6.clone | fusion:kLoop | kind=kLoop | f32[64,768]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion.6"
+  },
+  "97502016408992": {
+   "label": "Parameter 0 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.72"
+  },
+  "97502015933952": {
+   "label": "Parameter 1 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.73"
+  },
+  "97502016015504": {
+   "label": "call.55 | f32[64,768]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.55"
+  },
+  "97502012890000": {
+   "label": "select_bitcast_fusion.19.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.19"
+  },
+  "97502015000432": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.74"
+  },
+  "97502016427392": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.75"
+  },
+  "97502016269648": {
+   "label": "call.56 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.56"
+  },
+  "97502015987696": {
+   "label": "select_bitcast_fusion.20.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.20"
+  },
+  "97502015255200": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.76"
+  },
+  "97502015255920": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.77"
+  },
+  "97502013946272": {
+   "label": "call.57 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.57"
+  },
+  "97502017534448": {
+   "label": "select_bitcast_fusion.21.clone | fusion:kLoop | kind=kLoop | f32[64,768,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.21"
+  },
+  "97502017415376": {
+   "label": "Parameter 0 | f32[128,768,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.78"
+  },
+  "97502017416096": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.79"
+  },
+  "97502012718272": {
+   "label": "call.58 | f32[64,768,2048]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.58"
+  },
+  "97502017239904": {
+   "label": "multiply_bitcast_fusion.7.clone | fusion:kLoop | kind=kLoop | f32[64,768]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion.7"
+  },
+  "97502017226336": {
+   "label": "Parameter 0 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.80"
+  },
+  "97502017227056": {
+   "label": "Parameter 1 | f32[64,768]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.81"
+  },
+  "97502017223136": {
+   "label": "call.59 | f32[64,768]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.59"
+  },
+  "97502017022656": {
+   "label": "select_bitcast_fusion.22.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.22"
+  },
+  "97502016931024": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.82"
+  },
+  "97502016931744": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.83"
+  },
+  "97502017185280": {
+   "label": "call.60 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.60"
+  },
+  "97502016806336": {
+   "label": "select_bitcast_fusion.23.clone | fusion:kLoop | kind=kLoop | f32[64,2048,768]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_select_bitcast_fusion.23"
+  },
+  "97502016701296": {
+   "label": "Parameter 0 | f32[128,2048,768]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.84"
+  },
+  "97502016702016": {
+   "label": "Parameter 1 | s32[1,64,128]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.85"
+  },
+  "97502016922688": {
+   "label": "call.61 | f32[64,2048,768]{2,1,0} | operand 1 = tuple-element 1 of sort s32[1,64,128]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.61"
+  },
+  "97502016616496": {
+   "label": "multiply_bitcast_fusion.8.clone | fusion:kLoop | kind=kLoop | f32[64,2048]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion.8"
+  },
+  "97502016641712": {
+   "label": "Parameter 0 | f32[2048]",
+   "fill": "ffe0b2",
+   "name": "p.86"
+  },
+  "97502016642432": {
+   "label": "Parameter 1 | f32[1,64,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.87"
+  },
+  "97502016148944": {
+   "label": "Parameter 2 | f32[1,64]{1,0}",
+   "fill": "ffe0b2",
+   "name": "p.88"
+  },
+  "97502016610960": {
+   "label": "call.62 | f32[64,2048]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.62"
+  },
+  "97502017205792": {
+   "label": "bitcast_add_fusion.clone | fusion:kLoop | kind=kLoop | f32[1,64,2048]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_bitcast_add_fusion"
+  },
+  "97502016584224": {
+   "label": "Parameter 0 | f32[1,64,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.89"
+  },
+  "97502016584944": {
+   "label": "Parameter 1 | f32[64,2048]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.90"
+  },
+  "97502015141152": {
+   "label": "call.63 | f32[1,64,2048]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.63"
+  },
+  "97502015209616": {
+   "label": "copy_bitcast_fusion.clone | fusion:kLoop | kind=kLoop | f32[64,2048]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_copy_bitcast_fusion"
+  },
+  "97502015210352": {
+   "label": "Parameter 0 | f32[32,64,64]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.91"
+  },
+  "97502015203296": {
+   "label": "call.64 | f32[64,2048]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.64"
+  },
+  "97502014988048": {
+   "label": "broadcast_bitcast_fusion.clone | fusion:kLoop | kind=kLoop | f32[32,64,64]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_broadcast_bitcast_fusion"
+  },
+  "97502015435008": {
+   "label": "Parameter 0 | f32[64,2560]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.92"
+  },
+  "97502015408768": {
+   "label": "call.65 | f32[32,64,64]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.65"
+  },
+  "97502015098080": {
+   "label": "divide_bitcast_fusion.clone | fusion:kLoop | kind=kLoop | f32[32,64,64]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_divide_bitcast_fusion"
+  },
+  "97502015098736": {
+   "label": "Parameter 0 | f32[1,32,64,64]{3,2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.93"
+  },
+  "97502015087808": {
+   "label": "Parameter 1 | f32[1,32,64]{2,1,0}",
+   "fill": "ffe0b2",
+   "name": "p.94"
+  },
+  "97502015569312": {
+   "label": "call.66 | f32[32,64,64]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.66"
+  },
+  "97502015504880": {
+   "label": "subtract_exponential_fusion.1.clone | fusion:kLoop | kind=kLoop | f32[1,32,64,64]{3,2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_subtract_exponential_fusion.1"
+  },
+  "97502015496864": {
+   "label": "Parameter 0 | f32[1,32,64]{2,1,0}",
+   "fill": "ffe0b2",
+   "name": "p.95"
+  },
+  "97502015034064": {
+   "label": "Parameter 1 | f32[32,64,64]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.96"
+  },
+  "97502015566528": {
+   "label": "call.67 | f32[1,32,64,64]{3,2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.67"
+  },
+  "97502015386944": {
+   "label": "broadcast_select_fusion.clone | fusion:kLoop | kind=kLoop | f32[1,32,64,64]{3,2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_broadcast_select_fusion"
+  },
+  "97502015601120": {
+   "label": "Parameter 0 | f32[32,64,64]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.97"
+  },
+  "97502015596000": {
+   "label": "call.68 | f32[1,32,64,64]{3,2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.68"
+  },
+  "97502015519680": {
+   "label": "broadcast_bitcast_fusion.1.clone | fusion:kLoop | kind=kLoop | f32[32,64,64]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_broadcast_bitcast_fusion.1"
+  },
+  "97502016028048": {
+   "label": "Parameter 0 | f32[4,64]{1,0}",
+   "fill": "ffe0b2",
+   "name": "p.98"
+  },
+  "97502015483408": {
+   "label": "Parameter 1 | f32[1,64,4]{2,1,0}",
+   "fill": "ffe0b2",
+   "name": "p.99"
+  },
+  "97502015484176": {
+   "label": "Parameter 2 | f32[32]",
+   "fill": "ffe0b2",
+   "name": "p.100"
+  },
+  "97502015043968": {
+   "label": "Parameter 3 | f32[64,2560]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.101"
+  },
+  "97502016462224": {
+   "label": "call.69 | f32[32,64,64]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.69"
+  },
+  "97502015588688": {
+   "label": "bitcast_multiply_fusion.clone | fusion:kLoop | kind=kLoop | f32[1,64,4,64]{3,2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_bitcast_multiply_fusion"
+  },
+  "97502015589536": {
+   "label": "Parameter 0 | f32[64,2560]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.102"
+  },
+  "97502015224224": {
+   "label": "call.70 | f32[1,64,4,64]{3,2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.70"
+  },
+  "97502017427568": {
+   "label": "copy_bitcast_fusion.1.clone | fusion:kLoop | kind=kLoop | f32[32,64,64]{2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_copy_bitcast_fusion.1"
+  },
+  "97502014764368": {
+   "label": "Parameter 0 | f32[32]",
+   "fill": "ffe0b2",
+   "name": "p.103"
+  },
+  "97502014813584": {
+   "label": "Parameter 1 | f32[32,64]{1,0}",
+   "fill": "ffe0b2",
+   "name": "p.104"
+  },
+  "97502014814400": {
+   "label": "Parameter 2 | f32[1,64,32]{2,1,0}",
+   "fill": "ffe0b2",
+   "name": "p.105"
+  },
+  "97502016544704": {
+   "label": "Parameter 3 | f32[64,2560]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.106"
+  },
+  "97502015490352": {
+   "label": "call.71 | f32[32,64,64]{2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.71"
+  },
+  "97502016151200": {
+   "label": "bitcast_multiply_fusion.1.clone | fusion:kLoop | kind=kLoop | f32[1,64,32,64]{3,2,1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_bitcast_multiply_fusion.1"
+  },
+  "97502015636656": {
+   "label": "Parameter 0 | f32[64,2560]{1,0}",
+   "fill": "ffb74d",
+   "name": "p.107"
+  },
+  "97502015702384": {
+   "label": "call.72 | f32[1,64,32,64]{3,2,1,0}",
+   "fill": "2e7d32",
+   "name": "call.72"
+  },
+  "97502015657344": {
+   "label": "multiply_bitcast_fusion.9.clone | fusion:kLoop | kind=kLoop | f32[64,2048]{1,0}",
+   "fill": "cfd8dc",
+   "name": "parallel_multiply_bitcast_fusion.9"
+  },
+  "97502015891568": {
+   "label": "Parameter 0 | f32[2048]",
+   "fill": "ffe0b2",
+   "name": "p.108"
+  },
+  "97502015892288": {
+   "label": "Parameter 1 | f32[1,64,2048]{2,1,0}",
+   "fill": "ffb74d",
+   "name": "p.109"
+  },
+  "97502016313744": {
+   "label": "Parameter 2 | f32[1,64]{1,0}",
+   "fill": "ffe0b2",
+   "name": "p.110"
+  },
+  "97502012375904": {
+   "label": "call.73 | f32[64,2048]{1,0}",
+   "fill": "2e7d32",
+   "name": "call.73"
+  }
+ },
+ "edges": [
+  {
+   "src": "97502017180608",
+   "dst": "97502013041872",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "subtract_exponential_fusion",
+   "dst_name": "reduce.277",
+   "operand": "0"
+  },
+  {
+   "src": "97502015815920",
+   "dst": "97502013430544",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "compare-greater-than.6",
+   "dst_name": "sort",
+   "operand": ""
+  },
+  {
+   "src": "97502015793664",
+   "dst": "97502015815920",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.0.rhs.2",
+   "dst_name": "select_compare_fusion",
+   "operand": "0"
+  },
+  {
+   "src": "97502015826160",
+   "dst": "97502015815920",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.0.lhs.1",
+   "dst_name": "select_compare_fusion",
+   "operand": "1"
+  },
+  {
+   "src": "97502012999792",
+   "dst": "97502013430544",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "bitcast.21",
+   "dst_name": "sort",
+   "operand": "0"
+  },
+  {
+   "src": "97502015797840",
+   "dst": "97502013430544",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "iota",
+   "dst_name": "sort",
+   "operand": "1"
+  },
+  {
+   "src": "97502015490352",
+   "dst": "97502014874848",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.71",
+   "dst_name": "dot",
+   "operand": "0"
+  },
+  {
+   "src": "97502016462224",
+   "dst": "97502014874848",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.69",
+   "dst_name": "dot",
+   "operand": "1"
+  },
+  {
+   "src": "97502015569312",
+   "dst": "97502013535808",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.66",
+   "dst_name": "dot.1",
+   "operand": "0"
+  },
+  {
+   "src": "97502015408768",
+   "dst": "97502013535808",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.65",
+   "dst_name": "dot.1",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502015513424",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.2",
+   "operand": "0"
+  },
+  {
+   "src": "97502016922688",
+   "dst": "97502015513424",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.61",
+   "dst_name": "dot.2",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502013091024",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.3",
+   "operand": "0"
+  },
+  {
+   "src": "97502017185280",
+   "dst": "97502013091024",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.60",
+   "dst_name": "dot.3",
+   "operand": "1"
+  },
+  {
+   "src": "97502017223136",
+   "dst": "97502013936224",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.59",
+   "dst_name": "dot.4",
+   "operand": "0"
+  },
+  {
+   "src": "97502012718272",
+   "dst": "97502013936224",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.58",
+   "dst_name": "dot.4",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502012878720",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.5",
+   "operand": "0"
+  },
+  {
+   "src": "97502013946272",
+   "dst": "97502012878720",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.57",
+   "dst_name": "dot.5",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502012353792",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.6",
+   "operand": "0"
+  },
+  {
+   "src": "97502016269648",
+   "dst": "97502012353792",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.56",
+   "dst_name": "dot.6",
+   "operand": "1"
+  },
+  {
+   "src": "97502016015504",
+   "dst": "97502015407472",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.55",
+   "dst_name": "dot.7",
+   "operand": "0"
+  },
+  {
+   "src": "97502012916592",
+   "dst": "97502015407472",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.54",
+   "dst_name": "dot.7",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502014721296",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.8",
+   "operand": "0"
+  },
+  {
+   "src": "97502017266832",
+   "dst": "97502014721296",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.53",
+   "dst_name": "dot.8",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502013633472",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.9",
+   "operand": "0"
+  },
+  {
+   "src": "97502013532464",
+   "dst": "97502013633472",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.52",
+   "dst_name": "dot.9",
+   "operand": "1"
+  },
+  {
+   "src": "97502015764256",
+   "dst": "97502012945968",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.51",
+   "dst_name": "dot.10",
+   "operand": "0"
+  },
+  {
+   "src": "97502013900400",
+   "dst": "97502012945968",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.50",
+   "dst_name": "dot.10",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502013692912",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.11",
+   "operand": "0"
+  },
+  {
+   "src": "97502015293232",
+   "dst": "97502013692912",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.49",
+   "dst_name": "dot.11",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502013896272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.12",
+   "operand": "0"
+  },
+  {
+   "src": "97502014937744",
+   "dst": "97502013896272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.48",
+   "dst_name": "dot.12",
+   "operand": "1"
+  },
+  {
+   "src": "97502015591456",
+   "dst": "97502015550032",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.47",
+   "dst_name": "dot.13",
+   "operand": "0"
+  },
+  {
+   "src": "97502015371872",
+   "dst": "97502015550032",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.46",
+   "dst_name": "dot.13",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502012564032",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.14",
+   "operand": "0"
+  },
+  {
+   "src": "97502015240864",
+   "dst": "97502012564032",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.45",
+   "dst_name": "dot.14",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502014325696",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.15",
+   "operand": "0"
+  },
+  {
+   "src": "97502015084576",
+   "dst": "97502014325696",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.44",
+   "dst_name": "dot.15",
+   "operand": "1"
+  },
+  {
+   "src": "97502015094816",
+   "dst": "97502012703296",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.43",
+   "dst_name": "dot.16",
+   "operand": "0"
+  },
+  {
+   "src": "97502016703904",
+   "dst": "97502012703296",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.42",
+   "dst_name": "dot.16",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502014203392",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.17",
+   "operand": "0"
+  },
+  {
+   "src": "97502016920800",
+   "dst": "97502014203392",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.41",
+   "dst_name": "dot.17",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502013489568",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.18",
+   "operand": "0"
+  },
+  {
+   "src": "97502017099168",
+   "dst": "97502013489568",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.40",
+   "dst_name": "dot.18",
+   "operand": "1"
+  },
+  {
+   "src": "97502017109616",
+   "dst": "97502012542256",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.39",
+   "dst_name": "dot.19",
+   "operand": "0"
+  },
+  {
+   "src": "97502017340352",
+   "dst": "97502012542256",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.38",
+   "dst_name": "dot.19",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502014000160",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.20",
+   "operand": "0"
+  },
+  {
+   "src": "97502017597040",
+   "dst": "97502014000160",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.37",
+   "dst_name": "dot.20",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502012907968",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.21",
+   "operand": "0"
+  },
+  {
+   "src": "97502013679328",
+   "dst": "97502012907968",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.36",
+   "dst_name": "dot.21",
+   "operand": "1"
+  },
+  {
+   "src": "97502013451984",
+   "dst": "97502012813152",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.35",
+   "dst_name": "dot.22",
+   "operand": "0"
+  },
+  {
+   "src": "97502016213632",
+   "dst": "97502012813152",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.34",
+   "dst_name": "dot.22",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502014968672",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.23",
+   "operand": "0"
+  },
+  {
+   "src": "97502016404464",
+   "dst": "97502014968672",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.33",
+   "dst_name": "dot.23",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502012910112",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.24",
+   "operand": "0"
+  },
+  {
+   "src": "97502014010832",
+   "dst": "97502012910112",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.32",
+   "dst_name": "dot.24",
+   "operand": "1"
+  },
+  {
+   "src": "97502014002368",
+   "dst": "97502014748880",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.31",
+   "dst_name": "dot.25",
+   "operand": "0"
+  },
+  {
+   "src": "97502015180688",
+   "dst": "97502014748880",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.30",
+   "dst_name": "dot.25",
+   "operand": "1"
+  },
+  {
+   "src": "97502012375904",
+   "dst": "97502013474768",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.73",
+   "dst_name": "dot.26",
+   "operand": "0"
+  },
+  {
+   "src": "97502013017104",
+   "dst": "97502013474768",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_9.10",
+   "dst_name": "dot.26",
+   "operand": "1"
+  },
+  {
+   "src": "97502015203296",
+   "dst": "97502013695904",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.64",
+   "dst_name": "dot.27",
+   "operand": "0"
+  },
+  {
+   "src": "97502012932752",
+   "dst": "97502013695904",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_6.7",
+   "dst_name": "dot.27",
+   "operand": "1"
+  },
+  {
+   "src": "97502016610960",
+   "dst": "97502013046528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.62",
+   "dst_name": "dot.28",
+   "operand": "0"
+  },
+  {
+   "src": "97502013495920",
+   "dst": "97502013046528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_10.11",
+   "dst_name": "dot.28",
+   "operand": "1"
+  },
+  {
+   "src": "97502015224224",
+   "dst": "97502016037648",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.70",
+   "dst_name": "reduce-window.2",
+   "operand": "0"
+  },
+  {
+   "src": "97502015662432",
+   "dst": "97502015805264",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.26",
+   "dst_name": "reduce.215",
+   "operand": "0"
+  },
+  {
+   "src": "97502015747472",
+   "dst": "97502015763024",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.27",
+   "dst_name": "reduce.227",
+   "operand": "0"
+  },
+  {
+   "src": "97502015252720",
+   "dst": "97502015924352",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.24",
+   "dst_name": "reduce-window.6",
+   "operand": "0"
+  },
+  {
+   "src": "97502014893024",
+   "dst": "97502014808496",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.28",
+   "dst_name": "reduce-window.7",
+   "operand": "0"
+  },
+  {
+   "src": "97502013046528",
+   "dst": "97502012999792",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.28",
+   "dst_name": "bitcast.21",
+   "operand": ""
+  },
+  {
+   "src": "97502017180608",
+   "dst": "97502017154256",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "subtract_exponential_fusion",
+   "dst_name": "broadcast_divide_fusion",
+   "operand": "0"
+  },
+  {
+   "src": "97502017166784",
+   "dst": "97502017154256",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "divide_reduce_fusion",
+   "dst_name": "broadcast_divide_fusion",
+   "operand": "1"
+  },
+  {
+   "src": "97502013041872",
+   "dst": "97502017154256",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "reduce.277",
+   "dst_name": "broadcast_divide_fusion",
+   "operand": "2"
+  },
+  {
+   "src": "97502017180608",
+   "dst": "97502017166784",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "subtract_exponential_fusion",
+   "dst_name": "divide_reduce_fusion",
+   "operand": "0"
+  },
+  {
+   "src": "97502013041872",
+   "dst": "97502017166784",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "reduce.277",
+   "dst_name": "divide_reduce_fusion",
+   "operand": "1"
+  },
+  {
+   "src": "97502017193488",
+   "dst": "97502017180608",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "slice_reduce_fusion",
+   "dst_name": "subtract_exponential_fusion",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502017180608",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "subtract_exponential_fusion",
+   "operand": "1"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502017193488",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "slice_reduce_fusion",
+   "operand": ""
+  },
+  {
+   "src": "97502014808496",
+   "dst": "97502017218480",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "reduce-window.7",
+   "dst_name": "add_rsqrt_fusion",
+   "operand": ""
+  },
+  {
+   "src": "97502016037648",
+   "dst": "97502017392336",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "reduce-window.2",
+   "dst_name": "add_rsqrt_fusion.1",
+   "operand": ""
+  },
+  {
+   "src": "97502015400272",
+   "dst": "97502017570752",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.25",
+   "dst_name": "add_rsqrt_fusion.2",
+   "operand": ""
+  },
+  {
+   "src": "97502015924352",
+   "dst": "97502017617920",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "reduce-window.6",
+   "dst_name": "add_rsqrt_fusion.3",
+   "operand": ""
+  },
+  {
+   "src": "97502014809072",
+   "dst": "97502014735952",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply.41",
+   "dst_name": "call.22",
+   "operand": ""
+  },
+  {
+   "src": "97502015696400",
+   "dst": "97502014809072",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p",
+   "dst_name": "multiply.41.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015696400",
+   "dst": "97502014809072",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p",
+   "dst_name": "multiply.41.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502012804736",
+   "dst": "97502014735952",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_0.1",
+   "dst_name": "call.22",
+   "operand": ""
+  },
+  {
+   "src": "97502014810208",
+   "dst": "97502015362896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply.238",
+   "dst_name": "call.23",
+   "operand": ""
+  },
+  {
+   "src": "97502014208192",
+   "dst": "97502014810208",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.1",
+   "dst_name": "multiply.238.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502014208192",
+   "dst": "97502014810208",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.1",
+   "dst_name": "multiply.238.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502015141152",
+   "dst": "97502015362896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.63",
+   "dst_name": "call.23",
+   "operand": ""
+  },
+  {
+   "src": "97502014752576",
+   "dst": "97502015252720",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_reduce-window",
+   "dst_name": "call.24",
+   "operand": ""
+  },
+  {
+   "src": "97502012766576",
+   "dst": "97502014752576",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.2",
+   "dst_name": "reduce-window.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502013168448",
+   "dst": "97502014752576",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.3",
+   "dst_name": "reduce-window.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502014735952",
+   "dst": "97502015252720",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.22",
+   "dst_name": "call.24",
+   "operand": "0"
+  },
+  {
+   "src": "97502012844928",
+   "dst": "97502015400272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_reduce-window.1",
+   "dst_name": "call.25",
+   "operand": ""
+  },
+  {
+   "src": "97502012903888",
+   "dst": "97502012844928",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.4",
+   "dst_name": "reduce-window.1.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502013526624",
+   "dst": "97502012844928",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.5",
+   "dst_name": "reduce-window.1.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502015702384",
+   "dst": "97502015400272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.72",
+   "dst_name": "call.25",
+   "operand": "0"
+  },
+  {
+   "src": "97502015074960",
+   "dst": "97502015662432",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_reduce-window.3",
+   "dst_name": "call.26",
+   "operand": ""
+  },
+  {
+   "src": "97502015697776",
+   "dst": "97502015074960",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.6",
+   "dst_name": "reduce-window.3.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502014238368",
+   "dst": "97502015074960",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.7",
+   "dst_name": "reduce-window.3.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502015596000",
+   "dst": "97502015662432",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.68",
+   "dst_name": "call.26",
+   "operand": "0"
+  },
+  {
+   "src": "97502015437376",
+   "dst": "97502015747472",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_reduce-window.4",
+   "dst_name": "call.27",
+   "operand": ""
+  },
+  {
+   "src": "97502015915024",
+   "dst": "97502015437376",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.8",
+   "dst_name": "reduce-window.4.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015950800",
+   "dst": "97502015437376",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.9",
+   "dst_name": "reduce-window.4.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502015566528",
+   "dst": "97502015747472",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.67",
+   "dst_name": "call.27",
+   "operand": "0"
+  },
+  {
+   "src": "97502015734096",
+   "dst": "97502014893024",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_reduce-window.5",
+   "dst_name": "call.28",
+   "operand": ""
+  },
+  {
+   "src": "97502013703728",
+   "dst": "97502015734096",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.10",
+   "dst_name": "reduce-window.5.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502014783648",
+   "dst": "97502015734096",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.11",
+   "dst_name": "reduce-window.5.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502015362896",
+   "dst": "97502014893024",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.23",
+   "dst_name": "call.28",
+   "operand": "0"
+  },
+  {
+   "src": "97502015946896",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_add_add_fusion",
+   "dst_name": "call.29",
+   "operand": ""
+  },
+  {
+   "src": "97502015543248",
+   "dst": "97502015946896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.12",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502014746448",
+   "dst": "97502015946896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.13",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502016581408",
+   "dst": "97502015946896",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.14",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "2"
+  },
+  {
+   "src": "97502016578576",
+   "dst": "97502015946896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.15",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "3"
+  },
+  {
+   "src": "97502016576352",
+   "dst": "97502015946896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.16",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "4"
+  },
+  {
+   "src": "97502015585952",
+   "dst": "97502015946896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.17",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "5"
+  },
+  {
+   "src": "97502016277552",
+   "dst": "97502015946896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.18",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "6"
+  },
+  {
+   "src": "97502016439536",
+   "dst": "97502015946896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.19",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "7"
+  },
+  {
+   "src": "97502016382336",
+   "dst": "97502015946896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.20",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "8"
+  },
+  {
+   "src": "97502016624224",
+   "dst": "97502015946896",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.21",
+   "dst_name": "add_add_fusion.clone",
+   "operand": "9"
+  },
+  {
+   "src": "97502015141152",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.63",
+   "dst_name": "call.29",
+   "operand": "0"
+  },
+  {
+   "src": "97502014748880",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.25",
+   "dst_name": "call.29",
+   "operand": "1"
+  },
+  {
+   "src": "97502017154256",
+   "dst": "97502014296528",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "broadcast_divide_fusion",
+   "dst_name": "call.29",
+   "operand": "2"
+  },
+  {
+   "src": "97502012813152",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.22",
+   "dst_name": "call.29",
+   "operand": "3"
+  },
+  {
+   "src": "97502012542256",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.19",
+   "dst_name": "call.29",
+   "operand": "4"
+  },
+  {
+   "src": "97502012703296",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.16",
+   "dst_name": "call.29",
+   "operand": "5"
+  },
+  {
+   "src": "97502015550032",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.13",
+   "dst_name": "call.29",
+   "operand": "6"
+  },
+  {
+   "src": "97502012945968",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.10",
+   "dst_name": "call.29",
+   "operand": "7"
+  },
+  {
+   "src": "97502015407472",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.7",
+   "dst_name": "call.29",
+   "operand": "8"
+  },
+  {
+   "src": "97502013936224",
+   "dst": "97502014296528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.4",
+   "dst_name": "call.29",
+   "operand": "9"
+  },
+  {
+   "src": "97502016011776",
+   "dst": "97502015180688",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion",
+   "dst_name": "call.30",
+   "operand": ""
+  },
+  {
+   "src": "97502017547632",
+   "dst": "97502016011776",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.22",
+   "dst_name": "select_bitcast_fusion.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502017516656",
+   "dst": "97502016011776",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.23",
+   "dst_name": "select_bitcast_fusion.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013438832",
+   "dst": "97502015180688",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_2.3",
+   "dst_name": "call.30",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502015180688",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.30",
+   "operand": "1"
+  },
+  {
+   "src": "97502015713376",
+   "dst": "97502014002368",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion",
+   "dst_name": "call.31",
+   "operand": ""
+  },
+  {
+   "src": "97502016833808",
+   "dst": "97502015713376",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.24",
+   "dst_name": "multiply_bitcast_fusion.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015007328",
+   "dst": "97502015713376",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.25",
+   "dst_name": "multiply_bitcast_fusion.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502012910112",
+   "dst": "97502014002368",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.24",
+   "dst_name": "call.31",
+   "operand": "0"
+  },
+  {
+   "src": "97502014968672",
+   "dst": "97502014002368",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.23",
+   "dst_name": "call.31",
+   "operand": "1"
+  },
+  {
+   "src": "97502015709696",
+   "dst": "97502014010832",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.1",
+   "dst_name": "call.32",
+   "operand": ""
+  },
+  {
+   "src": "97502012364832",
+   "dst": "97502015709696",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.26",
+   "dst_name": "select_bitcast_fusion.1.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502014249568",
+   "dst": "97502015709696",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.27",
+   "dst_name": "select_bitcast_fusion.1.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013538192",
+   "dst": "97502014010832",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_4.5",
+   "dst_name": "call.32",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502014010832",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.32",
+   "operand": "1"
+  },
+  {
+   "src": "97502015985072",
+   "dst": "97502016404464",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.2",
+   "dst_name": "call.33",
+   "operand": ""
+  },
+  {
+   "src": "97502016164640",
+   "dst": "97502015985072",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.28",
+   "dst_name": "select_bitcast_fusion.2.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502013894496",
+   "dst": "97502015985072",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.29",
+   "dst_name": "select_bitcast_fusion.2.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013944512",
+   "dst": "97502016404464",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_3.4",
+   "dst_name": "call.33",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502016404464",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.33",
+   "operand": "1"
+  },
+  {
+   "src": "97502014918128",
+   "dst": "97502016213632",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.3",
+   "dst_name": "call.34",
+   "operand": ""
+  },
+  {
+   "src": "97502012723376",
+   "dst": "97502014918128",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.30",
+   "dst_name": "select_bitcast_fusion.3.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502013425872",
+   "dst": "97502014918128",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.31",
+   "dst_name": "select_bitcast_fusion.3.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013438832",
+   "dst": "97502016213632",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_2.3",
+   "dst_name": "call.34",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502016213632",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.34",
+   "operand": "1"
+  },
+  {
+   "src": "97502013518656",
+   "dst": "97502013451984",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion.1",
+   "dst_name": "call.35",
+   "operand": ""
+  },
+  {
+   "src": "97502012540080",
+   "dst": "97502013518656",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.32",
+   "dst_name": "multiply_bitcast_fusion.1.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502014106832",
+   "dst": "97502013518656",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.33",
+   "dst_name": "multiply_bitcast_fusion.1.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502012907968",
+   "dst": "97502013451984",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.21",
+   "dst_name": "call.35",
+   "operand": "0"
+  },
+  {
+   "src": "97502014000160",
+   "dst": "97502013451984",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.20",
+   "dst_name": "call.35",
+   "operand": "1"
+  },
+  {
+   "src": "97502013216112",
+   "dst": "97502013679328",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.4",
+   "dst_name": "call.36",
+   "operand": ""
+  },
+  {
+   "src": "97502017609152",
+   "dst": "97502013216112",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.34",
+   "dst_name": "select_bitcast_fusion.4.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502017603872",
+   "dst": "97502013216112",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.35",
+   "dst_name": "select_bitcast_fusion.4.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013538192",
+   "dst": "97502013679328",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_4.5",
+   "dst_name": "call.36",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502013679328",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.36",
+   "operand": "1"
+  },
+  {
+   "src": "97502017472368",
+   "dst": "97502017597040",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.5",
+   "dst_name": "call.37",
+   "operand": ""
+  },
+  {
+   "src": "97502017351792",
+   "dst": "97502017472368",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.36",
+   "dst_name": "select_bitcast_fusion.5.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502017344768",
+   "dst": "97502017472368",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.37",
+   "dst_name": "select_bitcast_fusion.5.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013944512",
+   "dst": "97502017597040",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_3.4",
+   "dst_name": "call.37",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502017597040",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.37",
+   "operand": "1"
+  },
+  {
+   "src": "97502017275344",
+   "dst": "97502017340352",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.6",
+   "dst_name": "call.38",
+   "operand": ""
+  },
+  {
+   "src": "97502017199616",
+   "dst": "97502017275344",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.38",
+   "dst_name": "select_bitcast_fusion.6.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502017196832",
+   "dst": "97502017275344",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.39",
+   "dst_name": "select_bitcast_fusion.6.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013438832",
+   "dst": "97502017340352",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_2.3",
+   "dst_name": "call.38",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502017340352",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.38",
+   "operand": "1"
+  },
+  {
+   "src": "97502017126784",
+   "dst": "97502017109616",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion.2",
+   "dst_name": "call.39",
+   "operand": ""
+  },
+  {
+   "src": "97502017117344",
+   "dst": "97502017126784",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.40",
+   "dst_name": "multiply_bitcast_fusion.2.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502017112992",
+   "dst": "97502017126784",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.41",
+   "dst_name": "multiply_bitcast_fusion.2.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013489568",
+   "dst": "97502017109616",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.18",
+   "dst_name": "call.39",
+   "operand": "0"
+  },
+  {
+   "src": "97502014203392",
+   "dst": "97502017109616",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.17",
+   "dst_name": "call.39",
+   "operand": "1"
+  },
+  {
+   "src": "97502017020320",
+   "dst": "97502017099168",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.7",
+   "dst_name": "call.40",
+   "operand": ""
+  },
+  {
+   "src": "97502016934400",
+   "dst": "97502017020320",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.42",
+   "dst_name": "select_bitcast_fusion.7.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502016933632",
+   "dst": "97502017020320",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.43",
+   "dst_name": "select_bitcast_fusion.7.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013538192",
+   "dst": "97502017099168",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_4.5",
+   "dst_name": "call.40",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502017099168",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.40",
+   "operand": "1"
+  },
+  {
+   "src": "97502016822400",
+   "dst": "97502016920800",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.8",
+   "dst_name": "call.41",
+   "operand": ""
+  },
+  {
+   "src": "97502016728912",
+   "dst": "97502016822400",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.44",
+   "dst_name": "select_bitcast_fusion.8.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502016709216",
+   "dst": "97502016822400",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.45",
+   "dst_name": "select_bitcast_fusion.8.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013944512",
+   "dst": "97502016920800",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_3.4",
+   "dst_name": "call.41",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502016920800",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.41",
+   "operand": "1"
+  },
+  {
+   "src": "97502016620224",
+   "dst": "97502016703904",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.9",
+   "dst_name": "call.42",
+   "operand": ""
+  },
+  {
+   "src": "97502015206544",
+   "dst": "97502016620224",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.46",
+   "dst_name": "select_bitcast_fusion.9.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015207328",
+   "dst": "97502016620224",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.47",
+   "dst_name": "select_bitcast_fusion.9.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013438832",
+   "dst": "97502016703904",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_2.3",
+   "dst_name": "call.42",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502016703904",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.42",
+   "operand": "1"
+  },
+  {
+   "src": "97502015413376",
+   "dst": "97502015094816",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion.3",
+   "dst_name": "call.43",
+   "operand": ""
+  },
+  {
+   "src": "97502015093984",
+   "dst": "97502015413376",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.48",
+   "dst_name": "multiply_bitcast_fusion.3.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015101024",
+   "dst": "97502015413376",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.49",
+   "dst_name": "multiply_bitcast_fusion.3.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502014325696",
+   "dst": "97502015094816",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.15",
+   "dst_name": "call.43",
+   "operand": "0"
+  },
+  {
+   "src": "97502012564032",
+   "dst": "97502015094816",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.14",
+   "dst_name": "call.43",
+   "operand": "1"
+  },
+  {
+   "src": "97502015343664",
+   "dst": "97502015084576",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.10",
+   "dst_name": "call.44",
+   "operand": ""
+  },
+  {
+   "src": "97502015247424",
+   "dst": "97502015343664",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.50",
+   "dst_name": "select_bitcast_fusion.10.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015243424",
+   "dst": "97502015343664",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.51",
+   "dst_name": "select_bitcast_fusion.10.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013538192",
+   "dst": "97502015084576",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_4.5",
+   "dst_name": "call.44",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502015084576",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.44",
+   "operand": "1"
+  },
+  {
+   "src": "97502015599392",
+   "dst": "97502015240864",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.11",
+   "dst_name": "call.45",
+   "operand": ""
+  },
+  {
+   "src": "97502016517600",
+   "dst": "97502015599392",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.52",
+   "dst_name": "select_bitcast_fusion.11.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502016030016",
+   "dst": "97502015599392",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.53",
+   "dst_name": "select_bitcast_fusion.11.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013944512",
+   "dst": "97502015240864",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_3.4",
+   "dst_name": "call.45",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502015240864",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.45",
+   "operand": "1"
+  },
+  {
+   "src": "97502016369184",
+   "dst": "97502015371872",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.12",
+   "dst_name": "call.46",
+   "operand": ""
+  },
+  {
+   "src": "97502016069376",
+   "dst": "97502016369184",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.54",
+   "dst_name": "select_bitcast_fusion.12.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502016036832",
+   "dst": "97502016369184",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.55",
+   "dst_name": "select_bitcast_fusion.12.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013438832",
+   "dst": "97502015371872",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_2.3",
+   "dst_name": "call.46",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502015371872",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.46",
+   "operand": "1"
+  },
+  {
+   "src": "97502015628368",
+   "dst": "97502015591456",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion.4",
+   "dst_name": "call.47",
+   "operand": ""
+  },
+  {
+   "src": "97502015297632",
+   "dst": "97502015628368",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.56",
+   "dst_name": "multiply_bitcast_fusion.4.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015327808",
+   "dst": "97502015628368",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.57",
+   "dst_name": "multiply_bitcast_fusion.4.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013896272",
+   "dst": "97502015591456",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.12",
+   "dst_name": "call.47",
+   "operand": "0"
+  },
+  {
+   "src": "97502013692912",
+   "dst": "97502015591456",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.11",
+   "dst_name": "call.47",
+   "operand": "1"
+  },
+  {
+   "src": "97502014799168",
+   "dst": "97502014937744",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.13",
+   "dst_name": "call.48",
+   "operand": ""
+  },
+  {
+   "src": "97502015545632",
+   "dst": "97502014799168",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.58",
+   "dst_name": "select_bitcast_fusion.13.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502013784256",
+   "dst": "97502014799168",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.59",
+   "dst_name": "select_bitcast_fusion.13.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013538192",
+   "dst": "97502014937744",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_4.5",
+   "dst_name": "call.48",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502014937744",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.48",
+   "operand": "1"
+  },
+  {
+   "src": "97502013995680",
+   "dst": "97502015293232",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.14",
+   "dst_name": "call.49",
+   "operand": ""
+  },
+  {
+   "src": "97502012551040",
+   "dst": "97502013995680",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.60",
+   "dst_name": "select_bitcast_fusion.14.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502014212144",
+   "dst": "97502013995680",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.61",
+   "dst_name": "select_bitcast_fusion.14.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013944512",
+   "dst": "97502015293232",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_3.4",
+   "dst_name": "call.49",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502015293232",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.49",
+   "operand": "1"
+  },
+  {
+   "src": "97502015890736",
+   "dst": "97502013900400",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.15",
+   "dst_name": "call.50",
+   "operand": ""
+  },
+  {
+   "src": "97502013677008",
+   "dst": "97502015890736",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.62",
+   "dst_name": "select_bitcast_fusion.15.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502014255792",
+   "dst": "97502015890736",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.63",
+   "dst_name": "select_bitcast_fusion.15.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013438832",
+   "dst": "97502013900400",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_2.3",
+   "dst_name": "call.50",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502013900400",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.50",
+   "operand": "1"
+  },
+  {
+   "src": "97502012736240",
+   "dst": "97502015764256",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion.5",
+   "dst_name": "call.51",
+   "operand": ""
+  },
+  {
+   "src": "97502015705872",
+   "dst": "97502012736240",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.64",
+   "dst_name": "multiply_bitcast_fusion.5.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502017557264",
+   "dst": "97502012736240",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.65",
+   "dst_name": "multiply_bitcast_fusion.5.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013633472",
+   "dst": "97502015764256",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.9",
+   "dst_name": "call.51",
+   "operand": "0"
+  },
+  {
+   "src": "97502014721296",
+   "dst": "97502015764256",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.8",
+   "dst_name": "call.51",
+   "operand": "1"
+  },
+  {
+   "src": "97502015540608",
+   "dst": "97502013532464",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.16",
+   "dst_name": "call.52",
+   "operand": ""
+  },
+  {
+   "src": "97502014260256",
+   "dst": "97502015540608",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.66",
+   "dst_name": "select_bitcast_fusion.16.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502013533600",
+   "dst": "97502015540608",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.67",
+   "dst_name": "select_bitcast_fusion.16.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013538192",
+   "dst": "97502013532464",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_4.5",
+   "dst_name": "call.52",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502013532464",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.52",
+   "operand": "1"
+  },
+  {
+   "src": "97502012948704",
+   "dst": "97502017266832",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.17",
+   "dst_name": "call.53",
+   "operand": ""
+  },
+  {
+   "src": "97502014734144",
+   "dst": "97502012948704",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.68",
+   "dst_name": "select_bitcast_fusion.17.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015916192",
+   "dst": "97502012948704",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.69",
+   "dst_name": "select_bitcast_fusion.17.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013944512",
+   "dst": "97502017266832",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_3.4",
+   "dst_name": "call.53",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502017266832",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.53",
+   "operand": "1"
+  },
+  {
+   "src": "97502013907968",
+   "dst": "97502012916592",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.18",
+   "dst_name": "call.54",
+   "operand": ""
+  },
+  {
+   "src": "97502015918816",
+   "dst": "97502013907968",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.70",
+   "dst_name": "select_bitcast_fusion.18.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502013993536",
+   "dst": "97502013907968",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.71",
+   "dst_name": "select_bitcast_fusion.18.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013438832",
+   "dst": "97502012916592",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_2.3",
+   "dst_name": "call.54",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502012916592",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.54",
+   "operand": "1"
+  },
+  {
+   "src": "97502014876528",
+   "dst": "97502016015504",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion.6",
+   "dst_name": "call.55",
+   "operand": ""
+  },
+  {
+   "src": "97502016408992",
+   "dst": "97502014876528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.72",
+   "dst_name": "multiply_bitcast_fusion.6.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015933952",
+   "dst": "97502014876528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.73",
+   "dst_name": "multiply_bitcast_fusion.6.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502012353792",
+   "dst": "97502016015504",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.6",
+   "dst_name": "call.55",
+   "operand": "0"
+  },
+  {
+   "src": "97502012878720",
+   "dst": "97502016015504",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.5",
+   "dst_name": "call.55",
+   "operand": "1"
+  },
+  {
+   "src": "97502012890000",
+   "dst": "97502016269648",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.19",
+   "dst_name": "call.56",
+   "operand": ""
+  },
+  {
+   "src": "97502015000432",
+   "dst": "97502012890000",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.74",
+   "dst_name": "select_bitcast_fusion.19.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502016427392",
+   "dst": "97502012890000",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.75",
+   "dst_name": "select_bitcast_fusion.19.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013538192",
+   "dst": "97502016269648",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_4.5",
+   "dst_name": "call.56",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502016269648",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.56",
+   "operand": "1"
+  },
+  {
+   "src": "97502015987696",
+   "dst": "97502013946272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.20",
+   "dst_name": "call.57",
+   "operand": ""
+  },
+  {
+   "src": "97502015255200",
+   "dst": "97502015987696",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.76",
+   "dst_name": "select_bitcast_fusion.20.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015255920",
+   "dst": "97502015987696",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.77",
+   "dst_name": "select_bitcast_fusion.20.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013944512",
+   "dst": "97502013946272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_3.4",
+   "dst_name": "call.57",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502013946272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.57",
+   "operand": "1"
+  },
+  {
+   "src": "97502017534448",
+   "dst": "97502012718272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.21",
+   "dst_name": "call.58",
+   "operand": ""
+  },
+  {
+   "src": "97502017415376",
+   "dst": "97502017534448",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.78",
+   "dst_name": "select_bitcast_fusion.21.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502017416096",
+   "dst": "97502017534448",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.79",
+   "dst_name": "select_bitcast_fusion.21.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013438832",
+   "dst": "97502012718272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_2.3",
+   "dst_name": "call.58",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502012718272",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.58",
+   "operand": "1"
+  },
+  {
+   "src": "97502017239904",
+   "dst": "97502017223136",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion.7",
+   "dst_name": "call.59",
+   "operand": ""
+  },
+  {
+   "src": "97502017226336",
+   "dst": "97502017239904",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.80",
+   "dst_name": "multiply_bitcast_fusion.7.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502017227056",
+   "dst": "97502017239904",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.81",
+   "dst_name": "multiply_bitcast_fusion.7.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013091024",
+   "dst": "97502017223136",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.3",
+   "dst_name": "call.59",
+   "operand": "0"
+  },
+  {
+   "src": "97502015513424",
+   "dst": "97502017223136",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.2",
+   "dst_name": "call.59",
+   "operand": "1"
+  },
+  {
+   "src": "97502017022656",
+   "dst": "97502017185280",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.22",
+   "dst_name": "call.60",
+   "operand": ""
+  },
+  {
+   "src": "97502016931024",
+   "dst": "97502017022656",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.82",
+   "dst_name": "select_bitcast_fusion.22.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502016931744",
+   "dst": "97502017022656",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.83",
+   "dst_name": "select_bitcast_fusion.22.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013538192",
+   "dst": "97502017185280",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_4.5",
+   "dst_name": "call.60",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502017185280",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.60",
+   "operand": "1"
+  },
+  {
+   "src": "97502016806336",
+   "dst": "97502016922688",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_select_bitcast_fusion.23",
+   "dst_name": "call.61",
+   "operand": ""
+  },
+  {
+   "src": "97502016701296",
+   "dst": "97502016806336",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.84",
+   "dst_name": "select_bitcast_fusion.23.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502016702016",
+   "dst": "97502016806336",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.85",
+   "dst_name": "select_bitcast_fusion.23.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502013944512",
+   "dst": "97502016922688",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_3.4",
+   "dst_name": "call.61",
+   "operand": "0"
+  },
+  {
+   "src": "97502013430544",
+   "dst": "97502016922688",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "sort",
+   "dst_name": "call.61",
+   "operand": "1"
+  },
+  {
+   "src": "97502016616496",
+   "dst": "97502016610960",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion.8",
+   "dst_name": "call.62",
+   "operand": ""
+  },
+  {
+   "src": "97502016641712",
+   "dst": "97502016616496",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.86",
+   "dst_name": "multiply_bitcast_fusion.8.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502016642432",
+   "dst": "97502016616496",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.87",
+   "dst_name": "multiply_bitcast_fusion.8.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502016148944",
+   "dst": "97502016616496",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.88",
+   "dst_name": "multiply_bitcast_fusion.8.clone",
+   "operand": "2"
+  },
+  {
+   "src": "97502014224000",
+   "dst": "97502016610960",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "Arg_7.8",
+   "dst_name": "call.62",
+   "operand": "0"
+  },
+  {
+   "src": "97502015141152",
+   "dst": "97502016610960",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.63",
+   "dst_name": "call.62",
+   "operand": "1"
+  },
+  {
+   "src": "97502017218480",
+   "dst": "97502016610960",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "add_rsqrt_fusion",
+   "dst_name": "call.62",
+   "operand": "2"
+  },
+  {
+   "src": "97502017205792",
+   "dst": "97502015141152",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_bitcast_add_fusion",
+   "dst_name": "call.63",
+   "operand": ""
+  },
+  {
+   "src": "97502016584224",
+   "dst": "97502017205792",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.89",
+   "dst_name": "bitcast_add_fusion.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502016584944",
+   "dst": "97502017205792",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.90",
+   "dst_name": "bitcast_add_fusion.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502012804736",
+   "dst": "97502015141152",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_0.1",
+   "dst_name": "call.63",
+   "operand": "0"
+  },
+  {
+   "src": "97502013695904",
+   "dst": "97502015141152",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.27",
+   "dst_name": "call.63",
+   "operand": "1"
+  },
+  {
+   "src": "97502015209616",
+   "dst": "97502015203296",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_copy_bitcast_fusion",
+   "dst_name": "call.64",
+   "operand": ""
+  },
+  {
+   "src": "97502015210352",
+   "dst": "97502015209616",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.91",
+   "dst_name": "copy_bitcast_fusion.clone",
+   "operand": ""
+  },
+  {
+   "src": "97502013535808",
+   "dst": "97502015203296",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.1",
+   "dst_name": "call.64",
+   "operand": ""
+  },
+  {
+   "src": "97502014988048",
+   "dst": "97502015408768",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_broadcast_bitcast_fusion",
+   "dst_name": "call.65",
+   "operand": ""
+  },
+  {
+   "src": "97502015435008",
+   "dst": "97502014988048",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.92",
+   "dst_name": "broadcast_bitcast_fusion.clone",
+   "operand": ""
+  },
+  {
+   "src": "97502013474768",
+   "dst": "97502015408768",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.26",
+   "dst_name": "call.65",
+   "operand": ""
+  },
+  {
+   "src": "97502015098080",
+   "dst": "97502015569312",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_divide_bitcast_fusion",
+   "dst_name": "call.66",
+   "operand": ""
+  },
+  {
+   "src": "97502015098736",
+   "dst": "97502015098080",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.93",
+   "dst_name": "divide_bitcast_fusion.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015087808",
+   "dst": "97502015098080",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.94",
+   "dst_name": "divide_bitcast_fusion.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502015566528",
+   "dst": "97502015569312",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "call.67",
+   "dst_name": "call.66",
+   "operand": "0"
+  },
+  {
+   "src": "97502015763024",
+   "dst": "97502015569312",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "reduce.227",
+   "dst_name": "call.66",
+   "operand": "1"
+  },
+  {
+   "src": "97502015504880",
+   "dst": "97502015566528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_subtract_exponential_fusion.1",
+   "dst_name": "call.67",
+   "operand": ""
+  },
+  {
+   "src": "97502015496864",
+   "dst": "97502015504880",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.95",
+   "dst_name": "subtract_exponential_fusion.1.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015034064",
+   "dst": "97502015504880",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.96",
+   "dst_name": "subtract_exponential_fusion.1.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502015805264",
+   "dst": "97502015566528",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "reduce.215",
+   "dst_name": "call.67",
+   "operand": "0"
+  },
+  {
+   "src": "97502014874848",
+   "dst": "97502015566528",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot",
+   "dst_name": "call.67",
+   "operand": "1"
+  },
+  {
+   "src": "97502015386944",
+   "dst": "97502015596000",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_broadcast_select_fusion",
+   "dst_name": "call.68",
+   "operand": ""
+  },
+  {
+   "src": "97502015601120",
+   "dst": "97502015386944",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.97",
+   "dst_name": "broadcast_select_fusion.clone",
+   "operand": ""
+  },
+  {
+   "src": "97502014874848",
+   "dst": "97502015596000",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot",
+   "dst_name": "call.68",
+   "operand": ""
+  },
+  {
+   "src": "97502015519680",
+   "dst": "97502016462224",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_broadcast_bitcast_fusion.1",
+   "dst_name": "call.69",
+   "operand": ""
+  },
+  {
+   "src": "97502016028048",
+   "dst": "97502015519680",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.98",
+   "dst_name": "broadcast_bitcast_fusion.1.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015483408",
+   "dst": "97502015519680",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.99",
+   "dst_name": "broadcast_bitcast_fusion.1.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502015484176",
+   "dst": "97502015519680",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.100",
+   "dst_name": "broadcast_bitcast_fusion.1.clone",
+   "operand": "2"
+  },
+  {
+   "src": "97502015043968",
+   "dst": "97502015519680",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.101",
+   "dst_name": "broadcast_bitcast_fusion.1.clone",
+   "operand": "3"
+  },
+  {
+   "src": "97502013010640",
+   "dst": "97502016462224",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "Arg_5.6",
+   "dst_name": "call.69",
+   "operand": "0"
+  },
+  {
+   "src": "97502017392336",
+   "dst": "97502016462224",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "add_rsqrt_fusion.1",
+   "dst_name": "call.69",
+   "operand": "1"
+  },
+  {
+   "src": "97502017554208",
+   "dst": "97502016462224",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "negate_power_fusion",
+   "dst_name": "call.69",
+   "operand": "2"
+  },
+  {
+   "src": "97502013474768",
+   "dst": "97502016462224",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.26",
+   "dst_name": "call.69",
+   "operand": "3"
+  },
+  {
+   "src": "97502015588688",
+   "dst": "97502015224224",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_bitcast_multiply_fusion",
+   "dst_name": "call.70",
+   "operand": ""
+  },
+  {
+   "src": "97502015589536",
+   "dst": "97502015588688",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.102",
+   "dst_name": "bitcast_multiply_fusion.clone",
+   "operand": ""
+  },
+  {
+   "src": "97502013474768",
+   "dst": "97502015224224",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.26",
+   "dst_name": "call.70",
+   "operand": ""
+  },
+  {
+   "src": "97502017427568",
+   "dst": "97502015490352",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_copy_bitcast_fusion.1",
+   "dst_name": "call.71",
+   "operand": ""
+  },
+  {
+   "src": "97502014764368",
+   "dst": "97502017427568",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.103",
+   "dst_name": "copy_bitcast_fusion.1.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502014813584",
+   "dst": "97502017427568",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.104",
+   "dst_name": "copy_bitcast_fusion.1.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502014814400",
+   "dst": "97502017427568",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.105",
+   "dst_name": "copy_bitcast_fusion.1.clone",
+   "operand": "2"
+  },
+  {
+   "src": "97502016544704",
+   "dst": "97502017427568",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.106",
+   "dst_name": "copy_bitcast_fusion.1.clone",
+   "operand": "3"
+  },
+  {
+   "src": "97502017554208",
+   "dst": "97502015490352",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "negate_power_fusion",
+   "dst_name": "call.71",
+   "operand": "0"
+  },
+  {
+   "src": "97502012343104",
+   "dst": "97502015490352",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "Arg_8.9",
+   "dst_name": "call.71",
+   "operand": "1"
+  },
+  {
+   "src": "97502017570752",
+   "dst": "97502015490352",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "add_rsqrt_fusion.2",
+   "dst_name": "call.71",
+   "operand": "2"
+  },
+  {
+   "src": "97502013474768",
+   "dst": "97502015490352",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.26",
+   "dst_name": "call.71",
+   "operand": "3"
+  },
+  {
+   "src": "97502016151200",
+   "dst": "97502015702384",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_bitcast_multiply_fusion.1",
+   "dst_name": "call.72",
+   "operand": ""
+  },
+  {
+   "src": "97502015636656",
+   "dst": "97502016151200",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.107",
+   "dst_name": "bitcast_multiply_fusion.1.clone",
+   "operand": ""
+  },
+  {
+   "src": "97502013474768",
+   "dst": "97502015702384",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "dot.26",
+   "dst_name": "call.72",
+   "operand": ""
+  },
+  {
+   "src": "97502015657344",
+   "dst": "97502012375904",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "parallel_multiply_bitcast_fusion.9",
+   "dst_name": "call.73",
+   "operand": ""
+  },
+  {
+   "src": "97502015891568",
+   "dst": "97502015657344",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.108",
+   "dst_name": "multiply_bitcast_fusion.9.clone",
+   "operand": "0"
+  },
+  {
+   "src": "97502015892288",
+   "dst": "97502015657344",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "p.109",
+   "dst_name": "multiply_bitcast_fusion.9.clone",
+   "operand": "1"
+  },
+  {
+   "src": "97502016313744",
+   "dst": "97502015657344",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "p.110",
+   "dst_name": "multiply_bitcast_fusion.9.clone",
+   "operand": "2"
+  },
+  {
+   "src": "97502013003904",
+   "dst": "97502012375904",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "Arg_1.2",
+   "dst_name": "call.73",
+   "operand": "0"
+  },
+  {
+   "src": "97502012804736",
+   "dst": "97502012375904",
+   "arrow": "normal",
+   "ctrl": false,
+   "src_name": "Arg_0.1",
+   "dst_name": "call.73",
+   "operand": "1"
+  },
+  {
+   "src": "97502017617920",
+   "dst": "97502012375904",
+   "arrow": "empty",
+   "ctrl": false,
+   "src_name": "add_rsqrt_fusion.3",
+   "dst_name": "call.73",
+   "operand": "2"
+  }
+ ]
+}

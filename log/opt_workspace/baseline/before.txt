@@ -1,0 +1,2 @@
+Baseline: Broadwell tile (11,9,1), GEMV factor 8
+GEMM 128x128x128: 13.16ms avg (skip first compile)

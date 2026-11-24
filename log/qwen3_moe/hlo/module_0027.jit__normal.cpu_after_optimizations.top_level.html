@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body {height: 100%; text-align: center;}
+    #rendered {height: 70%; width: 80%; border:1px solid black; margin: auto; }
+    #label {width: 80%; margin: auto;}
+    #performance_note { font-size: small; color: gray; }
+    #frames_list {
+      list-style: none; text-align: left; height: 20%; overflow: scroll;
+    }
+    #frames_list   li { padding: 0.2em; margin: 0.2em; }
+    .selected { background-color: #e0e0e0; }
+    .selected a { color: black; text-decoration: none; }
+    #rendered svg { height: 100% !important; width: 100% !important; }
+  </style>
+</head>
+<body>
+  <script src="https://www.gstatic.com/external_hosted/hpcc_js_wasm/index.min.js"
+      integrity="sha384-LigJPbR3TOfU/Xbb+PjiN1dGJYPweLk7kiGnaMgmxnUmKWaCFKbb5tH6iLlyVhPZ"
+      crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/external_hosted/svg_pan_zoom/svg-pan-zoom.js">
+  </script>
+
+  <title>Fusion Explorer: jit__normal_main.262</title>
+  <div id='rendered'><center>Loading...</center></div>
+  <ul id='frames_list'></ul>
+  <p>Use j/k for keyboard navigation.</p>
+  <p id='performance_note'>Loading data...</p>
+  <script>
+  <!--
+  const renderCache = {};
+
+  const cssregex = new RegExp('stylesheet=<([^]*)\n>\n', 'gm');
+  const hpccWasm = window["@hpcc-js/wasm"];
+
+  const getIdFromHash = () => {
+    let hash = window.location.hash;
+    if (hash.indexOf('frame') == -1) {
+      return 0;
+    }
+    return parseInt(window.location.hash.substring('#frame'.length, window.location.hash.length));
+  }
+
+  const renderCurrentFrame = () => {
+    if (!window.loaded) { return; }
+    const frames_list = document.getElementById('frames_list');
+    const currId = getIdFromHash();
+
+    for (let selected of frames_list.getElementsByClassName('selected')) {
+        selected.classList.remove('selected');
+    }
+
+    const selected = frames_list.children[currId];
+    selected.classList.add('selected');
+    selected.scrollIntoView();
+
+    const frame = frames[currId];
+    const dot_ptr = frame[0];
+    let dot_txt = window.dots[dot_ptr];
+    const label = frame[1];
+    document.getElementById('performance_note').innerText = "Rendering...";
+    const results = cssregex.exec(dot_txt)
+    let css_data = ''
+    if (results !== null) {
+        css_data = results[1].replace(/\s*data:.*\s*,/,''); // Strip content-type field.
+        // CSS inside DOT is URL-escaped, so we must unescape it
+        // before we can insert it into SVG.
+        css_data = unescape(css_data);
+        dot_txt = dot_txt.replace(cssregex, ''); // Remove the stylesheet
+    }
+
+    let render_start = performance.now();
+    const render_callback = svg => {
+      renderCache[dot_ptr] = svg;
+      var area = document.getElementById('rendered');
+      area.innerHTML = `${svg}<style>${css_data}</style>`;
+      var panzoom = svgPanZoom(area.children[0], {
+          zoomEnabled: true, controlIconsEnabled: true, maxZoom: 200, });
+      var to_highlight = frame[2].length ?
+        document.querySelector(`${frame[2]}`) : null;
+      if (to_highlight) {
+        to_highlight.style.setProperty('fill', 'red');
+      }
+      document.getElementById('performance_note').innerText =
+        `Rendering took ${(performance.now() - render_start).toFixed(2)}ms`;
+
+      // Change cursor.
+      let text_nodes = document.getElementsByTagName("text");
+      for (var el of text_nodes) {
+        if (title_to_id.has(el.innerHTML)) {
+          el.style.cursor = "pointer";
+        }
+      }
+    };
+    if (renderCache[dot_ptr]) {
+      render_callback(renderCache[dot_ptr]);
+    } else {
+      hpccWasm.graphviz.layout(dot_txt, "svg", "dot").then(render_callback);
+    }
+  };
+
+  const update = (delta) => {
+    let currId = getIdFromHash();
+    currId = (currId + delta + frames.length) % frames.length;
+    window.location.hash = `#frame${currId}`
+  };
+
+  const renderFrameList = () => {
+    const currId = getIdFromHash();
+    const frames_list = document.getElementById('frames_list');
+    for (let i=0; i<frames.length; i++) {
+      const f = frames[i];
+      let frame_descr = f[1];
+      const rendered = document.createElement("li");
+      if (frame_descr == "") {
+        frame_descr = "Unnamed state";
+      }
+      rendered.innerHTML = `<a href="#frame${i}">${frame_descr}</a>`;
+      if (i == currId) {
+        rendered.classList.add('selected');
+      }
+      frames_list.appendChild(rendered);
+    }
+  };
+
+  const decompress = async function(compressed) {
+    const ds = new DecompressionStream('gzip');
+    const in_fetch = await fetch(`data:application/octet-stream;base64,${compressed}`);
+    const in_blob = await in_fetch.blob();
+    const out_stream = in_blob.stream().pipeThrough(ds);
+    const out_blob = await new Response(out_stream).blob();
+    return await out_blob.text();
+  }
+
+  const dots_compressed = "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";
+  const frames = [[0, "jit__normal_main.262", ""]];
+  let loaded = false;
+
+  window.addEventListener('hashchange', () => {
+    renderCurrentFrame();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented) {
+      return;
+    }
+    if (event.key == "j") {
+      update(1);
+    } else if (event.key == "k") {
+      update(-1);
+    } else {
+      return;
+    }
+    event.preventDefault();
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    decompress(dots_compressed).then(text => {
+      window.dots = JSON.parse(text);
+      window.loaded = true;
+      renderFrameList();
+      renderCurrentFrame();
+    });
+
+    window.title_to_id = new Map();
+    for (let i=0; i < frames.length; i++) {
+       title_to_id.set(frames[i][1], i);
+     }
+
+    // Navigate to next elements on click.
+    document.addEventListener("click", (event) => {
+      let txt = event.target.innerHTML;
+      if (title_to_id.has(txt)) {
+        let id = title_to_id.get(txt);
+        window.location.hash = `#frame${id}`;
+      }
+    });
+  });
+
+  //-->
+  </script>
+  </body>
+</html>
+  

@@ -1,0 +1,16 @@
+HloModule jit__mean, entry_computation_layout={(f32[1,64,2048]{2,1,0})->f32[]}, allow_spmd_sharding_propagation_to_parameters={true}, allow_spmd_sharding_propagation_to_output={true}
+
+%region_0.7 (Arg_0.4: f32[], Arg_1.5: f32[]) -> f32[] {
+  %Arg_0.4 = f32[] parameter(0), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+  %Arg_1.5 = f32[] parameter(1), metadata={op_name="jit(_mean)/jit(main)/reduce_sum"}
+  ROOT %add.6 = f32[] add(%Arg_0.4, %Arg_1.5), metadata={op_name="jit(_mean)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+}
+
+ENTRY %main.10 (Arg_0.1: f32[1,64,2048]) -> f32[] {
+  %Arg_0.1 = f32[1,64,2048]{2,1,0} parameter(0), metadata={op_name="a"}
+  %constant.3 = f32[] constant(0)
+  %reduce.8 = f32[] reduce(%Arg_0.1, %constant.3), dimensions={0,1,2}, to_apply=%region_0.7, metadata={op_name="jit(_mean)/jit(main)/reduce_sum" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+  %constant.2 = f32[] constant(131072)
+  ROOT %divide.9 = f32[] divide(%reduce.8, %constant.2), metadata={op_name="jit(_mean)/jit(main)/div" source_file="/home/xianghonghui/xla/log/qwen3_moe/qwen3_moe_layer.py" source_line=164}
+}
+

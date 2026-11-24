@@ -1,0 +1,50 @@
+Total bytes used: 1080 (1.1KiB)
+
+Allocations sorted by size:
+
+cumulative_size; total_size - cumulative_size; allocation
+------------------------------------------------------------------------------
+      964B( 89%);       116B; allocation 7: size 964B, preallocated-temp:
+    1.0KiB( 95%);        52B; allocation 0: size 64B, output shape is |u32[8,2]|, maybe-live-out:
+    1.0KiB( 97%);        36B; allocation 2: size 16B, constant:
+    1.0KiB( 98%);        20B; allocation 3: size 16B, constant:
+    1.0KiB( 99%);        12B; allocation 4: size 8B, parameter 0, shape |u32[2]| at ShapeIndex {}:
+    1.0KiB( 99%);         8B; allocation 1: size 4B, constant:
+    1.1KiB(100%);         4B; allocation 5: size 4B, constant:
+    1.1KiB(100%);         0B; allocation 6: size 4B, constant:
+
+
+Allocations sorted by size with their values:
+allocation 7: size 964B, preallocated-temp:
+
+	cumulative_size;       size;       offset; used_by_n_values; shapes_list
+	------------------------------------------------------------
+	      64B( 25%);        64B;            0;                5; 5×(s32[], u32[8], u32[8], u32[], u32[], /*index=5*/u32[], u32[4], u32[4])
+	      96B( 38%);        32B;           64;                1; u32[8]
+	     128B( 50%);        32B;          128;                5; 5×u32[8]
+	     160B( 62%);        32B;          192;                5; 5×u32[8]
+	     176B( 69%);        16B;          384;                5; 5×u32[4]
+	     192B( 75%);        16B;          256;                1; u32[4]
+	     208B( 81%);        16B;          448;                5; 5×u32[4]
+	     224B( 88%);        16B;          320;                1; u32[4]
+	     228B( 89%);         4B;          768;                5; 5×u32[]
+	     232B( 91%);         4B;          832;                5; 5×u32[]
+	     236B( 92%);         4B;          960;                1; u32[]
+	     240B( 94%);         4B;          640;                5; 5×s32[]
+	     244B( 95%);         4B;          512;                1; u32[]
+	     248B( 97%);         4B;          704;                5; 5×u32[]
+	     252B( 98%);         4B;          896;                1; u32[]
+	     256B(100%);         4B;          576;                1; s32[]
+
+allocation 0: size 64B, output shape is |u32[8,2]|, maybe-live-out:
+
+	cumulative_size;       size;       offset; used_by_n_values; shapes_list
+	------------------------------------------------------------
+	      64B(100%);        64B;            0;                3; pred[], u32[8,2], u32[8]
+
+allocation 2: size 16B, constant:
+allocation 3: size 16B, constant:
+allocation 4: size 8B, parameter 0, shape |u32[2]| at ShapeIndex {}:
+allocation 1: size 4B, constant:
+allocation 5: size 4B, constant:
+allocation 6: size 4B, constant:

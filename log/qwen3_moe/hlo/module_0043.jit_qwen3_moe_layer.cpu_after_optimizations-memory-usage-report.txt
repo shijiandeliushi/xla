@@ -1,0 +1,193 @@
+Total bytes used: 12120190197 (11.29GiB)
+
+Allocations sorted by size:
+
+cumulative_size; total_size - cumulative_size; allocation
+------------------------------------------------------------------------------
+   9.00GiB( 80%);    2.29GiB; allocation 70: size 9.00GiB, preallocated-temp:
+   9.75GiB( 86%);    1.54GiB; allocation 0: size 768.00MiB, parameter 4, shape |f32[128,2048,768]| at ShapeIndex {}:
+  10.50GiB( 93%);  806.02MiB; allocation 1: size 768.00MiB, parameter 3, shape |f32[128,2048,768]| at ShapeIndex {}:
+  11.25GiB(100%);   38.02MiB; allocation 2: size 768.00MiB, parameter 2, shape |f32[128,768,2048]| at ShapeIndex {}:
+  11.27GiB(100%);   18.02MiB; allocation 3: size 20.00MiB, parameter 9, shape |f32[2048,2560]| at ShapeIndex {}:
+  11.29GiB(100%);    2.02MiB; allocation 4: size 16.00MiB, parameter 6, shape |f32[2048,2048]| at ShapeIndex {}:
+  11.29GiB(100%);    1.02MiB; allocation 5: size 1.00MiB, parameter 10, shape |f32[2048,128]| at ShapeIndex {}:
+  11.29GiB(100%);   537.2KiB; allocation 6: size 512.0KiB, output shape is |f32[1,64,2048]|, maybe-live-out:
+  11.29GiB(100%);    25.2KiB; allocation 7: size 512.0KiB, parameter 0, shape |f32[1,64,2048]| at ShapeIndex {}:
+  11.29GiB(100%);    17.2KiB; allocation 8: size 8.0KiB, parameter 8, shape |f32[32,64]| at ShapeIndex {}:
+  11.29GiB(100%);     9.2KiB; allocation 9: size 8.0KiB, parameter 1, shape |f32[2048]| at ShapeIndex {}:
+  11.29GiB(100%);     1.2KiB; allocation 10: size 8.0KiB, parameter 7, shape |f32[2048]| at ShapeIndex {}:
+  11.29GiB(100%);       229B; allocation 11: size 1.0KiB, parameter 5, shape |f32[4,64]| at ShapeIndex {}:
+  11.29GiB(100%);       225B; allocation 13: size 4B, constant:
+  11.29GiB(100%);       221B; allocation 14: size 4B, constant:
+  11.29GiB(100%);       217B; allocation 15: size 4B, thread-local:
+  11.29GiB(100%);       213B; allocation 16: size 4B, thread-local:
+  11.29GiB(100%);       209B; allocation 17: size 4B, thread-local:
+  11.29GiB(100%);       205B; allocation 18: size 4B, thread-local:
+  11.29GiB(100%);       201B; allocation 19: size 4B, thread-local:
+  11.29GiB(100%);       197B; allocation 20: size 4B, thread-local:
+  11.29GiB(100%);       193B; allocation 21: size 4B, thread-local:
+  11.29GiB(100%);       189B; allocation 22: size 4B, thread-local:
+  11.29GiB(100%);       185B; allocation 23: size 4B, thread-local:
+  11.29GiB(100%);       181B; allocation 24: size 4B, thread-local:
+  11.29GiB(100%);       177B; allocation 25: size 4B, thread-local:
+  11.29GiB(100%);       173B; allocation 26: size 4B, thread-local:
+  11.29GiB(100%);       169B; allocation 27: size 4B, thread-local:
+  11.29GiB(100%);       165B; allocation 28: size 4B, thread-local:
+  11.29GiB(100%);       161B; allocation 29: size 4B, thread-local:
+  11.29GiB(100%);       157B; allocation 30: size 4B, thread-local:
+  11.29GiB(100%);       153B; allocation 31: size 4B, thread-local:
+  11.29GiB(100%);       149B; allocation 32: size 4B, thread-local:
+  11.29GiB(100%);       145B; allocation 33: size 4B, thread-local:
+  11.29GiB(100%);       141B; allocation 34: size 4B, thread-local:
+  11.29GiB(100%);       137B; allocation 35: size 4B, thread-local:
+  11.29GiB(100%);       133B; allocation 36: size 4B, thread-local:
+  11.29GiB(100%);       129B; allocation 37: size 4B, thread-local:
+  11.29GiB(100%);       125B; allocation 38: size 4B, thread-local:
+  11.29GiB(100%);       121B; allocation 39: size 4B, thread-local:
+  11.29GiB(100%);       117B; allocation 40: size 4B, thread-local:
+  11.29GiB(100%);       113B; allocation 41: size 4B, thread-local:
+  11.29GiB(100%);       109B; allocation 42: size 4B, thread-local:
+  11.29GiB(100%);       105B; allocation 43: size 4B, thread-local:
+  11.29GiB(100%);       101B; allocation 44: size 4B, thread-local:
+  11.29GiB(100%);        97B; allocation 45: size 4B, thread-local:
+  11.29GiB(100%);        93B; allocation 46: size 4B, thread-local:
+  11.29GiB(100%);        89B; allocation 47: size 4B, thread-local:
+  11.29GiB(100%);        85B; allocation 48: size 4B, thread-local:
+  11.29GiB(100%);        81B; allocation 49: size 4B, thread-local:
+  11.29GiB(100%);        77B; allocation 50: size 4B, thread-local:
+The rest 20 allocations are less than 5% of the total size and not shown.
+
+
+Allocations sorted by size with their values:
+allocation 70: size 9.00GiB, preallocated-temp:
+
+	cumulative_size;       size;       offset; used_by_n_values; shapes_list
+	------------------------------------------------------------
+	384.00MiB(  4%);  384.00MiB;   4429185024;                1; f32[64,2048,768]
+	768.00MiB(  8%);  384.00MiB;    805306368;                1; f32[64,768,2048]
+	  1.12GiB( 12%);  384.00MiB;   1207959552;                1; f32[64,768,2048]
+	  1.50GiB( 17%);  384.00MiB;   2013265920;                1; f32[64,768,2048]
+	  1.88GiB( 21%);  384.00MiB;   8053063680;                1; f32[64,2048,768]
+	  2.25GiB( 25%);  384.00MiB;   2415919104;                1; f32[64,768,2048]
+	  2.62GiB( 29%);  384.00MiB;   2818572288;                2; f32[64,2048], f32[64,768,2048]
+	  3.00GiB( 33%);  384.00MiB;   3221225472;                2; f32[64,2048,768], f32[64,2048]
+	  3.38GiB( 37%);  384.00MiB;   3623878656;                1; f32[64,2048,768]
+	  3.75GiB( 42%);  384.00MiB;   4026531840;                1; f32[64,2048,768]
+	  4.12GiB( 46%);  384.00MiB;   1610612736;                1; f32[64,768,2048]
+	  4.50GiB( 50%);  384.00MiB;   4831838208;                1; f32[64,2048,768]
+	  4.88GiB( 54%);  384.00MiB;   7650410496;                1; f32[64,2048,768]
+	  5.25GiB( 58%);  384.00MiB;   5234491392;                1; f32[64,2048,768]
+	  5.62GiB( 62%);  384.00MiB;   5637144576;                1; f32[64,2048,768]
+	  6.00GiB( 67%);  384.00MiB;   6039797760;                1; f32[64,2048,768]
+	  6.38GiB( 71%);  384.00MiB;   6845104128;                1; f32[64,2048,768]
+	  6.75GiB( 75%);  384.00MiB;   7247757312;                1; f32[64,2048,768]
+	  7.12GiB( 79%);  384.00MiB;   6442450944;                1; f32[64,2048,768]
+	  7.50GiB( 83%);  384.00MiB;    402653184;                1; f32[64,768,2048]
+	  7.88GiB( 87%);  384.00MiB;   8455716864;                1; f32[64,2048,768]
+	  8.25GiB( 92%);  384.00MiB;   8858370048;                1; f32[64,2048,768]
+	  8.62GiB( 96%);  384.00MiB;   9261023232;                2; f32[64,2048,768], f32[64,768]
+	  9.00GiB(100%);  384.00MiB;            0;               10; f32[32,64,64], f32[1,32,64,64], f32[64,768,2048], 2×f32[1,64], f32[64,2048], 2×f32[1,64,64], f32[64,128], f32[64,2560]
+	  9.00GiB(100%);   512.0KiB;   2820145152;                1; f32[64,2048]
+	  9.00GiB(100%);   512.0KiB;   2821193728;                1; f32[64,2048]
+	  9.00GiB(100%);   512.0KiB;   2819096576;                1; f32[64,2048]
+	  9.00GiB(100%);   512.0KiB;   9663676416;                1; f32[1,64,2048]
+	  9.00GiB(100%);   512.0KiB;   2819620864;                1; f32[64,2048]
+	  9.00GiB(100%);   512.0KiB;   2821718016;                1; f32[64,2048]
+	  9.00GiB(100%);   512.0KiB;       655360;                1; f32[32,64,64]
+	  9.00GiB(100%);   512.0KiB;      1179648;                3; f32[32,64,64], f32[1,64,4,64], f32[1,32,64,64]
+	  9.00GiB(100%);   512.0KiB;      1703936;                1; f32[32,64,64]
+	  9.00GiB(100%);   512.0KiB;   2820669440;                1; f32[64,2048]
+	  9.00GiB(100%);   192.0KiB;   9261809664;                2; 2×f32[64,768]
+	  9.00GiB(100%);   192.0KiB;   9664200704;                4; 2×s32[1,64,128], f32[1,64], f32[64,768]
+	  9.00GiB(100%);   192.0KiB;   9262596096;                2; 2×f32[64,768]
+	  9.00GiB(100%);   192.0KiB;   9261613056;                2; 2×f32[64,768]
+	  9.00GiB(100%);   192.0KiB;   9262792704;                1; f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9263972352;                1; f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9263579136;                1; f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9262006272;                2; 2×f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9263775744;                1; f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9262989312;                1; f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9261416448;                2; 2×f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9263382528;                1; f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9261219840;                1; f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9262399488;                2; 2×f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9262202880;                1; f32[64,768]
+	  9.01GiB(100%);   192.0KiB;   9263185920;                1; f32[64,768]
+	  9.01GiB(100%);    32.0KiB;   9664233472;                1; f32[1,64,128]
+	The rest 10 values are less than 5% of the total size and not shown.
+
+allocation 0: size 768.00MiB, parameter 4, shape |f32[128,2048,768]| at ShapeIndex {}:
+allocation 1: size 768.00MiB, parameter 3, shape |f32[128,2048,768]| at ShapeIndex {}:
+allocation 2: size 768.00MiB, parameter 2, shape |f32[128,768,2048]| at ShapeIndex {}:
+allocation 3: size 20.00MiB, parameter 9, shape |f32[2048,2560]| at ShapeIndex {}:
+allocation 4: size 16.00MiB, parameter 6, shape |f32[2048,2048]| at ShapeIndex {}:
+allocation 5: size 1.00MiB, parameter 10, shape |f32[2048,128]| at ShapeIndex {}:
+allocation 6: size 512.0KiB, output shape is |f32[1,64,2048]|, maybe-live-out:
+
+	cumulative_size;       size;       offset; used_by_n_values; shapes_list
+	------------------------------------------------------------
+	 512.0KiB(100%);   512.0KiB;            0;               14; 2×f32[32,64,64], 3×f32[1,64,2048], f32[64,768], 2×f32[1,64,2], 3×f32[64,2048], f32[1,64,32], f32[1,32,64,2], f32[1,64,32,64]
+
+allocation 7: size 512.0KiB, parameter 0, shape |f32[1,64,2048]| at ShapeIndex {}:
+allocation 8: size 8.0KiB, parameter 8, shape |f32[32,64]| at ShapeIndex {}:
+allocation 9: size 8.0KiB, parameter 1, shape |f32[2048]| at ShapeIndex {}:
+allocation 10: size 8.0KiB, parameter 7, shape |f32[2048]| at ShapeIndex {}:
+allocation 11: size 1.0KiB, parameter 5, shape |f32[4,64]| at ShapeIndex {}:
+allocation 13: size 4B, constant:
+allocation 14: size 4B, constant:
+allocation 15: size 4B, thread-local:
+allocation 16: size 4B, thread-local:
+allocation 17: size 4B, thread-local:
+allocation 18: size 4B, thread-local:
+allocation 19: size 4B, thread-local:
+allocation 20: size 4B, thread-local:
+allocation 21: size 4B, thread-local:
+allocation 22: size 4B, thread-local:
+allocation 23: size 4B, thread-local:
+allocation 24: size 4B, thread-local:
+allocation 25: size 4B, thread-local:
+allocation 26: size 4B, thread-local:
+allocation 27: size 4B, thread-local:
+allocation 28: size 4B, thread-local:
+allocation 29: size 4B, thread-local:
+allocation 30: size 4B, thread-local:
+allocation 31: size 4B, thread-local:
+allocation 32: size 4B, thread-local:
+allocation 33: size 4B, thread-local:
+allocation 34: size 4B, thread-local:
+allocation 35: size 4B, thread-local:
+allocation 36: size 4B, thread-local:
+allocation 37: size 4B, thread-local:
+allocation 38: size 4B, thread-local:
+allocation 39: size 4B, thread-local:
+allocation 40: size 4B, thread-local:
+allocation 41: size 4B, thread-local:
+allocation 42: size 4B, thread-local:
+allocation 43: size 4B, thread-local:
+allocation 44: size 4B, thread-local:
+allocation 45: size 4B, thread-local:
+allocation 46: size 4B, thread-local:
+allocation 47: size 4B, thread-local:
+allocation 48: size 4B, thread-local:
+allocation 49: size 4B, thread-local:
+allocation 50: size 4B, thread-local:
+allocation 51: size 4B, thread-local:
+allocation 52: size 4B, thread-local:
+allocation 53: size 4B, thread-local:
+allocation 54: size 4B, thread-local:
+allocation 55: size 4B, thread-local:
+allocation 56: size 4B, thread-local:
+allocation 57: size 4B, thread-local:
+allocation 58: size 4B, thread-local:
+allocation 59: size 4B, thread-local:
+allocation 60: size 4B, thread-local:
+allocation 61: size 4B, thread-local:
+allocation 62: size 4B, thread-local:
+allocation 63: size 4B, thread-local:
+allocation 64: size 4B, thread-local:
+allocation 65: size 4B, thread-local:
+allocation 66: size 4B, thread-local:
+allocation 67: size 4B, thread-local:
+allocation 68: size 4B, thread-local:
+allocation 69: size 4B, thread-local:
+allocation 12: size 1B, thread-local:

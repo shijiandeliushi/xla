@@ -30,3 +30,7 @@ tools/python_bin_path.sh
 *.user
 xla_venv/
 xla_venv/
+
+# 本地工具/依赖目录，不入库
+log/node_modules/
+log/opt_workspace/*/run_hlo_module*
