@@ -1824,7 +1824,7 @@ CpuCompiler::CompileCpuExecutable(
   // high-level operations (fusions, elementwise, etc.) are lowered to kernel
   // functions (which are also LLVM functions, but use a HostKernel ABI).
   IrEmitter nested_ir_emitter(
-      &mlir_context, *module, *assignment, llvm_module.get(),
+      &mlir_context, *module, *assignment, llvm_module.get(),    //hlo module导入
       std::move(instruction_to_profile_idx),
       std::move(computation_to_profile_idx),
       ModuleComputationsTransitivelyContainCustomCall(*module),
@@ -1852,16 +1852,18 @@ CpuCompiler::CompileCpuExecutable(
                              thunk_emitter_options);
   TF_ASSIGN_OR_RETURN(ThunkSequence thunks,
                       thunk_emitter.EmitEntryComputation(*module));
-
+  //用来存已经生成的kernel
   TF_ASSIGN_OR_RETURN(std::vector<ThunkEmitter::EmittedKernel> kernels,
                       thunk_emitter.ConsumeKernels());
 
   std::string ir_module_string;
-  if (embed_ir_in_executable) {
-    std::string emitter2_ir = llvm_ir::DumpToString(llvm_module.get());
+  if (embed_ir_in_executable) 
+  {
+    std::string emitter2_ir = llvm_ir::DumpToString(llvm_module.get()); 
 
     auto thunk_kernel_fmt = [](std::string* out,
-                               const ThunkEmitter::EmittedKernel& kernel) {
+                               const ThunkEmitter::EmittedKernel& kernel) 
+                               {
       absl::StrAppend(out,
                       llvm_ir::DumpToString(kernel.module.getModuleUnlocked()));
     };
@@ -2112,7 +2114,7 @@ absl::StatusOr<std::unique_ptr<Executable>> CpuCompiler::RunBackend(
     std::unique_ptr<HloModule> module,
     [[maybe_unused]] se::StreamExecutor* stream_exec,
     const CompileOptions& options) {
-  TraceMe trace([&] {
+  TraceMe trace( [&] {
     return TraceMeEncode("CpuCompiler::RunBackend", {{"name", module->name()}});
   });
 
@@ -2120,11 +2122,15 @@ absl::StatusOr<std::unique_ptr<Executable>> CpuCompiler::RunBackend(
   RecordCpuCompilerStacktrace();
   XLA_SCOPED_LOGGING_TIMER(
       absl::StrFormat("Compiling [%s] for CPU using JIT", module->name()));
+
   std::string slow_compilation_msg =
       absl::StrCat("Compiling module ", module->name(), " for CPU");
+
   auto slow_compile_alarm = SlowCompilationAlarm(slow_compilation_msg);
+
   auto llvm_options = llvm_ir::ExtractXlaBackendExtraOptions(
       module->config().debug_options().xla_backend_extra_options());
+
   llvm_ir::LLVMCommandLineOptionsLock llvm_lock(llvm_options);
 
   // Options for compiling LLVM IR to machine code.
@@ -2153,6 +2159,7 @@ absl::StatusOr<std::unique_ptr<Executable>> CpuCompiler::RunBackend(
 
   // Since we are JIT compiling, we don't need a triple or target machine
   // features as those will be inferred.s
+  //前面是在进行给中选项的配置，这里是在实行，执行完之后生成一个CpuExecutable对象，里面包含了编译好的代码和相关信息，获得一个指向该对象的指针cpu_executable
   TF_ASSIGN_OR_RETURN(
       std::unique_ptr<CpuExecutable> cpu_executable,
       CompileCpuExecutable(std::move(module), thunk_emitter_options,

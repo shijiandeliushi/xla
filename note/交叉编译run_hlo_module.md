@@ -140,3 +140,5 @@ sys     0m1.492s
   编译用了3秒，运行用了一分钟左右
 
   再运行一边，导出html,中间结果导出到 **~/test/log**,从远程将轻量版的优化后的hlo计算图到=导出到本地 **/home/xianghonghui/xla/log/远程中间文件**
+
+  下一步工作记录见[XLA_CPU后端路径分析和codegen路径的代码分析（部分）](./XLA_CPU后端路径分析和codegen路径的代码分析（部分）.md)
