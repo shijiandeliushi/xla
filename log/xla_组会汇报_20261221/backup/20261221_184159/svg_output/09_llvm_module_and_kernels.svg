@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p09-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p09-title" data-pptx-bounds="56 40 1168 130">
+    <text x="56" y="74" font-size="18" fill="#143D63">04 / CPU 后端走读</text>
+    <text x="56" y="128" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">LLVM IR 放在哪：主 llvm_module 与 kernels</text>
+    <line x1="56" y1="156" x2="1224" y2="156" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p09-main" data-pptx-bounds="56 186 574 330">
+    <rect x="56" y="186" width="574" height="330" rx="24" fill="#F3F6FA"/>
+    <use data-icon="chunk-filled/code" x="84" y="204" width="36" height="36" fill="#4F86B8"/>
+    <text x="132" y="230" font-size="24" font-weight="bold" fill="#143D63">主 llvm_module</text>
+    <text x="84" y="260" font-family="Consolas, monospace" font-size="18" fill="#143D63">__compute_module</text>
+    <text x="84" y="300" font-size="24" fill="#1F2933">IrEmitter：嵌套计算（nested）的 LLVM IR<tspan x="84" dy="32">IrEmitter2：旧路径 host kernel</tspan><tspan x="84" dy="32">另有 comparators 与小常量全局</tspan></text>
+    <text x="84" y="396" font-size="18" fill="#5A6B7B">并行编译时被 SplitModule 切成多个模块<tspan x="84" dy="24">（parallel_codegen_split_count 默认 32）</tspan><tspan x="84" dy="24">dump：part_00.ir-no-opt.ll / ir-with-opt.ll</tspan></text>
+  </g>
+
+  <g id="p09-kernels" data-pptx-bounds="650 186 574 330">
+    <rect x="650" y="186" width="574" height="330" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <use data-icon="chunk-filled/cube" x="678" y="204" width="36" height="36" fill="#4F86B8"/>
+    <text x="726" y="230" font-size="24" font-weight="bold" fill="#143D63">kernels：独立模块</text>
+    <text x="678" y="300" font-size="24" fill="#1F2933">每个独立 kernel 一个 LLVM module<tspan x="678" dy="32">elementwise → ElementalKernelEmitter</tspan><tspan x="678" dy="32">dot → DotKernelEmitter</tspan></text>
+    <text x="678" y="396" font-size="18" fill="#5A6B7B">fusion → CpuFusionEmitter 或 IrEmitter2 回退<tspan x="678" dy="24">模块名如 dot.10_elemental_kernel_module</tspan><tspan x="678" dy="24">函数名如 dot.10_kernel；dump *.ir-no-opt.ll / ir-with-opt.ll</tspan></text>
+  </g>
+
+  <g id="p09-total" data-pptx-bounds="56 536 1168 110">
+    <rect x="56" y="536" width="1168" height="110" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="84" y="572" font-size="24" fill="#1F2933">全部 LLVM IR = 主模块（切分）∪ kernels</text>
+    <text x="84" y="606" font-size="18" fill="#5A6B7B">另有 extra backend-option 拆出的模块；kernels 由 ConsumeKernels 收集<tspan x="84" dy="24">两者最终一起进入 LLVM 优化与代码生成</tspan></text>
+  </g>
+
+  <g id="p09-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">09 / 10</text>
+  </g>
+</svg>

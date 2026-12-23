@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p06-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p06-title" data-pptx-bounds="56 40 1168 130">
+    <text x="56" y="74" font-size="18" fill="#143D63">03 / 端到端结果</text>
+    <text x="56" y="128" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">首跑 OOM 与轻量版跑通：3.74 s 的背后</text>
+    <line x1="56" y1="156" x2="1224" y2="156" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p06-oom" data-pptx-bounds="56 186 560 330">
+    <rect x="56" y="186" width="560" height="330" rx="24" fill="#F3F6FA"/>
+    <use data-icon="chunk-filled/bug" x="84" y="204" width="40" height="40" fill="#143D63"/>
+    <text x="136" y="232" font-size="24" font-weight="bold" fill="#143D63">首跑：被 OOM 杀死</text>
+    <text x="84" y="280" font-family="Consolas, monospace" font-size="18" fill="#143D63">qwen3_moe_layer.before_optimizations.txt</text>
+    <text x="84" y="306" font-size="18" fill="#5A6B7B">run_test_hlo_passes=true，iterations=1</text>
+    <text x="84" y="342" font-size="24" fill="#1F2933">real 29m44.778s / user 29m36.905s<tspan x="84" dy="30">最后已杀死；编译串行单核</tspan></text>
+    <text x="84" y="400" font-size="18" fill="#1F2933">内存账本：Total 12,120,190,197 B（11.29 GiB）<tspan x="84" dy="24">preallocated-temp 9.00 GiB（80%）</tspan><tspan x="84" dy="24">专家 gate/up/down 2.25 GiB（20%）</tspan></text>
+  </g>
+
+  <g id="p06-small" data-pptx-bounds="640 186 584 330">
+    <rect x="640" y="186" width="584" height="330" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <use data-icon="chunk-filled/badge-check" x="668" y="204" width="40" height="40" fill="#143D63"/>
+    <text x="720" y="232" font-size="24" font-weight="bold" fill="#143D63">轻量版跑通</text>
+    <text x="668" y="258" font-size="18" fill="#5A6B7B">qwen3_moe_layer_small.py（467 行 HLO）<tspan x="668" dy="24">8 专家 / top-4 / seq=16 / hidden=1024</tspan></text>
+    <text x="668" y="320" font-size="24" fill="#1F2933">CPU compiled and ran 3.74319s<tspan x="668" dy="30">Interpreter 65.7084s</tspan></text>
+    <text x="668" y="382" font-size="18" fill="#5A6B7B">Results on cpu and Interpreter are close enough<tspan x="668" dy="24">0/1 runs failed</tspan></text>
+    <text x="668" y="446" font-size="24" fill="#1F2933">real 2m14.956s / user 3m21.907s</text>
+    <text x="668" y="474" font-size="18" fill="#5A6B7B">执行阶段多核<tspan x="668" dy="28">日志：rsqrt.cc:179 Falling back to 1 / sqrt(x) for f32 false</tspan></text>
+  </g>
+
+  <g id="p06-callout" data-pptx-bounds="56 520 1168 120">
+    <rect x="56" y="520" width="1168" height="120" rx="24" fill="#F3F6FA"/>
+    <rect x="56" y="544" width="8" height="72" rx="4" fill="#D97706"/>
+    <text x="92" y="562" font-size="24" fill="#1F2933">原因：开发板内存不足；编译与运行内存峰值叠加；编译过程串行单核。<tspan x="92" dy="36">链路已跑通；当前计时含编译 + 执行，后续需要分离。</tspan></text>
+  </g>
+
+  <g id="p06-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">06 / 10</text>
+  </g>
+</svg>

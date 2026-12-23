@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="ending" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p13-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p13-title" data-pptx-bounds="56 40 1168 130">
+    <text x="56" y="74" font-size="18" fill="#143D63">08 / 下一步</text>
+    <text x="56" y="128" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">下一步：先扫 tile，再做 rsqrt NEON</text>
+    <line x1="56" y1="156" x2="1224" y2="156" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p13-rsqrt" data-pptx-bounds="56 186 700 150">
+    <rect x="56" y="186" width="700" height="150" rx="24" fill="#F3F6FA"/>
+    <use data-icon="chunk-filled/code" x="84" y="204" width="36" height="36" fill="#4F86B8"/>
+    <text x="130" y="230" font-size="24" font-weight="bold" fill="#143D63">切入点 1：rsqrt NEON</text>
+    <text x="84" y="268" font-size="24" fill="#1F2933">日志：rsqrt.cc:179 Falling back to 1 / sqrt(x)<tspan x="84" dy="30">AArch64 无快速路径 → frsqrte + frsqrts 近似 + 牛顿迭代</tspan></text>
+    <text x="84" y="326" font-size="18" fill="#5A6B7B">（RMSNorm 必用）</text>
+  </g>
+
+  <g id="p13-dot" data-pptx-bounds="56 348 700 150">
+    <rect x="56" y="348" width="700" height="150" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="84" y="378" font-size="24" font-weight="bold" fill="#143D63">切入点 2：dot tile（先扫描后固化）</text>
+    <text x="84" y="408" font-size="24" fill="#1F2933">dot_op_emitter.cc 默认 GEMM tile 11:9:1</text>
+    <text x="84" y="438" font-size="18" fill="#5A6B7B">GEMM 11:9:1（Broadwell 调参）、GEMV tiling 8<tspan x="84" dy="24">XLA_FLAGS 的 xla_backend_extra_options 设</tspan><tspan x="84" dy="24">xla_llvm_ir_gemm_tile_size / xla_llvm_dot_tiling_factor</tspan></text>
+  </g>
+
+  <g id="p13-misc" data-pptx-bounds="56 508 700 100">
+    <rect x="56" y="508" width="700" height="100" rx="24" fill="#F3F6FA"/>
+    <text x="84" y="538" font-size="24" font-weight="bold" fill="#143D63">切入点 3</text>
+    <text x="84" y="568" font-size="24" fill="#1F2933">reduce/transpose 向量化；<tspan x="84" dy="28">LLVM 优化档位（xla_backend_optimization_level 等）</tspan></text>
+  </g>
+
+  <g id="p13-plan" data-pptx-bounds="780 186 444 410">
+    <rect x="780" y="186" width="444" height="410" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="808" y="216" font-size="24" font-weight="bold" fill="#143D63">下一步</text>
+    <ellipse cx="820" cy="252" rx="14" ry="14" fill="#143D63"/>
+    <text x="820" y="258" font-size="14" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="844" y="258" font-size="24" fill="#1F2933">确认干净基线</text>
+    <ellipse cx="820" cy="300" rx="14" ry="14" fill="#143D63"/>
+    <text x="820" y="306" font-size="14" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="844" y="306" font-size="24" fill="#1F2933">固定板上测时口径</text>
+    <text x="844" y="332" font-size="18" fill="#5A6B7B">（当前计时含编译 + 执行）</text>
+    <ellipse cx="820" cy="372" rx="14" ry="14" fill="#143D63"/>
+    <text x="820" y="378" font-size="14" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="844" y="378" font-size="24" fill="#1F2933">tile 参数扫描（零重编）</text>
+    <ellipse cx="820" cy="420" rx="14" ry="14" fill="#143D63"/>
+    <text x="820" y="426" font-size="14" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="844" y="426" font-size="24" fill="#1F2933">rsqrt NEON 实现与 IR 验证</text>
+    <ellipse cx="820" cy="468" rx="14" ry="14" fill="#143D63"/>
+    <text x="820" y="474" font-size="14" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="844" y="474" font-size="24" fill="#1F2933">必要时用天津超算</text>
+    <text x="844" y="500" font-size="18" fill="#5A6B7B">64×FTC662，124 GiB，跑完整模型</text>
+    <text x="808" y="540" font-size="18" fill="#5A6B7B">讨论：首跑 29m 被 OOM 杀死、编译单核；<tspan x="808" dy="24">需要「编译一次 + 循环 N 次」的测量方式</tspan></text>
+  </g>
+
+  <g id="p13-closing" data-pptx-bounds="56 628 1168 48">
+    <rect x="56" y="628" width="1168" height="48" rx="24" fill="#143D63"/>
+    <text x="84" y="658" font-size="24" fill="#FFFFFF">下一步只做两件能立刻量化的事：先扫 dot tile，再做 rsqrt NEON；每次改动先看 LLVM IR 再上板</text>
+  </g>
+
+  <g id="p13-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">13 / 13</text>
+  </g>
+</svg>

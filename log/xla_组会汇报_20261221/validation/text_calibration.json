@@ -1,0 +1,196 @@
+{
+  "roles": {
+    "body": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 24.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 3.9,
+      "latin_chars_per_100px": 8.4,
+      "caps_chars_per_100px": 6.5,
+      "digits_chars_per_100px": 7.1,
+      "citation_chars_per_100px": 8.2,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 2216.9,
+        "slide": "P13",
+        "text": "下一步：先确认干净基线 → 固定板上测时口径（当前计时含编译+执行）→ til…"
+      }
+    },
+    "title": {
+      "family": "SimSun, Georgia, serif",
+      "size": 42.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.1,
+      "latin_chars_per_100px": 4.6,
+      "caps_chars_per_100px": 3.2,
+      "digits_chars_per_100px": 3.9,
+      "citation_chars_per_100px": 4.3,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1334.1,
+        "slide": "P10",
+        "text": "CompileCpuExecutable：把 HLO 变成可执行对象的五个阶段"
+      }
+    },
+    "subtitle": {
+      "family": "SimSun, Georgia, serif",
+      "size": 32.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.8,
+      "latin_chars_per_100px": 6.0,
+      "caps_chars_per_100px": 4.1,
+      "digits_chars_per_100px": 5.1,
+      "citation_chars_per_100px": 5.7,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1640.8,
+        "slide": "P12",
+        "text": "官方 2026-12 的 CPU 后端已整体迁到 MLIR/XTile，yan…"
+      }
+    },
+    "annotation": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 18.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.2,
+      "latin_chars_per_100px": 11.2,
+      "caps_chars_per_100px": 8.7,
+      "digits_chars_per_100px": 9.4,
+      "citation_chars_per_100px": 10.9,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "code": {
+      "family": "Consolas, monospace",
+      "size": 18.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.2,
+      "latin_chars_per_100px": 9.4,
+      "caps_chars_per_100px": 9.0,
+      "digits_chars_per_100px": 9.5,
+      "citation_chars_per_100px": 9.4,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "footnote": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 14.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 6.7,
+      "latin_chars_per_100px": 14.4,
+      "caps_chars_per_100px": 11.2,
+      "digits_chars_per_100px": 12.1,
+      "citation_chars_per_100px": 14.1,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    }
+  },
+  "script_samples": {},
+  "source": "spec_lock.md",
+  "generated_at": "2026-12-21T08:50:03Z",
+  "font_diagnostics": [
+    {
+      "role": "body",
+      "slot": "latin",
+      "target": "Arial",
+      "weight": "normal",
+      "preview": "Arial",
+      "substituted": false,
+      "missing_glyphs": [],
+      "advance_source": "bundled",
+      "digit_widths_em": [
+        0.5562
+      ],
+      "old_style_numerals": false
+    },
+    {
+      "role": "title",
+      "slot": "latin",
+      "target": "Georgia",
+      "weight": "normal",
+      "preview": "Georgia",
+      "substituted": false,
+      "missing_glyphs": [],
+      "advance_source": "bundled",
+      "digit_widths_em": [
+        0.4297,
+        0.5024,
+        0.5283,
+        0.5518,
+        0.5586,
+        0.5649,
+        0.5659,
+        0.5962,
+        0.6138
+      ],
+      "old_style_numerals": true
+    },
+    {
+      "role": "subtitle",
+      "slot": "latin",
+      "target": "Georgia",
+      "weight": "normal",
+      "preview": "Georgia",
+      "substituted": false,
+      "missing_glyphs": [],
+      "advance_source": "bundled",
+      "digit_widths_em": [
+        0.4297,
+        0.5024,
+        0.5283,
+        0.5518,
+        0.5586,
+        0.5649,
+        0.5659,
+        0.5962,
+        0.6138
+      ],
+      "old_style_numerals": true
+    },
+    {
+      "role": "annotation",
+      "slot": "latin",
+      "target": "Arial",
+      "weight": "normal",
+      "preview": "Arial",
+      "substituted": false,
+      "missing_glyphs": [],
+      "advance_source": "bundled",
+      "digit_widths_em": [
+        0.5562
+      ],
+      "old_style_numerals": false
+    },
+    {
+      "role": "code",
+      "slot": "latin",
+      "target": "Consolas",
+      "weight": "normal",
+      "preview": "DejaVu Sans Mono",
+      "substituted": true,
+      "missing_glyphs": [],
+      "advance_source": "fixed-pitch",
+      "digit_widths_em": [
+        0.55
+      ],
+      "old_style_numerals": false
+    },
+    {
+      "role": "footnote",
+      "slot": "latin",
+      "target": "Arial",
+      "weight": "normal",
+      "preview": "Arial",
+      "substituted": false,
+      "missing_glyphs": [],
+      "advance_source": "bundled",
+      "digit_widths_em": [
+        0.5562
+      ],
+      "old_style_numerals": false
+    }
+  ],
+  "notes": [
+    "every role is measured at normal weight; recalibrate a role realized as bold deck-wide with --role NAME:FAMILY:SIZE:bold: bold widens Latin and digits about 7%, while the bundled advance table gives CJK one width for both weights"
+  ]
+}

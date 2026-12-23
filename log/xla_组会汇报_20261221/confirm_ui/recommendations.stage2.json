@@ -1,0 +1,127 @@
+{
+  "stage": "stage2",
+  "lang": "zh",
+  "selection_sha256": "dbbb728b8033ff8c34a3b818c8448c28eebfe721bc26b40b07e4c42441980c51",
+  "recommend": {
+    "delivery_purpose": "balanced",
+    "mode": "custom",
+    "visual_style": "custom",
+    "image_strategy": "custom",
+    "image_usage": ["none"],
+    "generation_mode": "continuous"
+  },
+  "page_count": { "value": "11-13" },
+  "image_notes": { "value": "本套不使用图片素材；流程示意、对比表与代码框全部用原生 SVG 图形与等宽文本绘制。" },
+  "proactive_speaker_notes": { "value": true },
+  "proactive_custom_animations": { "value": true },
+  "proactive_narration_audio": { "value": false },
+  "refine_spec": { "value": false },
+  "design_spec_depth": { "value": "brief" },
+  "design_directions": {
+    "selected": 0,
+    "candidates": [
+      {
+        "id": "engineering-blueprint",
+        "name": "工程蓝图",
+        "note": "浅色网格底、细标注线与等宽代码块，像工程图纸一样严谨，适合技术组会投屏。",
+        "mode": "custom",
+        "mode_behavior": "以 briefing 的均匀可扫描章节为主轴，按笔记原有顺序推进；开篇和结尾用 pyramid 的结论先行，每章先给一句判断，再用证据与代码事实展开。",
+        "visual_style": "custom",
+        "visual_style_behavior": "由 swiss-minimal 负责精确栅格、大留白与细线规则，blueprint 负责技术图纸式标注、浅网格与等宽代码标签；形色克制，关键数字与流程节点用暖色强调。",
+        "icons": "tabler-outline",
+        "color": {
+          "name": "工程蓝与琥珀",
+          "palette": {
+            "background": "#FFFFFF",
+            "secondary_bg": "#F3F6FA",
+            "primary": "#143D63",
+            "accent": "#D97706",
+            "secondary_accent": "#4F86B8",
+            "body_text": "#1F2933"
+          }
+        },
+        "typography": {
+          "name": "微软雅黑 + Arial",
+          "heading": { "primary": "Microsoft YaHei", "english": "Arial", "css": "sans-serif" },
+          "body": { "primary": "Microsoft YaHei", "english": "Arial", "css": "sans-serif" },
+          "body_size": 24
+        },
+        "image_strategy": {
+          "name": "技术图纸矢量",
+          "rendering": "custom",
+          "visual": "干净的平面矢量与细线技术标注，浅灰网格纸表面的轻质感",
+          "mood": "像工程图纸与瑞士排版手册的结合，理性、可信",
+          "behavior": "由 minimalist-swiss 负责平面几何与克制留白，blueprint 负责细线标注与浅网格肌理；只使用冷蓝与暖橙的扁平色块，无写实纹理。"
+        }
+      },
+      {
+        "id": "dark-console",
+        "name": "深色控制台",
+        "note": "深蓝底加高亮蓝橙与发光描边，像 HPC 监控台，适合投影强调关键数据。",
+        "mode": "custom",
+        "mode_behavior": "以 narrative 的问题链组织主线：为什么做→完成到哪一步→观察到什么→下一步；页面标题保持就事论事，但每章开头用一句问题或判断带入。",
+        "visual_style": "custom",
+        "visual_style_behavior": "由 dark-tech 负责深色画布、发光强调与几何精度，glassmorphism 负责少量半透明面板与边缘光；线框与等宽代码块形成技术界面的节奏，留白适中但对比鲜明。",
+        "icons": "tabler-outline",
+        "color": {
+          "name": "夜航蓝与信号橙",
+          "palette": {
+            "background": "#0B1220",
+            "secondary_bg": "#121C2E",
+            "primary": "#4C9AFF",
+            "accent": "#F59E0B",
+            "secondary_accent": "#34D399",
+            "body_text": "#E5EDF7"
+          }
+        },
+        "typography": {
+          "name": "微软雅黑 + Segoe UI",
+          "heading": { "primary": "Microsoft YaHei", "english": "Segoe UI", "css": "sans-serif" },
+          "body": { "primary": "Microsoft YaHei", "english": "Calibri", "css": "sans-serif" },
+          "body_size": 24
+        },
+        "image_strategy": {
+          "name": "数字界面渲染",
+          "rendering": "custom",
+          "visual": "深色数字仪表盘式的界面表面，发光边线与柔和玻璃层叠",
+          "mood": "像高性能计算监控台的夜间模式，专注而冷静",
+          "behavior": "由 digital-dashboard 负责深色界面与轻微发光，glassmorphism 负责半透明面板与边缘光；色块冷蓝为主，信号橙仅做重点提示。"
+        }
+      },
+      {
+        "id": "editorial-report",
+        "name": "编辑研究",
+        "note": "暖白纸面、衬线标题、细规则线与杂志式分栏，适合会后阅读与留档。",
+        "mode": "custom",
+        "mode_behavior": "以 briefing 的完整匀速展开为主，章节用编者式小标题和编号；每页一个明确判断，证据与补充放在次级栏，结尾收束回下一步计划。",
+        "visual_style": "custom",
+        "visual_style_behavior": "由 editorial 负责杂志式层级、细规则线、编号与衬线/无衬线对照，soft-rounded 负责少量圆角证据容器与轻柔阴影；版面温暖、疏朗，重点由字号与色块而非装饰线承担。",
+        "icons": "tabler-outline",
+        "color": {
+          "name": "纸墨与砖红",
+          "palette": {
+            "background": "#FAF8F4",
+            "secondary_bg": "#F1EDE6",
+            "primary": "#2B3A4A",
+            "accent": "#B4552D",
+            "secondary_accent": "#6E8B74",
+            "body_text": "#2A2622"
+          }
+        },
+        "typography": {
+          "name": "宋体 + 微软雅黑",
+          "heading": { "primary": "SimSun", "english": "Georgia", "css": "serif" },
+          "body": { "primary": "Microsoft YaHei", "english": "Arial", "css": "sans-serif" },
+          "body_size": 24
+        },
+        "image_strategy": {
+          "name": "柔和套色插画",
+          "rendering": "custom",
+          "visual": "油墨线条与柔和套色块，带轻微纸纹的编辑插画质感",
+          "mood": "像技术期刊中的专题插图，温和而可信",
+          "behavior": "由 editorial 负责油墨感线条与克制套色，ink-notes 负责纸面轻纹理与手绘边线；画面只使用纸墨暖色与砖红重点色，避免写实摄影。"
+        }
+      }
+    ]
+  }
+}

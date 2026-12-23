@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p03-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p03-title" data-pptx-bounds="56 36 1168 160">
+    <text x="56" y="70" font-size="18" fill="#143D63">02 / 目标与平台</text>
+    <text x="56" y="122" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">这次优化从哪里切入：<tspan x="56" dy="50">HLO → LLVM IR 的 codegen 段</tspan></text>
+    <line x1="56" y1="188" x2="1224" y2="188" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p03-target" data-pptx-bounds="56 214 620 200">
+    <rect x="56" y="214" width="620" height="200" rx="24" fill="#F3F6FA"/>
+    <use data-icon="chunk-filled/target" x="84" y="232" width="40" height="40" fill="#4F86B8"/>
+    <text x="136" y="260" font-size="24" font-weight="bold" fill="#143D63">研究对象</text>
+    <text x="84" y="318" font-family="SimSun, Georgia, serif" font-size="32" fill="#143D63">优化后 HLO → LLVM IR</text>
+    <text x="84" y="366" font-size="24" fill="#1F2933">codegen 段；开发机 x86 6 核 12 线程</text>
+    <text x="84" y="402" font-size="18" fill="#5A6B7B">保留 CPU 检测、交叉编译配置、XNNPACK SME patch</text>
+  </g>
+
+  <g id="p03-route" data-pptx-bounds="56 430 620 220">
+    <rect x="56" y="430" width="620" height="220" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <use data-icon="chunk-filled/git-branch" x="84" y="448" width="40" height="40" fill="#143D63"/>
+    <text x="136" y="476" font-size="24" font-weight="bold" fill="#143D63">两种落地方式 → 当前选择</text>
+    <text x="84" y="520" font-size="24" fill="#1F2933">当前选择：先试 ②（板上编译 + 运行）</text>
+    <text x="84" y="552" font-size="18" fill="#5A6B7B">① 本地：ARM .o 序列化 → 交叉链接 → 上板<tspan x="84" dy="26">② 板上：交叉编译 aarch64</tspan><tspan x="84" dy="26">run_hlo_module → 板上编译 + 运行</tspan><tspan x="84" dy="26">迭代环：改 emitter → 重编 XLA → ARM 机器码 → 上板对比</tspan></text>
+  </g>
+
+  <g id="p03-platform" data-pptx-bounds="700 214 524 436">
+    <rect x="700" y="214" width="524" height="436" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <use data-icon="chunk-filled/microchip" x="728" y="232" width="40" height="40" fill="#143D63"/>
+    <text x="780" y="260" font-size="24" font-weight="bold" fill="#143D63">目标平台：飞腾派</text>
+    <text x="728" y="296" font-size="18" fill="#5A6B7B">lscpu 摘要</text>
+    <text x="728" y="344" font-size="18" fill="#5A6B7B">架构</text>
+    <text x="820" y="344" font-size="24" fill="#1F2933">aarch64</text>
+    <text x="728" y="410" font-size="18" fill="#5A6B7B">核心</text>
+    <text x="820" y="410" font-size="24" fill="#1F2933">4 核：2×FTC664 1.8 GHz<tspan x="820" dy="30">+ 2×FTC310 1.5 GHz</tspan></text>
+    <text x="728" y="510" font-size="18" fill="#5A6B7B">指令集</text>
+    <text x="820" y="510" font-size="24" fill="#1F2933">NEON/asimd，无 SVE</text>
+    <text x="728" y="580" font-size="18" fill="#5A6B7B">NUMA</text>
+    <text x="820" y="580" font-size="24" fill="#1F2933">无 NUMA 节点</text>
+  </g>
+
+  <g id="p03-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">03 / 13</text>
+  </g>
+</svg>

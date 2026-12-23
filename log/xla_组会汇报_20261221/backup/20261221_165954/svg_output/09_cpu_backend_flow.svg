@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p09-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p09-title" data-pptx-bounds="56 40 1168 130">
+    <text x="56" y="74" font-size="18" fill="#143D63">06 / CPU 后端走读</text>
+    <text x="56" y="128" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">CPU 后端总流程：从 RunHloPasses 到 RunBackend</text>
+    <line x1="56" y1="156" x2="1224" y2="156" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p09-step1" data-pptx-bounds="56 184 1168 84">
+    <rect x="56" y="184" width="1168" height="84" rx="24" fill="#F3F6FA"/>
+    <ellipse cx="96" cy="226" rx="22" ry="22" fill="#143D63"/>
+    <text x="96" y="233" font-size="18" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="140" y="214" font-size="24" font-weight="bold" fill="#143D63">LLVMCompiler::Compile → RunHloPasses</text>
+    <text x="140" y="242" font-size="18" fill="#5A6B7B">RunHloPassesThroughLayoutAssn :584  →  RunHloPassesAfterLayoutAssn :987</text>
+  </g>
+
+  <g id="p09-step2" data-pptx-bounds="56 280 1168 84">
+    <rect x="56" y="280" width="1168" height="84" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <ellipse cx="96" cy="322" rx="22" ry="22" fill="#143D63"/>
+    <text x="96" y="329" font-size="18" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="140" y="310" font-size="24" font-weight="bold" fill="#143D63">CpuCompiler::RunBackend :2111</text>
+    <text x="140" y="334" font-size="18" fill="#5A6B7B">从 DebugOptions 构造 IrCompiler::Options（xla_backend_optimization_level、max_cpu_isa、fast_math_flags 等）<tspan x="140" dy="22">ThunkEmitter::Options is_aot_compilation=false → 走 JIT</tspan></text>
+  </g>
+
+  <g id="p09-step3" data-pptx-bounds="56 376 1168 84">
+    <rect x="56" y="376" width="1168" height="84" rx="24" fill="#F3F6FA"/>
+    <ellipse cx="96" cy="418" rx="22" ry="22" fill="#143D63"/>
+    <text x="96" y="425" font-size="18" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="140" y="406" font-size="24" font-weight="bold" fill="#143D63">CompileCpuExecutable :1695</text>
+    <text x="140" y="430" font-size="18" fill="#5A6B7B">LLVMContext/Module + TargetMachine；DataLayout；PIC/PIE；IR hooks；split 32（默认）<tspan x="140" dy="22">JIT/AOT 分支；HLO profiling；schedule → buffer assignment → dump cpu_after_optimizations</tspan></text>
+  </g>
+
+  <g id="p09-step4" data-pptx-bounds="56 472 1168 84">
+    <rect x="56" y="472" width="1168" height="84" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <ellipse cx="96" cy="514" rx="22" ry="22" fill="#143D63"/>
+    <text x="96" y="521" font-size="18" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="140" y="502" font-size="24" font-weight="bold" fill="#143D63">三个发射器</text>
+    <text x="140" y="530" font-size="18" fill="#5A6B7B">IrEmitter（nested，嵌入计算）→ IrEmitter2（旧路径 host kernel）→ ThunkEmitter（ThunkSequence）</text>
+  </g>
+
+  <g id="p09-step5" data-pptx-bounds="56 568 1168 84">
+    <rect x="56" y="568" width="1168" height="84" rx="24" fill="#F3F6FA"/>
+    <ellipse cx="96" cy="610" rx="22" ry="22" fill="#143D63"/>
+    <text x="96" y="617" font-size="18" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="140" y="598" font-size="24" font-weight="bold" fill="#143D63">ConsumeKernels → LLVM 优化 + 机器码 → 执行</text>
+    <text x="140" y="626" font-size="18" fill="#5A6B7B">CpuExecutable::ExecuteThunks → ThunkExecutor → KernelThunk</text>
+  </g>
+
+  <g id="p09-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">09 / 13</text>
+  </g>
+</svg>

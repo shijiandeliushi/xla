@@ -1,0 +1,1 @@
+先把研究范围说清楚。我的研究对象很明确，是优化后 HLO 到 LLVM IR 这一段 codegen。开发机是 x86 六核十二线程，保留了 CPU 检测、交叉编译配置和 XNNPACK SME patch 这些基础设施；目标平台飞腾派是 aarch64 四核，两核 FTC664 跑 1.8 GHz，两核 FTC310 跑 1.5 GHz，支持 NEON、没有 SVE，也没有 NUMA 节点。落地有两条路：一条在本地生成 ARM 的 .o 和序列化产物再交叉链接，另一条就是把 run_hlo_module 交叉编译成 aarch64，直接在板上编译运行。现在先试第二条；后面每改一次 emitter，就重编 XLA、生成 ARM 机器码，再上板对比基线。

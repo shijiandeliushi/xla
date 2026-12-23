@@ -272,6 +272,164 @@ absl::Status RunAndCompareInternal(
             ModuleResult::kCompilationError, reference_run_result));
   }
 
+  if (options.compile_once) {
+    // Compile the test module once and reuse the executable for every
+    // execution. All executions use the same input literals, so the reference
+    // module only needs to be executed once as well.
+    TF_RETURN_WITH_CONTEXT_IF_ERROR(
+        VerifyHloModule(test_module.get(), /*layout_sensitive=*/false,
+                        /*allow_mixed_precision=*/true),
+        absl::StrCat("(on ", test_runner->Name(), ")"));
+    std::cerr << "Running HLO module with runner " << test_runner->Name()
+              << " (compile once, execute " << options.iterations
+              << " times)...\n";
+
+    const auto compile_start = std::chrono::high_resolution_clock::now();
+    auto test_executable =
+        buffer_assignment_proto == nullptr
+            ? test_runner->CreateExecutable(std::move(test_module),
+                                            options.run_test_hlo_passes)
+            : test_runner->CreateExecutableWithBufferAssignment(
+                  std::move(test_module), buffer_assignment_proto,
+                  options.run_test_hlo_passes);
+    const auto compile_end = std::chrono::high_resolution_clock::now();
+    const double compile_seconds =
+        std::chrono::duration<double>(compile_end - compile_start).count();
+    if (!test_executable.ok()) {
+      if (test_run_result != nullptr) {
+        *test_run_result = ModuleResult::kCompilationError;
+      }
+      return test_executable.status();
+    }
+    std::cerr << "... test module compiled in " << compile_seconds << "s.\n";
+
+    std::optional<Literal> reference_result;
+    if (reference_module != nullptr) {
+      if (const HloInstruction* root_instruction =
+              reference_module->entry_computation()->root_instruction();
+          root_instruction->opcode() == HloOpcode::kCustomCall) {
+        std::cerr << "Skipping reference runner for a custom call "
+                  << root_instruction->custom_call_target() << "\n";
+        if (reference_run_result != nullptr) {
+          *reference_run_result = ModuleResult::kSkipped;
+        }
+      } else {
+        TF_ASSIGN_OR_RETURN(
+            auto value,
+            copy_result_on_failure(
+                ExecuteWithRunner(std::move(reference_module),
+                                  /*buffer_assignment_proto=*/nullptr, args,
+                                  reference_runner,
+                                  options.run_reference_hlo_passes),
+                ModuleResult::kRuntimeError, reference_run_result));
+        reference_result.emplace(std::move(value));
+        if (reference_run_result != nullptr) {
+          *reference_run_result = ModuleResult::kRan;
+        }
+        if (options.print_literals) {
+          std::cout << "\n** Result with reference runner "
+                    << reference_runner->Name() << " **\n"
+                    << reference_result->ToString() << "\n";
+        }
+        if (iteration_literals_proto != nullptr) {
+          LiteralProto reference_result_proto = reference_result->ToProto();
+          iteration_literals_proto->mutable_reference_result()->Swap(
+              &reference_result_proto);
+        }
+      }
+    } else {
+      std::cerr << "Skipping reference runner\n";
+    }
+
+    std::vector<const Literal*> arg_ptrs;
+    arg_ptrs.reserve(args.size());
+    for (const Literal& arg : args) {
+      arg_ptrs.push_back(&arg);
+    }
+
+    const ErrorSpec error_spec(static_cast<float>(options.abs_error_bound),
+                               static_cast<float>(options.rel_error_bound));
+    double total_execution_seconds = 0.0;
+    int comparison_failures = 0;
+    absl::Status first_comparison_failure = absl::OkStatus();
+
+    for (int i = 0; i < options.iterations; ++i) {
+      const auto execution_start =
+          std::chrono::high_resolution_clock::now();
+      auto test_result_status =
+          test_runner->ExecuteWithExecutable(test_executable.value().get(),
+                                             absl::MakeSpan(arg_ptrs));
+      const auto execution_end = std::chrono::high_resolution_clock::now();
+      if (!test_result_status.ok()) {
+        if (test_run_result != nullptr) {
+          *test_run_result = ModuleResult::kRuntimeError;
+        }
+        return test_result_status.status();
+      }
+      Literal test_result = std::move(test_result_status.value());
+      const double execution_seconds =
+          std::chrono::duration<double>(execution_end - execution_start)
+              .count();
+      total_execution_seconds += execution_seconds;
+      std::cerr << "... test execution " << (i + 1) << "/"
+                << options.iterations << " in " << execution_seconds
+                << "s.\n";
+
+      if (iteration_literals_proto != nullptr && i == 0) {
+        LiteralProto test_result_proto = test_result.ToProto();
+        iteration_literals_proto->mutable_result()->Swap(&test_result_proto);
+      }
+      if (options.print_literals) {
+        std::cout << "\n** Result with test runner " << test_runner->Name()
+                  << " (execution " << (i + 1) << ") **\n"
+                  << test_result.ToString() << "\n";
+      }
+
+      if (reference_result.has_value()) {
+        absl::Status comparison_status = literal_comparison::Near(
+            /*expected=*/*reference_result, /*actual=*/test_result,
+            /*error=*/error_spec, /*detailed_message=*/true, &OnMiscompare);
+        if (!comparison_status.ok()) {
+          ++comparison_failures;
+          if (first_comparison_failure.ok()) {
+            first_comparison_failure = std::move(comparison_status);
+          }
+        }
+      }
+    }
+
+    std::cerr << "... test execution total: " << total_execution_seconds
+              << "s over " << options.iterations << " run(s)";
+    if (options.iterations > 0) {
+      std::cerr << " (avg "
+                << total_execution_seconds / options.iterations << "s/run)";
+    }
+    std::cerr << ".\n";
+
+    if (reference_result.has_value() && comparison_failures > 0) {
+      std::cerr << "... " << comparison_failures << "/"
+                << options.iterations << " executions failed comparison.\n";
+      if (test_run_result != nullptr) {
+        *test_run_result = ModuleResult::kMismatch;
+      }
+      if (reference_run_result != nullptr) {
+        *reference_run_result = ModuleResult::kMismatch;
+      }
+      return first_comparison_failure;
+    }
+    if (reference_result.has_value()) {
+      if (test_run_result != nullptr) {
+        *test_run_result = ModuleResult::kMatched;
+      }
+      if (reference_run_result != nullptr) {
+        *reference_run_result = ModuleResult::kMatched;
+      }
+    } else if (test_run_result != nullptr) {
+      *test_run_result = ModuleResult::kRan;
+    }
+    return absl::OkStatus();
+  }
+
   TF_ASSIGN_OR_RETURN(
       auto test_result,
       copy_result_on_failure(

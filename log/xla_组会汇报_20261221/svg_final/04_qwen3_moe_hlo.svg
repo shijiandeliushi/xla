@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p04-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="p04-title" data-pptx-bounds="56 40 1168 130">
+    <text x="56" y="74" font-size="18" fill="#143D63">02 / 模型与 HLO</text>
+    <text x="56" y="128" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">Qwen3-MoE 单层：用一份忠实配置生成 HLO</text>
+    <line x1="56" y1="156" x2="1224" y2="156" stroke="#D9E1EA" stroke-width="1" />
+  </g>
+
+  <g id="p04-attn" data-pptx-bounds="56 190 604 220">
+    <rect x="56" y="190" width="604" height="220" rx="24" fill="#F3F6FA" />
+    
+  <g transform="translate(84, 208) scale(2.25)" fill="#4F86B8">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M1 4L8 0L15 4V12L8 16L1 12V4ZM4.02336 4.57587L3 5.16065V6.29459L7 8.58031V13.1251L8 13.6965L9 13.1251V8.58031L13 6.29459V5.16065L11.9766 4.57587L8 6.84823L4.02336 4.57587Z" />
+  </g>
+    <text x="132" y="236" font-size="24" font-weight="bold" fill="#143D63">① Attention 子块</text>
+    <text font-size="24" fill="#1F2933" x="84" y="286">RMSNorm → QKV 投影 2048→2560</text><text font-size="24" fill="#1F2933" x="84" y="320">slice Q/K/V → QK-Norm → RoPE</text><text font-size="24" fill="#1F2933" x="84" y="354">GQA（32 Q 头 : 4 KV 头）→ 因果注意力</text><text font-size="24" fill="#1F2933" x="84" y="388">O 投影 → 残差</text></g>
+
+  <g id="p04-moe" data-pptx-bounds="56 426 604 220">
+    <rect x="56" y="426" width="604" height="220" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1" />
+    <text x="84" y="470" font-size="24" font-weight="bold" fill="#143D63">② MoE 子块</text>
+    <text font-size="24" fill="#1F2933" x="84" y="516">RMSNorm → Router（2048→128）</text><text font-size="24" fill="#1F2933" x="84" y="550">→ top-8 softmax → 8 个 SwiGLU 专家</text><text font-size="24" fill="#1F2933" x="84" y="584">（2048→768→2048）→ 加权求和 → 残差</text></g>
+
+  <g id="p04-config" data-pptx-bounds="680 190 544 220">
+    <rect x="680" y="190" width="544" height="220" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1" />
+    <text x="708" y="232" font-size="24" font-weight="bold" fill="#143D63">关键配置</text>
+    <text x="708" y="260" font-size="18" fill="#5A6B7B">Qwen3-30B-A3B（总 30.5B，每 token 激活 3B）</text>
+    <text font-size="24" fill="#1F2933" x="708" y="296">hidden 2048；32Q/4KV 头，head_dim 64</text><text font-size="24" fill="#1F2933" x="708" y="328">128 路由专家 top-8；专家中间维 768</text><text font-size="24" fill="#1F2933" x="708" y="360">RoPE θ=1e6；qk_norm；RMSNorm</text><text font-size="24" fill="#1F2933" x="708" y="392">48 层结构相同，研究 1 层即可</text></g>
+
+  <g id="p04-hlo" data-pptx-bounds="680 426 544 220">
+    <rect x="680" y="426" width="544" height="220" rx="24" fill="#F3F6FA" />
+    <text x="708" y="468" font-size="24" font-weight="bold" fill="#143D63">HLO 生成</text>
+    <text x="708" y="506" font-family="Consolas, monospace" font-size="18" fill="#143D63">log/qwen3_moe/qwen3_moe_layer.py</text>
+    <text font-size="24" fill="#1F2933" x="708" y="544">batch=1、seq=64；生成 531 行 HLO 文本</text><text font-size="24" fill="#1F2933" x="708" y="576">首次调用 jax.jit 追踪生成图，</text><text font-size="24" fill="#1F2933" x="708" y="608">之后执行编译产物；Python 只喂数据</text></g>
+
+  <g id="p04-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">04 / 10</text>
+  </g>
+</svg>

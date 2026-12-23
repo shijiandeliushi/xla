@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "defaults": {
+    "transition": {
+      "effect": "fade",
+      "duration": 0.4,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "duration": 0.5,
+      "stagger": 0.2,
+      "trigger": "after-previous"
+    }
+  },
+  "slides": {
+    "01_cover": {
+      "groups": {
+        "p01-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "p01-meta": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p01-tags": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        },
+        "p01-stats": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 4,
+          "delay": 0.75
+        }
+      }
+    },
+    "02_scope_platform": {
+      "groups": {
+        "p02-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "p02-target": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p02-route": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        },
+        "p02-platform": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 4,
+          "delay": 0.75
+        }
+      }
+    },
+    "03_technical_route": {
+      "groups": {
+        "p03-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "p03-framework": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p03-step1": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        },
+        "p03-step2": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 4,
+          "delay": 0.75
+        },
+        "p03-step3": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 5,
+          "delay": 1.0
+        },
+        "p03-step4": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 6,
+          "delay": 1.25
+        }
+      }
+    },
+    "04_qwen3_moe_hlo": {
+      "groups": {
+        "p04-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "p04-attn": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p04-moe": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        },
+        "p04-config": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 4,
+          "delay": 0.75
+        },
+        "p04-hlo": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 5,
+          "delay": 1.0
+        }
+      }
+    },
+    "05_cross_compile_phytium": {
+      "groups": {
+        "p05-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "p05-build": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p05-upload": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        },
+        "p05-platform": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 4,
+          "delay": 0.75
+        }
+      }
+    },
+    "06_e2e_result": {
+      "groups": {
+        "p06-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "p06-oom": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p06-small": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        },
+        "p06-callout": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 4,
+          "delay": 0.75
+        }
+      }
+    },
+    "07_cpu_backend_flow": {
+      "groups": {
+        "p07-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "p07-step1": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p07-step2": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        },
+        "p07-step3": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 4,
+          "delay": 0.75
+        },
+        "p07-step4": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 5,
+          "delay": 1.0
+        },
+        "p07-step5": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 6,
+          "delay": 1.25
+        }
+      }
+    },
+    "08_compile_cpu_executable": {
+      "groups": {
+        "p08-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "p08-stage1": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p08-stage2": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        },
+        "p08-stage3": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 4,
+          "delay": 0.75
+        },
+        "p08-stage4": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 5,
+          "delay": 1.0
+        },
+        "p08-stage5": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 6,
+          "delay": 1.25
+        },
+        "p08-debug": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 7,
+          "delay": 1.5
+        }
+      }
+    },
+    "09_llvm_module_and_kernels": {
+      "groups": {
+        "p09-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "p09-main": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p09-kernels": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        },
+        "p09-total": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 4,
+          "delay": 0.75
+        }
+      }
+    },
+    "10_official_mlir_xtile": {
+      "groups": {
+        "p10-title": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.0
+        },
+        "branch-compare-table": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.25
+        },
+        "p10-decision": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.5
+        }
+      }
+    }
+  }
+}

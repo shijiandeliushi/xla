@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p02-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p02-title" data-pptx-bounds="56 40 1168 130">
+    <text x="56" y="74" font-size="18" fill="#143D63">01 / 研究背景</text>
+    <text x="56" y="128" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">大模型为什么要走“编译执行”这条路？</text>
+    <line x1="56" y1="156" x2="1224" y2="156" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p02-eager" data-pptx-bounds="56 190 564 200">
+    <rect x="56" y="190" width="564" height="200" rx="24" fill="#F3F6FA"/>
+    <use data-icon="chunk-filled/terminal" x="84" y="208" width="40" height="40" fill="#4F86B8"/>
+    <text x="136" y="236" font-size="24" font-weight="bold" fill="#143D63">PyTorch eager</text>
+    <text x="84" y="294" font-size="24" fill="#1F2933">Python 调算子 → 预编译 CUDA 内核库<tspan x="84" dy="34">（cuBLAS / cuDNN）；算子多、启动开销大</tspan><tspan x="84" dy="34">HBM 写回带来内存瓶颈</tspan></text>
+  </g>
+
+  <g id="p02-compile" data-pptx-bounds="56 402 564 228">
+    <rect x="56" y="402" width="564" height="228" rx="24" fill="#F3F6FA"/>
+    <use data-icon="chunk-filled/code" x="84" y="420" width="40" height="40" fill="#4F86B8"/>
+    <text x="136" y="448" font-size="24" font-weight="bold" fill="#143D63">编译执行（XLA 路径）</text>
+    <text x="84" y="506" font-size="24" fill="#1F2933">Python 构图 → StableHLO → HLO IR<tspan x="84" dy="34">→ 优化 → LLVM IR → GPU/CPU 机器码</tspan></text>
+  </g>
+
+  <g id="p02-role" data-pptx-bounds="650 190 574 440">
+    <rect x="650" y="190" width="574" height="440" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <use data-icon="chunk-filled/book-open" x="678" y="208" width="40" height="40" fill="#143D63"/>
+    <text x="730" y="236" font-size="24" font-weight="bold" fill="#143D63">XLA 在哪里？</text>
+    <text x="678" y="292" font-size="24" fill="#1F2933">• XLA 是编译执行链路中的<tspan x="678" dy="32">编译器 + 运行时层</tspan></text>
+    <text x="678" y="356" font-size="24" fill="#1F2933">• 框架（前端）与编译器（后端）<tspan x="678" dy="32">是正交两层</tspan></text>
+    <text x="678" y="420" font-size="24" fill="#1F2933">• 编译执行已是趋势；Google 生态中<tspan x="678" dy="32">XLA 是主角</tspan></text>
+    <text x="678" y="484" font-size="24" fill="#1F2933">• GPU + PyTorch 生态主要用<tspan x="678" dy="32">Inductor / Triton 与 TensorRT</tspan></text>
+    <text x="678" y="548" font-size="24" fill="#1F2933">• Google 主力框架是 JAX（Gemini 训练）<tspan x="678" dy="32">xla_venv 已配置 JAX</tspan></text>
+  </g>
+
+  <g id="p02-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">02 / 13</text>
+  </g>
+</svg>

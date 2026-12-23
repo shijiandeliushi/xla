@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p05-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p05-title" data-pptx-bounds="56 36 1168 160">
+    <text x="56" y="70" font-size="18" fill="#143D63">03 / 交叉编译与实机</text>
+    <text x="56" y="120" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">交叉编译 run_hlo_module：<tspan x="56" dy="48">编译在 x86，运行在飞腾派</tspan></text>
+    <line x1="56" y1="188" x2="1224" y2="188" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p05-build" data-pptx-bounds="56 206 620 250">
+    <rect x="56" y="206" width="620" height="250" rx="24" fill="#F3F6FA"/>
+    <use data-icon="chunk-filled/terminal" x="84" y="224" width="40" height="40" fill="#4F86B8"/>
+    <text x="136" y="252" font-size="24" font-weight="bold" fill="#143D63">交叉编译 run_hlo_module</text>
+    <rect x="84" y="270" width="564" height="64" rx="12" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="100" y="296" font-family="Consolas, monospace" font-size="18" fill="#143D63">bazel build --config=cross_compile_linux_arm64<tspan x="100" dy="24">  --jobs=4 //xla/tools:run_hlo_module</tspan></text>
+    <text x="84" y="368" font-size="24" fill="#1F2933">Elapsed 2176.700s（Critical Path 143.14s）<tspan x="84" dy="30">1978 actions（1 internal、1977 local）</tspan><tspan x="84" dy="30">本机 6 核 12 线程；--jobs=8 更快</tspan></text>
+  </g>
+
+  <g id="p05-upload" data-pptx-bounds="56 472 620 178">
+    <rect x="56" y="472" width="620" height="178" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <use data-icon="chunk-filled/file" x="84" y="488" width="36" height="36" fill="#143D63"/>
+    <text x="130" y="514" font-size="24" font-weight="bold" fill="#143D63">检查与上传</text>
+    <text x="84" y="552" font-size="24" fill="#1F2933">file 查架构；ldd 查动态库依赖<tspan x="84" dy="30">scp run_hlo_module_aarch64 与 HLO 到 ~/test</tspan></text>
+    <text x="84" y="612" font-size="18" fill="#5A6B7B">板上直接 ./run_hlo_module_aarch64<tspan x="84" dy="24">工具对 HLO 用 JIT 编译（is_aot_compilation=false）</tspan></text>
+  </g>
+
+  <g id="p05-platform" data-pptx-bounds="700 206 524 444">
+    <rect x="700" y="206" width="524" height="444" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <use data-icon="chunk-filled/microchip" x="728" y="224" width="40" height="40" fill="#143D63"/>
+    <text x="780" y="252" font-size="24" font-weight="bold" fill="#143D63">飞腾派：4 核异构</text>
+    <text x="728" y="286" font-size="18" fill="#5A6B7B">lscpu 摘要</text>
+    <text x="728" y="336" font-size="18" fill="#5A6B7B">架构</text>
+    <text x="820" y="336" font-size="24" fill="#1F2933">aarch64</text>
+    <text x="728" y="402" font-size="18" fill="#5A6B7B">核心</text>
+    <text x="820" y="402" font-size="24" fill="#1F2933">2×FTC664 1.8 GHz<tspan x="820" dy="30">+ 2×FTC310 1.5 GHz</tspan></text>
+    <text x="728" y="496" font-size="18" fill="#5A6B7B">指令集</text>
+    <text x="820" y="496" font-size="24" fill="#1F2933">NEON/asimd，无 SVE</text>
+    <text x="728" y="562" font-size="18" fill="#5A6B7B">NUMA</text>
+    <text x="820" y="562" font-size="24" fill="#1F2933">无 NUMA 节点</text>
+  </g>
+
+  <g id="p05-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">05 / 10</text>
+  </g>
+</svg>

@@ -174,7 +174,16 @@ int main(int argc, char** argv) {
       tsl::Flag(
           "iterations", &opts.iterations,
           "The number of times to run the module. Each iteration will be run "
-          "with different input data."),
+          "with different input data, unless --compile_once=true, in which "
+          "case this is the number of executions of the once-compiled test "
+          "executable."),
+      tsl::Flag(
+          "compile_once", &opts.compile_once,
+          "Compile the test module once and execute the resulting executable "
+          "--iterations times with the same input literals. Compilation time "
+          "and execution times are reported separately. The reference module, "
+          "if any, is compiled and executed only once for correctness "
+          "comparison."),
       tsl::Flag(
           "isolate_instructions", &opts.isolate_instructions,
           "Rather than executing the entire module at once, run every "
@@ -217,6 +226,13 @@ int main(int argc, char** argv) {
   QCHECK(!(opts.force_fake_data && !opts.input_literals_file.empty()))
       << "Cannot specify \"force_fake_data\" and \"input_literals_file\" "
          "together";
+  if (opts.compile_once) {
+    QCHECK_GT(opts.iterations, 0)
+        << "--compile_once requires --iterations to be at least 1";
+    QCHECK(!different_random_seeds)
+        << "--different_random_seeds cannot be used with --compile_once; "
+           "the module is compiled only once";
+  }
 
   const std::string test_platform_name = GetTestPlatformName(opts.platform);
   const std::string reference_platform_name =
@@ -292,7 +308,7 @@ int main(int argc, char** argv) {
     if (opts.random_init_input_literals) {
       engine = std::make_unique<std::minstd_rand0>();
     }
-    const int iteration_count = opts.iterations;
+    const int iteration_count = opts.compile_once ? 1 : opts.iterations;
     xla::RunHloModuleLiterals input_literals_proto;
     if (!opts.input_literals_file.empty()) {
       ReadInputLiteralsFromFile(opts.input_literals_file,
@@ -337,7 +353,7 @@ int main(int argc, char** argv) {
       }
     }
 
-    if (!reference_platform_name.empty()) {
+    if (!reference_platform_name.empty() && !opts.compile_once) {
       std::cerr << failure_count << "/" << iteration_count << " runs failed.\n";
     }
     if (!opts.output_literals_file.empty()) {

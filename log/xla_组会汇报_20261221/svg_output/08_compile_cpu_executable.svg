@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p08-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p08-title" data-pptx-bounds="56 36 1168 160">
+    <text x="56" y="70" font-size="18" fill="#143D63">04 / CPU 后端走读</text>
+    <text x="56" y="120" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">CompileCpuExecutable：<tspan x="56" dy="48">把 HLO 变成可执行对象的五个阶段</tspan></text>
+    <line x1="56" y1="188" x2="1224" y2="188" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p08-stage1" data-pptx-bounds="56 206 376 190">
+    <rect x="56" y="206" width="376" height="190" rx="24" fill="#F3F6FA"/>
+    <ellipse cx="88" cy="234" rx="14" ry="14" fill="#143D63"/>
+    <text x="88" y="240" font-size="14" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="112" y="242" font-size="24" font-weight="bold" fill="#143D63">上下文与目标机</text>
+    <text x="84" y="282" font-size="18" fill="#5A6B7B">MLIR/LLVM 上下文与 llvm_module<tspan x="84" dy="22">build_target_machine：JIT 从宿主推断</tspan><tspan x="84" dy="22">飞腾派处理为 neoverse-n1</tspan><tspan x="84" dy="22">DataLayout；PIC/PIE</tspan></text>
+  </g>
+
+  <g id="p08-stage2" data-pptx-bounds="452 206 376 190">
+    <rect x="452" y="206" width="376" height="190" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <ellipse cx="484" cy="234" rx="14" ry="14" fill="#143D63"/>
+    <text x="484" y="240" font-size="14" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="508" y="242" font-size="24" font-weight="bold" fill="#143D63">注册编译钩子</text>
+    <text x="480" y="282" font-size="18" fill="#5A6B7B">pre/post optimization 钩子<tspan x="480" dy="22">写出 .ir-no-opt.ll / .ir-with-opt.ll</tspan><tspan x="480" dy="22">post_codegen 钩子收集 .o</tspan></text>
+  </g>
+
+  <g id="p08-stage3" data-pptx-bounds="848 206 376 190">
+    <rect x="848" y="206" width="376" height="190" rx="24" fill="#F3F6FA"/>
+    <ellipse cx="880" cy="234" rx="14" ry="14" fill="#143D63"/>
+    <text x="880" y="240" font-size="14" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="904" y="242" font-size="24" font-weight="bold" fill="#143D63">JIT 还是 AOT</text>
+    <text x="876" y="282" font-size="18" fill="#5A6B7B">run_hlo_module → JIT<tspan x="876" dy="22">is_aot_compilation=false → 内存函数库</tspan><tspan x="876" dy="22">AOT → CompileAheadOfTimeThunks</tspan><tspan x="876" dy="22">.o + 编译符号</tspan></text>
+  </g>
+
+  <g id="p08-stage4" data-pptx-bounds="56 412 584 190">
+    <rect x="56" y="412" width="584" height="190" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <ellipse cx="88" cy="440" rx="14" ry="14" fill="#143D63"/>
+    <text x="88" y="446" font-size="14" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="112" y="448" font-size="24" font-weight="bold" fill="#143D63">发射三件套</text>
+    <text x="84" y="482" font-size="18" fill="#5A6B7B">IrEmitter（nested）只发嵌入计算<tspan x="84" dy="20">IrEmitter2：旧路径 host kernel</tspan><tspan x="84" dy="20">ThunkEmitter 逐条 HLO 分派：</tspan><tspan x="84" dy="20">elementwise → ElementalKernelEmitter</tspan><tspan x="84" dy="20">dot → DotKernelEmitter（共享 dot_op_emitter 决策）</tspan><tspan x="84" dy="20">fusion → CpuFusionEmitter 或 IrEmitter2 回退</tspan></text>
+  </g>
+
+  <g id="p08-stage5" data-pptx-bounds="660 412 564 190">
+    <rect x="660" y="412" width="564" height="190" rx="24" fill="#F3F6FA"/>
+    <ellipse cx="692" cy="440" rx="14" ry="14" fill="#143D63"/>
+    <text x="692" y="446" font-size="14" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="716" y="448" font-size="24" font-weight="bold" fill="#143D63">编译与组装</text>
+    <text x="688" y="484" font-size="18" fill="#5A6B7B">EmitEntryComputation → ConsumeKernels<tspan x="688" dy="22">LLVM 优化与机器码</tspan><tspan x="688" dy="22">组装 CpuExecutable</tspan><tspan x="688" dy="22">DumpHloModuleIfEnabled 写出</tspan><tspan x="688" dy="22">cpu_after_optimizations.txt / buffer-assignment</tspan></text>
+  </g>
+
+  <g id="p08-debug" data-pptx-bounds="56 612 1168 42">
+    <rect x="56" y="612" width="1168" height="42" rx="21" fill="#F3F6FA"/>
+    <text x="84" y="639" font-size="18" fill="#5A6B7B">调试开关：xla_embed_ir_in_executable（嵌入 IR 文本）；xla_hlo_profile（生成 profiling artifacts，run_hlo_module 不打印）</text>
+  </g>
+
+  <g id="p08-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">08 / 10</text>
+  </g>
+</svg>

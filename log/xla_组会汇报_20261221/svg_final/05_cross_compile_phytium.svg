@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p05-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="p05-title" data-pptx-bounds="56 36 1168 160">
+    <text x="56" y="70" font-size="18" fill="#143D63">03 / 交叉编译与实机</text>
+    <text font-size="42" font-family="SimSun, Georgia, serif" fill="#143D63" x="56" y="120">交叉编译 run_hlo_module：</text><text font-size="42" font-family="SimSun, Georgia, serif" fill="#143D63" x="56" y="168">编译在 x86，运行在飞腾派</text><line x1="56" y1="188" x2="1224" y2="188" stroke="#D9E1EA" stroke-width="1" />
+  </g>
+
+  <g id="p05-build" data-pptx-bounds="56 206 620 250">
+    <rect x="56" y="206" width="620" height="250" rx="24" fill="#F3F6FA" />
+    
+  <g transform="translate(84, 224) scale(2.5)" fill="#4F86B8">
+    <path d="M0.792725 12.2929L5.08562 8.00002L0.792725 3.70712L2.20694 2.29291L7.91405 8.00002L2.20694 13.7071L0.792725 12.2929Z" />
+    <path d="M7.00006 15H15.0001V13H7.00006V15Z" />
+  </g>
+    <text x="136" y="252" font-size="24" font-weight="bold" fill="#143D63">交叉编译 run_hlo_module</text>
+    <rect x="84" y="270" width="564" height="64" rx="12" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1" />
+    <text font-size="18" font-family="Consolas, monospace" fill="#143D63" x="100" y="296">bazel build --config=cross_compile_linux_arm64</text><text font-size="18" font-family="Consolas, monospace" fill="#143D63" x="100" y="320">  --jobs=4 //xla/tools:run_hlo_module</text><text font-size="24" fill="#1F2933" x="84" y="368">Elapsed 2176.700s（Critical Path 143.14s）</text><text font-size="24" fill="#1F2933" x="84" y="398">1978 actions（1 internal、1977 local）</text><text font-size="24" fill="#1F2933" x="84" y="428">本机 6 核 12 线程；--jobs=8 更快</text></g>
+
+  <g id="p05-upload" data-pptx-bounds="56 472 620 178">
+    <rect x="56" y="472" width="620" height="178" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1" />
+    
+  <g transform="translate(84, 488) scale(2.25)" fill="#143D63">
+    <path d="M7 0H2V16H14V7H7V0Z" />
+    <path d="M9 0V5H14L9 0Z" />
+  </g>
+    <text x="130" y="514" font-size="24" font-weight="bold" fill="#143D63">检查与上传</text>
+    <text font-size="24" fill="#1F2933" x="84" y="552">file 查架构；ldd 查动态库依赖</text><text font-size="24" fill="#1F2933" x="84" y="582">scp run_hlo_module_aarch64 与 HLO 到 ~/test</text><text font-size="18" fill="#5A6B7B" x="84" y="612">板上直接 ./run_hlo_module_aarch64</text><text font-size="18" fill="#5A6B7B" x="84" y="636">工具对 HLO 用 JIT 编译（is_aot_compilation=false）</text></g>
+
+  <g id="p05-platform" data-pptx-bounds="700 206 524 444">
+    <rect x="700" y="206" width="524" height="444" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1" />
+    
+  <g transform="translate(728, 224) scale(2.5)" fill="#143D63">
+    <path d="M6 10V6H10V10H6Z" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M3 2V0H5V2H7V0H9V2H11V0H13V2H14V3H16V5H14V7H16V9H14V11H16V13H14V14H13V16H11V14H9V16H7V14H5V16H3V14H2V13H0V11H2V9H0V7H2L2 5H0V3H2L2 2H3ZM4 4V12H12V4H4Z" />
+  </g>
+    <text x="780" y="252" font-size="24" font-weight="bold" fill="#143D63">飞腾派：4 核异构</text>
+    <text x="728" y="286" font-size="18" fill="#5A6B7B">lscpu 摘要</text>
+    <text x="728" y="336" font-size="18" fill="#5A6B7B">架构</text>
+    <text x="820" y="336" font-size="24" fill="#1F2933">aarch64</text>
+    <text x="728" y="402" font-size="18" fill="#5A6B7B">核心</text>
+    <text font-size="24" fill="#1F2933" x="820" y="402">2×FTC664 1.8 GHz</text><text font-size="24" fill="#1F2933" x="820" y="432">+ 2×FTC310 1.5 GHz</text><text x="728" y="496" font-size="18" fill="#5A6B7B">指令集</text>
+    <text x="820" y="496" font-size="24" fill="#1F2933">NEON/asimd，无 SVE</text>
+    <text x="728" y="562" font-size="18" fill="#5A6B7B">NUMA</text>
+    <text x="820" y="562" font-size="24" fill="#1F2933">无 NUMA 节点</text>
+  </g>
+
+  <g id="p05-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">05 / 10</text>
+  </g>
+</svg>

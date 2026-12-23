@@ -51,6 +51,11 @@ struct RunHloModuleOptions {
   // The format and the usage of the option is platform-dependent.
   std::string input_compilation_environments;
   int iterations{1};
+  // If true, compile the test module once and execute the resulting executable
+  // `iterations` times with the same input literals. Compilation and execution
+  // times are reported separately; the reference module is executed once for
+  // correctness comparison.
+  bool compile_once{false};
   std::string output_literals_file;
   std::string input_literals_file;
   bool random_init_input_literals{true};

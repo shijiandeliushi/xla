@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p06-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p06-title" data-pptx-bounds="56 40 1168 158">
+    <text x="56" y="74" font-size="18" fill="#143D63">04 / HLO 观察</text>
+    <text x="56" y="124" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">HLO 优化前后：指令变多了，<tspan x="56" dy="48">但更像机器能执行的样子</tspan></text>
+    <line x1="56" y1="190" x2="1224" y2="190" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="hlo-change-table" data-pptx-bounds="56 206 470 400" font-size="18" fill="#1F2933" text-anchor="start" font-weight="normal" font-style="normal" letter-spacing="0" stroke="none" stroke-width="1" fill-opacity="1" stroke-opacity="1" data-pptx-replace-with="table" data-pptx-fallback-sha256="f5c5aea65efc17d952f304181f1a8dd46612c4821c8c839ead4939d94c3aabd3"><metadata type="application/json">{"schema":"ppt-master.semantic-table.v2","header_rows":1,"strict_grid":true,"column_widths":[201.4286,134.2857,134.2857],"row_heights":[44.4444,44.4444,44.4444,44.4444,44.4444,44.4444,44.4444,44.4444,44.4444],"style":{"font_family":"Microsoft YaHei, Arial, sans-serif","font_size":18,"band_row":false,"padding":{"top":7.2,"bottom":7.2,"left":14.4,"right":14.4}},"defaults":{"cell":{"fill":"#F3F6FA","color":"#1F2933","bold":false,"align":"r","borders":{"bottom":{"style":"solid","color":"#D5D9DE","width":1},"top":{"style":"solid","color":"#D5D9DE","width":1}}}},"cell_styles":{"cell-1":{"fill":"#F1EEEB","bold":true,"borders":{"bottom":{"style":"solid","color":"#D97706","width":1.6}}},"cell-2":{"borders":{"bottom":{"style":"solid","color":"#D5D9DE","width":1},"top":{"style":"solid","color":"#D97706","width":1.6}}},"cell-3":{"fill":"#EBEEF2","bold":true,"align":"l"}},"columns":[{"text":"指标","fill":"#F1EEEB","align":"l","bold":true,"borders":{"bottom":{"style":"solid","color":"#D97706","width":1.6}}},{"text":"优化前","cell_style":"cell-1"},{"text":"优化后","cell_style":"cell-1"}],"rows":[[{"text":"计算数","align":"l","bold":true,"borders":{"bottom":{"style":"solid","color":"#D5D9DE","width":1},"top":{"style":"solid","color":"#D97706","width":1.6}}},{"text":"18","cell_style":"cell-2"},{"text":"126","cell_style":"cell-2"}],[{"text":"指令数","cell_style":"cell-3"},{"text":"475","fill":"#EBEEF2"},{"text":"1328","fill":"#EBEEF2"}],[{"text":"fusion","bold":true,"align":"l"},{"text":"0"},{"text":"55"}],[{"text":"parallel call","cell_style":"cell-3"},{"text":"0","fill":"#EBEEF2"},{"text":"52","fill":"#EBEEF2"}],[{"text":"bitcast","bold":true,"align":"l"},{"text":"0"},{"text":"193"}],[{"text":"clone（处）","cell_style":"cell-3"},{"text":"0","fill":"#EBEEF2"},{"text":"113","fill":"#EBEEF2"}],[{"text":"reshape","bold":true,"align":"l"},{"text":"70"},{"text":"0"}],[{"text":"dot","fill":"#F0E5DA","color":"#9A570A","align":"l","bold":true},{"text":"29","fill":"#F0E5DA","color":"#9A570A","bold":true},{"text":"29","fill":"#F0E5DA","color":"#9A570A","bold":true}]],"x":56,"y":206,"width":470,"height":400,"name":"hlo-change-table"}</metadata><rect x="56" y="206" width="470" height="44.44" fill="#F1EEEB" /><rect x="56" y="250.44" width="470" height="44.44" fill="#F3F6FA" /><rect x="56" y="294.89" width="470" height="44.44" fill="#EBEEF2" /><rect x="56" y="339.33" width="470" height="44.44" fill="#F3F6FA" /><rect x="56" y="383.78" width="470" height="44.44" fill="#EBEEF2" /><rect x="56" y="428.22" width="470" height="44.44" fill="#F3F6FA" /><rect x="56" y="472.67" width="470" height="44.44" fill="#EBEEF2" /><rect x="56" y="517.11" width="470" height="44.44" fill="#F3F6FA" /><rect x="56" y="561.56" width="470" height="44.44" fill="#F0E5DA" /><line stroke="#D97706" x1="56" x2="526" y1="250.44" y2="250.44" stroke-width="1.6" /><line stroke="#D5D9DE" x1="56" x2="526" y1="294.89" y2="294.89" /><line stroke="#D5D9DE" x1="56" x2="526" y1="339.33" y2="339.33" /><line stroke="#D5D9DE" x1="56" x2="526" y1="383.78" y2="383.78" /><line stroke="#D5D9DE" x1="56" x2="526" y1="428.22" y2="428.22" /><line stroke="#D5D9DE" x1="56" x2="526" y1="472.67" y2="472.67" /><line stroke="#D5D9DE" x1="56" x2="526" y1="517.11" y2="517.11" /><line stroke="#D5D9DE" x1="56" x2="526" y1="561.56" y2="561.56" /><line stroke="#D5D9DE" x1="56" x2="526" y1="606" y2="606" /><text x="70.4" font-weight="bold" y="234.16">指标</text><text x="377.31" font-weight="bold" text-anchor="end" y="234.16">优化前</text><text x="511.6" font-weight="bold" text-anchor="end" y="234.16">优化后</text><text x="70.4" font-weight="bold" y="278.61">计算数</text><text x="377.31" text-anchor="end" y="278.61">18</text><text x="511.6" text-anchor="end" y="278.61">126</text><text x="70.4" font-weight="bold" y="323.05">指令数</text><text x="377.31" text-anchor="end" y="323.05">475</text><text x="511.6" text-anchor="end" y="323.05">1328</text><text x="70.4" font-weight="bold" y="367.5">fusion</text><text x="377.31" text-anchor="end" y="367.5">0</text><text x="511.6" text-anchor="end" y="367.5">55</text><text x="70.4" font-weight="bold" y="411.94">parallel call</text><text x="377.31" text-anchor="end" y="411.94">0</text><text x="511.6" text-anchor="end" y="411.94">52</text><text x="70.4" font-weight="bold" y="456.38">bitcast</text><text x="377.31" text-anchor="end" y="456.38">0</text><text x="511.6" text-anchor="end" y="456.38">193</text><text x="70.4" font-weight="bold" y="500.83">clone（处）</text><text x="377.31" text-anchor="end" y="500.83">0</text><text x="511.6" text-anchor="end" y="500.83">113</text><text x="70.4" font-weight="bold" y="545.27">reshape</text><text x="377.31" text-anchor="end" y="545.27">70</text><text x="511.6" text-anchor="end" y="545.27">0</text><text x="70.4" fill="#9A570A" font-weight="bold" y="589.72">dot</text><text x="377.31" fill="#9A570A" font-weight="bold" text-anchor="end" y="589.72">29</text><text x="511.6" fill="#9A570A" font-weight="bold" text-anchor="end" y="589.72">29</text></g>
+
+  <g id="p06-facts" data-pptx-bounds="552 206 672 114">
+    <rect x="552" y="206" width="672" height="114" rx="24" fill="#F3F6FA"/>
+    <text x="580" y="236" font-size="24" font-weight="bold" fill="#143D63">优化改写了什么</text>
+    <text x="580" y="272" font-size="24" fill="#1F2933">topk → sort；部分 reduce → reduce-window（+8）<tspan x="580" dy="30">dot 29 → 29（真正花时间）</tspan></text>
+  </g>
+
+  <g id="p06-dots" data-pptx-bounds="552 332 672 142">
+    <rect x="552" y="332" width="672" height="142" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="580" y="362" font-size="24" font-weight="bold" fill="#143D63">29 个 dot 的构成</text>
+    <text x="580" y="394" font-size="18" fill="#1F2933">16×[64,768]（8 专家 gate/up）；9×[64,2048]（8 down + o_w）<tspan x="580" dy="24">2×[32,64,64]（Q·Kᵀ、attn·V）；1×[64,2560]（qkv_w）</tspan><tspan x="580" dy="24">1×[64,128]（router_w）</tspan></text>
+  </g>
+
+  <g id="p06-rms" data-pptx-bounds="552 486 672 104">
+    <rect x="552" y="486" width="672" height="104" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="580" y="516" font-size="24" font-weight="bold" fill="#143D63">RMSNorm 链（轻量版）</text>
+    <text x="580" y="542" font-family="Consolas, monospace" font-size="18" fill="#143D63">wrapped_multiply → wrapped_reduce-window<tspan x="580" dy="22">→ add_rsqrt_fusion</tspan></text>
+    <text x="580" y="580" font-size="18" fill="#5A6B7B">分块求和后收尾求均值、加 eps、rsqrt</text>
+  </g>
+
+  <g id="p06-naming" data-pptx-bounds="552 594 672 72">
+    <text x="580" y="614" font-size="18" fill="#5A6B7B">融合名取主算子；wrapped_ 前缀；kind=kLoop<tspan x="580" dy="22">outer_dimension_partitions 随线程数变化；</tspan><tspan x="580" dy="22">入口 11 个参数：x + 10 个权重（按 dict key 字母序）</tspan></text>
+  </g>
+
+  <g id="p06-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">06 / 13</text>
+  </g>
+</svg>

@@ -1,0 +1,249 @@
+{
+  "schema": "ppt-master.pptx-postflight-report.v1",
+  "status": "passed",
+  "output": {
+    "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/exports/xla_组会汇报_20261221_165954_native_charts_tables.pptx",
+    "bytes": 91219
+  },
+  "source": {
+    "svg_slide_count": 13,
+    "layout_definition_count": 0,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "digest": "56a88c8e10cec522d690f01a77cbc5563abc41dcadd06031b315bfd9a0d0c188",
+      "file_count": 13,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "db513a9049a0bac8c93216daa0ea81a7e68c00eeac7a0895aa4bda547310bd4e"
+        },
+        {
+          "file": "02_why_compile.svg",
+          "sha256": "66dafeca78556917dad77c862c006a765af4db9d17bfd209103b8333b0bbad50"
+        },
+        {
+          "file": "03_scope_platform.svg",
+          "sha256": "328845d48294063e6fd917683911d48343a99778f09813bac43061ea3e4dc565"
+        },
+        {
+          "file": "04_technical_route.svg",
+          "sha256": "a30bf2bedf4a7eb8081d747be6423c06ed6c11de105201181c779298f626fb79"
+        },
+        {
+          "file": "05_qwen3_moe_hlo.svg",
+          "sha256": "aef3c7cb199db44bd1dd3d3f4fefc6010ec230214e50ef319cd8d5dc5ecd98c4"
+        },
+        {
+          "file": "06_hlo_before_after.svg",
+          "sha256": "e0f14b119a9c5b065288863b21bbc060bca7c2146ed36643944099e883984f79"
+        },
+        {
+          "file": "07_cross_compile_phytium.svg",
+          "sha256": "cff26c109ed9f952a1809d8c6103e3b11e3e02a06502172716c9d937bc0bfeee"
+        },
+        {
+          "file": "08_e2e_result.svg",
+          "sha256": "15cba6f8fd5219ae5351ecdfdce3d14e4c6496ff445602a01e869d1fd2d56782"
+        },
+        {
+          "file": "09_cpu_backend_flow.svg",
+          "sha256": "5d7e9c73d8ba4c6a6915e5672f1ecacbc212f9736395ce8d5e112ec693aa700c"
+        },
+        {
+          "file": "10_compile_cpu_executable.svg",
+          "sha256": "0dd042039a9a88704f7f44a3743099ddb01a4d265ac04f50a30a6a965504a5a8"
+        },
+        {
+          "file": "11_ir_kernel_thunk.svg",
+          "sha256": "499e4fc9411c5f88e832673bc74ad87f978a2c807205c5dc7284096b0c10a624"
+        },
+        {
+          "file": "12_official_mlir_xtile.svg",
+          "sha256": "581306c81e98b286e5589ec626e4add252b283cd8004d52e50975767b323ff17"
+        },
+        {
+          "file": "13_next_steps.svg",
+          "sha256": "0ef61deb41fb9581a5d9e5750c22cfa5fa8b00584df04bfed692fb2923130377"
+        }
+      ]
+    },
+    "authoring_roundtrip": null
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "slides": 13,
+    "notes": 13,
+    "masters": 1,
+    "layouts": 1,
+    "charts": 0,
+    "tables": 2,
+    "workbooks": 0
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "slide_count": "passed",
+    "internal_relationships": "enforced-at-build",
+    "structured_package": "not-applicable",
+    "transitions": "enforced-at-build",
+    "animations": "enforced-at-build",
+    "project_svg_contract": "enforced-at-build",
+    "compatibility_normalization": "not-applicable",
+    "authoring_roundtrip": "not-applicable",
+    "quality_gate": "passed",
+    "quality_warnings": "passed",
+    "template_tokens": "passed",
+    "external_images": "passed",
+    "font_portability": "passed"
+  },
+  "quality": {
+    "status": "loaded",
+    "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/validation/svg_quality_report.json",
+    "schema": "ppt-master.svg-quality-report.v1",
+    "stage": "final",
+    "canonical_authoring": true,
+    "source_match": "passed",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "digest": "56a88c8e10cec522d690f01a77cbc5563abc41dcadd06031b315bfd9a0d0c188",
+      "file_count": 13,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "db513a9049a0bac8c93216daa0ea81a7e68c00eeac7a0895aa4bda547310bd4e"
+        },
+        {
+          "file": "02_why_compile.svg",
+          "sha256": "66dafeca78556917dad77c862c006a765af4db9d17bfd209103b8333b0bbad50"
+        },
+        {
+          "file": "03_scope_platform.svg",
+          "sha256": "328845d48294063e6fd917683911d48343a99778f09813bac43061ea3e4dc565"
+        },
+        {
+          "file": "04_technical_route.svg",
+          "sha256": "a30bf2bedf4a7eb8081d747be6423c06ed6c11de105201181c779298f626fb79"
+        },
+        {
+          "file": "05_qwen3_moe_hlo.svg",
+          "sha256": "aef3c7cb199db44bd1dd3d3f4fefc6010ec230214e50ef319cd8d5dc5ecd98c4"
+        },
+        {
+          "file": "06_hlo_before_after.svg",
+          "sha256": "e0f14b119a9c5b065288863b21bbc060bca7c2146ed36643944099e883984f79"
+        },
+        {
+          "file": "07_cross_compile_phytium.svg",
+          "sha256": "cff26c109ed9f952a1809d8c6103e3b11e3e02a06502172716c9d937bc0bfeee"
+        },
+        {
+          "file": "08_e2e_result.svg",
+          "sha256": "15cba6f8fd5219ae5351ecdfdce3d14e4c6496ff445602a01e869d1fd2d56782"
+        },
+        {
+          "file": "09_cpu_backend_flow.svg",
+          "sha256": "5d7e9c73d8ba4c6a6915e5672f1ecacbc212f9736395ce8d5e112ec693aa700c"
+        },
+        {
+          "file": "10_compile_cpu_executable.svg",
+          "sha256": "0dd042039a9a88704f7f44a3743099ddb01a4d265ac04f50a30a6a965504a5a8"
+        },
+        {
+          "file": "11_ir_kernel_thunk.svg",
+          "sha256": "499e4fc9411c5f88e832673bc74ad87f978a2c807205c5dc7284096b0c10a624"
+        },
+        {
+          "file": "12_official_mlir_xtile.svg",
+          "sha256": "581306c81e98b286e5589ec626e4add252b283cd8004d52e50975767b323ff17"
+        },
+        {
+          "file": "13_next_steps.svg",
+          "sha256": "0ef61deb41fb9581a5d9e5750c22cfa5fa8b00584df04bfed692fb2923130377"
+        }
+      ]
+    },
+    "summary": {
+      "total": 13,
+      "passed": 13,
+      "warnings": 0,
+      "errors": 0,
+      "file_errors": 0,
+      "file_warnings": 0,
+      "project_errors": 0,
+      "project_warnings": 0
+    },
+    "categories": {
+      "blocking": {
+        "count": 0,
+        "issues": []
+      },
+      "introduced": {
+        "count": 0,
+        "issues": []
+      },
+      "inherited": {
+        "count": 0,
+        "issues": []
+      },
+      "source-import": {
+        "count": 0,
+        "summary": {
+          "warning_count": 0,
+          "by_code": {}
+        }
+      }
+    }
+  },
+  "resources": {
+    "unresolved_template_tokens": [],
+    "fonts": {
+      "stacks": [
+        "Consolas, monospace",
+        "Microsoft YaHei, Arial, sans-serif",
+        "SimSun, Georgia, serif"
+      ],
+      "generic_only_stacks": [],
+      "unsafe_exported_faces": []
+    },
+    "images": {
+      "data_uri": 0,
+      "local": 0,
+      "external": 0,
+      "external_references": []
+    }
+  },
+  "export_policy": {
+    "project_svg_contract": "strict",
+    "dangerous_normalization_count": 0
+  },
+  "deck_motion": {
+    "kiosk": false,
+    "transition": {
+      "effect": "fade",
+      "effect_options": {},
+      "duration": 0.4,
+      "auto_advance": null,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "effect_request": null,
+      "duration": 0.5,
+      "stagger": 0.2,
+      "trigger": "after-previous"
+    },
+    "cli_overrides": {
+      "transition": false,
+      "transition_duration": false,
+      "auto_advance": false,
+      "transition_sound": false,
+      "animation": false,
+      "animation_duration": false,
+      "animation_stagger": false,
+      "animation_trigger": false
+    },
+    "narration_timings": false
+  },
+  "backup_path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/backup/20261221_165954/svg_output",
+  "conversion_trace_path": null
+}

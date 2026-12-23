@@ -1850,6 +1850,8 @@ CpuCompiler::CompileCpuExecutable(
   ThunkEmitter thunk_emitter(ir_emitter2, *GetCompilationThreadPool(),
                              *assignment, target_machine_features, *module,
                              thunk_emitter_options);
+           
+  //具体的方法调用在thunk_emmitter里面，前面的nested_ir_emitter和ir_emitter2只是声明并在thunk_emmitter中引用，所以要看thunk_emitter里面的EmitEntryComputation方法
   TF_ASSIGN_OR_RETURN(ThunkSequence thunks,
                       thunk_emitter.EmitEntryComputation(*module));
   //用来存已经生成的kernel
@@ -1869,6 +1871,7 @@ CpuCompiler::CompileCpuExecutable(
     };
     std::string thunks_ir = absl::StrJoin(kernels, "\n", thunk_kernel_fmt);
 
+    //llvm_module + kernels
     ir_module_string = absl::StrCat(emitter2_ir, "\n", thunks_ir);
   }
 
@@ -1877,6 +1880,7 @@ CpuCompiler::CompileCpuExecutable(
     TF_RETURN_IF_ERROR(VerifyLlvmModule(*module.getModuleUnlocked()));
   }
 
+  
   // Some kernels have to be compiled separately because they have
   // extra backend options.
   int num_extra_functions = 0;

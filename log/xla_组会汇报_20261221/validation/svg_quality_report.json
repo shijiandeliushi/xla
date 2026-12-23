@@ -1,0 +1,860 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "canonical_authoring": true,
+  "target": "/home/xianghonghui/xla/log/xla_组会汇报_20261221",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "78c10e6d17a722aa0544354db3fe3888a429471f8c8aebfc38038877a3976fd6",
+    "file_count": 10,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "ca8d42a37c6cecb5b2d208dab6521d58a030006393ea18734b064511131142e6"
+      },
+      {
+        "file": "02_scope_platform.svg",
+        "sha256": "b3113ed05b49870506b81821586e09d00282c50669d82c71ab05f1504aa386eb"
+      },
+      {
+        "file": "03_technical_route.svg",
+        "sha256": "20bbf51c7feefb43ab09d2aa7f6e3b0fc1cac816a2705b444176c762d537bdd1"
+      },
+      {
+        "file": "04_qwen3_moe_hlo.svg",
+        "sha256": "4503826863881b08d5cc229cc8362a63db04f778409d63c58576ea34b350ea56"
+      },
+      {
+        "file": "05_cross_compile_phytium.svg",
+        "sha256": "876dac840c668180240e111e6e5ea3eb32d600d5347a1366afde5d13a3449f74"
+      },
+      {
+        "file": "06_e2e_result.svg",
+        "sha256": "8782ee8db78b27c989986ea526673c6570ae7fcef61992ef1009ba1b4d6514ef"
+      },
+      {
+        "file": "07_cpu_backend_flow.svg",
+        "sha256": "77aaf26ee138eb79912541a074ffc3ae4d00d700f8c55062a8f26fe7bb1db129"
+      },
+      {
+        "file": "08_compile_cpu_executable.svg",
+        "sha256": "6991239e94bf33e53e781ff978888fa70dad57ce12320c38e6ba08d8461f53f5"
+      },
+      {
+        "file": "09_llvm_module_and_kernels.svg",
+        "sha256": "5a368fef828013b579c38ed0d8de795831c501b90dadb918c43b7ddf5eab5144"
+      },
+      {
+        "file": "10_official_mlir_xtile.svg",
+        "sha256": "0714a02dd57df48f2c7774da00ea2f65d68eaa9aafaebd3d415c731e82cfd410"
+      }
+    ]
+  },
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "warnings": 0,
+    "errors": 0,
+    "file_errors": 0,
+    "file_warnings": 0,
+    "project_errors": 0,
+    "project_warnings": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 0,
+      "issues": []
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {
+      "#D5D9DE": [
+        "10_official_mlir_xtile.svg"
+      ],
+      "#EBEEF2": [
+        "10_official_mlir_xtile.svg"
+      ],
+      "#F1EEEB": [
+        "10_official_mlir_xtile.svg"
+      ]
+    },
+    "fonts": {},
+    "sizes": {
+      "62": [
+        "01_cover.svg"
+      ],
+      "78": [
+        "01_cover.svg"
+      ],
+      "92": [
+        "01_cover.svg"
+      ]
+    }
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 10,
+    "totals": {
+      "text_elements": 188,
+      "image_placements": 0,
+      "shaped_clips": 0,
+      "nested_crops": 0,
+      "icons": 11,
+      "svg_geometry_elements": 91,
+      "preset_shapes": 0,
+      "expressive_preset_shapes": 0,
+      "page_frame_elements": 12,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "shaped_clips": 0,
+      "icons": 5,
+      "presets": 0,
+      "expressive_presets": 0,
+      "charts": 0,
+      "tables": 1,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 9,
+    "relationship_none_pages": 1,
+    "relationship_unparsed_pages": 0,
+    "geometry_elements": {
+      "circle": 1,
+      "ellipse": 14,
+      "line": 18,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 58
+    },
+    "preset_names": {},
+    "expressive_preset_names": {},
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 1
+    },
+    "image_fit_modes": {
+      "meet": 0,
+      "slice": 0,
+      "none": 0
+    },
+    "image_page_max_frame_share_range": []
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "diagnostics": [],
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 16,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 6,
+              "circle": 1,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 3,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 16,
+        "tspan_elements": 2,
+        "sparse_typography_sizes": {
+          "62": 1,
+          "78": 1,
+          "92": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "ca8d42a37c6cecb5b2d208dab6521d58a030006393ea18734b064511131142e6"
+    },
+    {
+      "file": "02_scope_platform.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/02_scope_platform.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 21,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 3,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 21,
+        "tspan_elements": 5
+      },
+      "passed": true,
+      "source_sha256": "b3113ed05b49870506b81821586e09d00282c50669d82c71ab05f1504aa386eb"
+    },
+    {
+      "file": "03_technical_route.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/03_technical_route.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 5,
+              "circle": 0,
+              "ellipse": 4,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 4,
+        "overlapping_root_bounds": [
+          "<g id=\"p03-title\"> data-pptx-bounds overlaps <g id=\"p03-framework\"> data-pptx-bounds by 1168.0px x 6.0px"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "20bbf51c7feefb43ab09d2aa7f6e3b0fc1cac816a2705b444176c762d537bdd1"
+    },
+    {
+      "file": "04_qwen3_moe_hlo.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/04_qwen3_moe_hlo.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 1,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 5,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, monospace",
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 10
+      },
+      "passed": true,
+      "source_sha256": "4503826863881b08d5cc229cc8362a63db04f778409d63c58576ea34b350ea56"
+    },
+    {
+      "file": "05_cross_compile_phytium.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/05_cross_compile_phytium.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 20,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 3,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 5,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, monospace",
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 20,
+        "tspan_elements": 7
+      },
+      "passed": true,
+      "source_sha256": "876dac840c668180240e111e6e5ea3eb32d600d5347a1366afde5d13a3449f74"
+    },
+    {
+      "file": "06_e2e_result.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/06_e2e_result.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 16,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 2,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 5,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, monospace",
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 16,
+        "tspan_elements": 8
+      },
+      "passed": true,
+      "source_sha256": "8782ee8db78b27c989986ea526673c6570ae7fcef61992ef1009ba1b4d6514ef"
+    },
+    {
+      "file": "07_cpu_backend_flow.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/07_cpu_backend_flow.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 19,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 6,
+              "circle": 0,
+              "ellipse": 5,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 19,
+        "tspan_elements": 2
+      },
+      "passed": true,
+      "source_sha256": "77aaf26ee138eb79912541a074ffc3ae4d00d700f8c55062a8f26fe7bb1db129"
+    },
+    {
+      "file": "08_compile_cpu_executable.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/08_compile_cpu_executable.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 20,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 7,
+              "circle": 0,
+              "ellipse": 5,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 20,
+        "tspan_elements": 18
+      },
+      "passed": true,
+      "source_sha256": "6991239e94bf33e53e781ff978888fa70dad57ce12320c38e6ba08d8461f53f5"
+    },
+    {
+      "file": "09_llvm_module_and_kernels.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/09_llvm_module_and_kernels.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 2,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, monospace",
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 9
+      },
+      "passed": true,
+      "source_sha256": "5a368fef828013b579c38ed0d8de795831c501b90dadb918c43b7ddf5eab5144"
+    },
+    {
+      "file": "10_official_mlir_xtile.svg",
+      "path": "/home/xianghonghui/xla/log/xla_组会汇报_20261221/svg_output/10_official_mlir_xtile.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 32,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 11,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 10,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Georgia, serif"
+        ],
+        "text_elements": 32,
+        "tspan_elements": 4,
+        "contextual_values": {
+          "colors": [
+            "#D5D9DE",
+            "#EBEEF2",
+            "#F1EEEB"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "0714a02dd57df48f2c7774da00ea2f65d68eaa9aafaebd3d415c731e82cfd410"
+    }
+  ]
+}

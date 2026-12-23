@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="cover" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p01-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <circle id="p01-disc" data-pptx-role="decoration" cx="1110" cy="360" r="330" fill="#F3F6FA"/>
+  <rect id="p01-accent" data-pptx-role="decoration" x="56" y="150" width="96" height="6" fill="#D97706"/>
+
+  <g id="p01-title" data-pptx-bounds="56 120 760 230" fill="#143D63">
+    <text x="56" y="176" font-size="18">组会汇报 · 2026-12-21</text>
+    <text x="56" y="262" font-family="SimSun, Georgia, serif" font-size="42">基于国产处理器的<tspan x="56" dy="58">XLA 编译器优化研究</tspan></text>
+  </g>
+
+  <g id="p01-meta" data-pptx-bounds="56 380 760 160">
+    <text x="56" y="428" font-family="SimSun, Georgia, serif" font-size="32" fill="#1F2933">近期工作汇报 · 阶段性进展</text>
+    <text x="56" y="484" font-size="24" fill="#5A6B7B">从 JAX 生成 HLO 到飞腾派端到端跑通，<tspan x="56" dy="34">并梳理 XLA CPU 后端代码路径</tspan></text>
+  </g>
+
+  <g id="p01-tags" data-pptx-bounds="56 540 620 46">
+    <rect x="56" y="540" width="150" height="38" rx="19" fill="#F3F6FA" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="131" y="566" font-size="18" fill="#143D63" text-anchor="middle">XLA CPU 后端</text>
+    <rect x="216" y="540" width="92" height="38" rx="19" fill="#F3F6FA" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="262" y="566" font-size="18" fill="#143D63" text-anchor="middle">飞腾派</text>
+    <rect x="318" y="540" width="150" height="38" rx="19" fill="#F3F6FA" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="393" y="566" font-size="18" fill="#143D63" text-anchor="middle">HLO → LLVM IR</text>
+    <rect x="478" y="540" width="164" height="38" rx="19" fill="#F3F6FA" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="560" y="566" font-size="18" fill="#143D63" text-anchor="middle">codegen 优化</text>
+  </g>
+
+  <g id="p01-stats" data-pptx-bounds="820 130 404 480" text-anchor="middle">
+    <text x="1022" y="238" font-size="92" font-weight="bold" fill="#143D63">29</text>
+    <text x="1022" y="292" font-size="18" fill="#5A6B7B">个 dot · Qwen3-MoE 单层</text>
+    <text x="1022" y="386" font-size="62" font-weight="bold" fill="#143D63">11.29 GiB</text>
+    <text x="1022" y="422" font-size="18" fill="#5A6B7B">首跑内存账本（优化前 HLO）</text>
+    <text x="1022" y="534" font-size="78" font-weight="bold" fill="#D97706">3.74 s</text>
+    <text x="1022" y="588" font-size="18" fill="#5A6B7B">轻量版 CPU 编译 + 执行</text>
+  </g>
+
+  <g id="p01-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">01 / 13</text>
+  </g>
+</svg>

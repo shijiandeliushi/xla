@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p03-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p03-title" data-pptx-bounds="56 40 1168 130">
+    <text x="56" y="74" font-size="18" fill="#143D63">01 / 技术路线</text>
+    <text x="56" y="128" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">技术路线：一次导出，反复在本地与板上验证</text>
+    <line x1="56" y1="156" x2="1224" y2="156" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p03-framework" data-pptx-bounds="56 164 1168 44">
+    <text x="56" y="194" font-size="24" fill="#1F2933">框架选择：JAX + XLA（xla_venv 已配置）</text>
+  </g>
+
+  <g id="p03-step1" data-pptx-bounds="56 210 1168 104">
+    <rect x="56" y="210" width="1168" height="104" rx="24" fill="#F3F6FA"/>
+    <ellipse cx="96" cy="262" rx="22" ry="22" fill="#143D63"/>
+    <text x="96" y="269" font-size="18" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="140" y="240" font-size="24" font-weight="bold" fill="#143D63">框架导出 HLO</text>
+    <text x="140" y="272" font-size="24" fill="#1F2933">JAX + jaxlib 0.6.2 内嵌 XLA；产出 before_optimizations.txt<tspan x="140" dy="30">带 metadata 可回溯 python 行号；框架只用这一次</tspan></text>
+  </g>
+
+  <g id="p03-step2" data-pptx-bounds="56 324 1168 104">
+    <rect x="56" y="324" width="1168" height="104" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <ellipse cx="96" cy="376" rx="22" ry="22" fill="#143D63"/>
+    <text x="96" y="383" font-size="18" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="140" y="354" font-size="24" font-weight="bold" fill="#143D63">本地编译与观察</text>
+    <text x="140" y="386" font-size="24" fill="#1F2933">x86 上 Bazel 编译/分析；导出优化后 HLO、buffer-assignment、<tspan x="140" dy="30">memory-usage-report、HTML 计算图与 LLVM IR</tspan></text>
+  </g>
+
+  <g id="p03-step3" data-pptx-bounds="56 438 1168 104">
+    <rect x="56" y="438" width="1168" height="104" rx="24" fill="#F3F6FA"/>
+    <ellipse cx="96" cy="490" rx="22" ry="22" fill="#143D63"/>
+    <text x="96" y="497" font-size="18" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="140" y="468" font-size="24" font-weight="bold" fill="#143D63">飞腾派验证</text>
+    <text x="140" y="500" font-size="24" fill="#1F2933">交叉编译 run_hlo_module 上传板卡；CPU runner 编译执行，<tspan x="140" dy="30">默认以 Interpreter 为参考做数值对照</tspan></text>
+  </g>
+
+  <g id="p03-step4" data-pptx-bounds="56 552 1168 104">
+    <rect x="56" y="552" width="1168" height="104" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <ellipse cx="96" cy="604" rx="22" ry="22" fill="#143D63"/>
+    <text x="96" y="611" font-size="18" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="140" y="582" font-size="24" font-weight="bold" fill="#143D63">对比与迭代</text>
+    <text x="140" y="614" font-size="24" fill="#1F2933">看 compiled and ran 时间与 IR 变化；<tspan x="140" dy="30">改 emitter → 重编 XLA → 生成 ARM 机器码 → 上板对比基线</tspan></text>
+  </g>
+
+  <g id="p03-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">03 / 10</text>
+  </g>
+</svg>

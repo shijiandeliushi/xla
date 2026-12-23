@@ -1,0 +1,76 @@
+{
+  "primary_language": "zh-CN",
+  "canvas": "ppt169",
+  "audience": "课题组老师与同学（熟悉编译器与机器学习，对 XLA 有基本了解但未跟进具体进展）",
+  "communication_intent": "汇报近期围绕国产飞腾处理器的 XLA CPU 后端开展的工作：讲清技术路线、已完成的端到端验证与代码梳理，对函数代码的分析、思路",
+  "audience_outcome": "听完能复述研究主线，知道目前跑通到哪一步、关键数据与卡点，并对下一步优化方向形成共识",
+  "core_message": "已完成 Qwen3-MoE HLO 生成、飞腾派 run_hlo_module 端到端跑通与 XLA CPU 后端代码梳理，下一步聚焦 dot tile 与 rsqrt NEON 等 codegen 优化",
+  "delivery_context": "组会现场汇报，约 10–15 分钟主讲，16:9 投影",
+  "artifact_afterlife": "会后留档，作为后续进展对比与阶段汇报的素材",
+  "content_divergence": "严格贴着文档来",
+  "delivery_purpose": "balanced",
+  "page_count": "11-13",
+  "mode": "custom",
+  "mode_behavior": "以 narrative 的问题链组织主线：为什么做→完成到哪一步→观察到什么→下一步；页面标题保持就事论事，但每章开头用一句问题或判断带入。",
+  "visual_style": "soft-rounded",
+  "color": {
+    "name": "工程蓝与琥珀",
+    "palette": {
+      "background": "#FFFFFF",
+      "secondary_bg": "#F3F6FA",
+      "primary": "#143D63",
+      "accent": "#D97706",
+      "secondary_accent": "#4F86B8",
+      "body_text": "#1F2933"
+    }
+  },
+  "icons": "chunk-filled",
+  "typography": {
+    "name": "宋体 + 微软雅黑",
+    "heading": {
+      "css": "serif",
+      "english": "Georgia",
+      "primary": "SimSun",
+      "sample_primary": "",
+      "sample_english": ""
+    },
+    "body": {
+      "css": "sans-serif",
+      "english": "Arial",
+      "primary": "Microsoft YaHei",
+      "sample_primary": "",
+      "sample_english": ""
+    },
+    "body_size": 24,
+    "sizes": {
+      "title": 42,
+      "subtitle": 32,
+      "annotation": 18
+    },
+    "note": "",
+    "body_size_unit": "px"
+  },
+  "image_usage": [
+    "ai"
+  ],
+  "image_notes": "本套不使用图片素材；流程示意、对比表与代码框全部用原生 SVG 图形与等宽文本绘制。",
+  "image_strategy": {
+    "name": "数字界面渲染",
+    "rendering": "custom",
+    "visual": "深色数字仪表盘式的界面表面，发光边线与柔和玻璃层叠",
+    "mood": "像高性能计算监控台的夜间模式，专注而冷静",
+    "behavior": "由 digital-dashboard 负责深色界面与轻微发光，glassmorphism 负责半透明面板与边缘光；色块冷蓝为主，信号橙仅做重点提示。"
+  },
+  "image_ai_path": "auto",
+  "proactive_speaker_notes": true,
+  "proactive_custom_animations": true,
+  "proactive_narration_audio": false,
+  "generation_mode": "continuous",
+  "refine_spec": false,
+  "design_spec_depth": "brief",
+  "stage": "final",
+  "status": "confirmed",
+  "stage1_sha256": "4ce1a484a88a8094703c07e62db5314c2a35b8cefbd3a8978eabd95ef661915a",
+  "selection_sha256": "dbbb728b8033ff8c34a3b818c8448c28eebfe721bc26b40b07e4c42441980c51",
+  "confirmed_at": "2026-12-21T16:43:51"
+}

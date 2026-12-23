@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p02-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="p02-title" data-pptx-bounds="56 36 1168 160">
+    <text x="56" y="70" font-size="18" fill="#143D63">01 / 目标与平台</text>
+    <text font-size="42" font-family="SimSun, Georgia, serif" fill="#143D63" x="56" y="122">这次优化从哪里切入：</text><text font-size="42" font-family="SimSun, Georgia, serif" fill="#143D63" x="56" y="172">HLO → LLVM IR 的 codegen 段</text><line x1="56" y1="188" x2="1224" y2="188" stroke="#D9E1EA" stroke-width="1" />
+  </g>
+
+  <g id="p02-target" data-pptx-bounds="56 214 620 200">
+    <rect x="56" y="214" width="620" height="200" rx="24" fill="#F3F6FA" />
+    
+  <g transform="translate(84, 232) scale(2.5)" fill="#4F86B8">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4ZM6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8Z" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0ZM2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8Z" />
+  </g>
+    <text x="136" y="260" font-size="24" font-weight="bold" fill="#143D63">研究对象</text>
+    <text x="84" y="318" font-family="SimSun, Georgia, serif" font-size="32" fill="#143D63">优化后 HLO → LLVM IR</text>
+    <text x="84" y="366" font-size="24" fill="#1F2933">codegen 段；开发机 x86 6 核 12 线程</text>
+    <text x="84" y="402" font-size="18" fill="#5A6B7B">保留 CPU 检测、交叉编译配置、XNNPACK SME patch</text>
+  </g>
+
+  <g id="p02-route" data-pptx-bounds="56 430 620 220">
+    <rect x="56" y="430" width="620" height="220" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1" />
+    
+  <g transform="translate(84, 448) scale(2.5)" fill="#143D63">
+    <path d="M5 4.79198C5.88295 4.4062 6.5 3.52516 6.5 2.5C6.5 1.11929 5.38071 0 4 0C2.61929 0 1.5 1.11929 1.5 2.5C1.5 3.52516 2.11705 4.4062 3 4.79198V11.208C2.11705 11.5938 1.5 12.4748 1.5 13.5C1.5 14.8807 2.61929 16 4 16C5.38071 16 6.5 14.8807 6.5 13.5C6.5 12.4748 5.88295 11.5938 5 11.208V9H13V4.79198C13.883 4.4062 14.5 3.52516 14.5 2.5C14.5 1.11929 13.3807 0 12 0C10.6193 0 9.5 1.11929 9.5 2.5C9.5 3.52516 10.117 4.4062 11 4.79198V7H5V4.79198Z" />
+  </g>
+    <text x="136" y="476" font-size="24" font-weight="bold" fill="#143D63">两种落地方式 → 当前选择</text>
+    <text x="84" y="520" font-size="24" fill="#1F2933">当前选择：先试 ②（板上编译 + 运行）</text>
+    <text font-size="18" fill="#5A6B7B" x="84" y="552">① 本地：ARM .o 序列化 → 交叉链接 → 上板</text><text font-size="18" fill="#5A6B7B" x="84" y="578">② 板上：交叉编译 aarch64</text><text font-size="18" fill="#5A6B7B" x="84" y="604">run_hlo_module → 板上编译 + 运行</text><text font-size="18" fill="#5A6B7B" x="84" y="630">迭代环：改 emitter → 重编 XLA → ARM 机器码 → 上板对比</text></g>
+
+  <g id="p02-platform" data-pptx-bounds="700 214 524 436">
+    <rect x="700" y="214" width="524" height="436" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1" />
+    
+  <g transform="translate(728, 232) scale(2.5)" fill="#143D63">
+    <path d="M6 10V6H10V10H6Z" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M3 2V0H5V2H7V0H9V2H11V0H13V2H14V3H16V5H14V7H16V9H14V11H16V13H14V14H13V16H11V14H9V16H7V14H5V16H3V14H2V13H0V11H2V9H0V7H2L2 5H0V3H2L2 2H3ZM4 4V12H12V4H4Z" />
+  </g>
+    <text x="780" y="260" font-size="24" font-weight="bold" fill="#143D63">目标平台：飞腾派</text>
+    <text x="728" y="296" font-size="18" fill="#5A6B7B">lscpu 摘要</text>
+    <text x="728" y="344" font-size="18" fill="#5A6B7B">架构</text>
+    <text x="820" y="344" font-size="24" fill="#1F2933">aarch64</text>
+    <text x="728" y="410" font-size="18" fill="#5A6B7B">核心</text>
+    <text font-size="24" fill="#1F2933" x="820" y="410">4 核：2×FTC664 1.8 GHz</text><text font-size="24" fill="#1F2933" x="820" y="440">+ 2×FTC310 1.5 GHz</text><text x="728" y="510" font-size="18" fill="#5A6B7B">指令集</text>
+    <text x="820" y="510" font-size="24" fill="#1F2933">NEON/asimd，无 SVE</text>
+    <text x="728" y="580" font-size="18" fill="#5A6B7B">NUMA</text>
+    <text x="820" y="580" font-size="24" fill="#1F2933">无 NUMA 节点</text>
+  </g>
+
+  <g id="p02-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">02 / 10</text>
+  </g>
+</svg>

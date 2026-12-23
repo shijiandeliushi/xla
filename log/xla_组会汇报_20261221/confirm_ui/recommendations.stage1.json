@@ -1,0 +1,20 @@
+{
+  "stage": "stage1",
+  "lang": "zh",
+  "primary_language": "zh-CN",
+  "recommend": { "canvas": "ppt169" },
+  "audience": { "value": "课题组老师与同学（熟悉编译器与机器学习，对 XLA 有基本了解但未跟进具体进展）" },
+  "communication_intent": { "value": "汇报近期围绕国产飞腾处理器的 XLA CPU 后端开展的工作：讲清技术路线、已完成的端到端验证与代码梳理，以及下一步优化计划" },
+  "audience_outcome": { "value": "听完能复述研究主线，知道目前跑通到哪一步、关键数据与卡点，并对下一步优化方向形成共识" },
+  "core_message": { "value": "已完成 Qwen3-MoE HLO 生成、飞腾派 run_hlo_module 端到端跑通与 XLA CPU 后端代码梳理，下一步聚焦 dot tile 与 rsqrt NEON 等 codegen 优化" },
+  "delivery_context": { "value": "组会现场汇报，约 10–15 分钟主讲，16:9 投影" },
+  "artifact_afterlife": { "value": "会后留档，作为后续进展对比与阶段汇报的素材" },
+  "content_divergence": { "value": "" },
+  "template_options": {
+    "schema_version": 1,
+    "phase": "template",
+    "lang": "zh",
+    "default_mode": "free_design",
+    "explicit_workspace_roots": []
+  }
+}

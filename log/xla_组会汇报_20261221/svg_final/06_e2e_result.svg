@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p06-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="p06-title" data-pptx-bounds="56 40 1168 130">
+    <text x="56" y="74" font-size="18" fill="#143D63">03 / 端到端结果</text>
+    <text x="56" y="128" font-family="SimSun, Georgia, serif" font-size="42" fill="#143D63">首跑 OOM 与轻量版跑通：3.74 s 的背后</text>
+    <line x1="56" y1="156" x2="1224" y2="156" stroke="#D9E1EA" stroke-width="1" />
+  </g>
+
+  <g id="p06-oom" data-pptx-bounds="56 186 560 330">
+    <rect x="56" y="186" width="560" height="330" rx="24" fill="#F3F6FA" />
+    
+  <g transform="translate(84, 204) scale(2.5)" fill="#143D63">
+    <path d="M7 0V1.60002C7.32311 1.53443 7.65753 1.5 8 1.5C8.34247 1.5 8.67689 1.53443 9 1.60002V0H11V2.49963C11.8265 3.12041 12.4543 3.99134 12.7711 5H3.2289C3.5457 3.99134 4.17354 3.12041 5 2.49963V0H7Z" />
+    <path d="M0 7V9H3V10.4957L0.225279 11.2885L0.774721 13.2115L3.23189 12.5095C3.87194 14.5331 5.76467 16 8 16C10.2353 16 12.1281 14.5331 12.7681 12.5095L15.2253 13.2115L15.7747 11.2885L13 10.4957V9H16V7H9V12H7V7H0Z" />
+  </g>
+    <text x="136" y="232" font-size="24" font-weight="bold" fill="#143D63">首跑：被 OOM 杀死</text>
+    <text x="84" y="280" font-family="Consolas, monospace" font-size="18" fill="#143D63">qwen3_moe_layer.before_optimizations.txt</text>
+    <text x="84" y="306" font-size="18" fill="#5A6B7B">run_test_hlo_passes=true，iterations=1</text>
+    <text font-size="24" fill="#1F2933" x="84" y="342">real 29m44.778s / user 29m36.905s</text><text font-size="24" fill="#1F2933" x="84" y="372">最后已杀死；编译串行单核</text><text font-size="18" fill="#1F2933" x="84" y="400">内存账本：Total 12,120,190,197 B（11.29 GiB）</text><text font-size="18" fill="#1F2933" x="84" y="424">preallocated-temp 9.00 GiB（80%）</text><text font-size="18" fill="#1F2933" x="84" y="448">专家 gate/up/down 2.25 GiB（20%）</text></g>
+
+  <g id="p06-small" data-pptx-bounds="640 186 584 330">
+    <rect x="640" y="186" width="584" height="330" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1" />
+    
+  <g transform="translate(668, 204) scale(2.5)" fill="#143D63">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M14.6563 5.24291C15.4743 5.88358 16 6.8804 16 8C16 9.11964 15.4743 10.1165 14.6562 10.7572C14.7816 11.7886 14.4485 12.8652 13.6568 13.6569C12.8651 14.4486 11.7885 14.7817 10.7571 14.6563C10.1164 15.4743 9.1196 16 8 16C6.88038 16 5.88354 15.4743 5.24288 14.6562C4.21141 14.7817 3.13481 14.4485 2.34312 13.6568C1.55143 12.8652 1.2183 11.7886 1.34372 10.7571C0.525698 10.1164 0 9.1196 0 8C0 6.88038 0.525715 5.88354 1.34376 5.24288C1.21834 4.21141 1.55147 3.13481 2.34316 2.34312C3.13485 1.55143 4.21145 1.2183 5.24291 1.34372C5.88358 0.525698 6.8804 0 8 0C9.11964 0 10.1165 0.525732 10.7572 1.3438C11.7886 1.21838 12.8652 1.55152 13.6569 2.3432C14.4486 3.13488 14.7817 4.21146 14.6563 5.24291ZM12.2071 6.20711L10.7929 4.79289L7 8.58579L5.20711 6.79289L3.79289 8.20711L7 11.4142L12.2071 6.20711Z" />
+  </g>
+    <text x="720" y="232" font-size="24" font-weight="bold" fill="#143D63">轻量版跑通</text>
+    <text font-size="18" fill="#5A6B7B" x="668" y="258">qwen3_moe_layer_small.py（467 行 HLO）</text><text font-size="18" fill="#5A6B7B" x="668" y="282">8 专家 / top-4 / seq=16 / hidden=1024</text><text font-size="24" fill="#1F2933" x="668" y="320">CPU compiled and ran 3.74319s</text><text font-size="24" fill="#1F2933" x="668" y="350">Interpreter 65.7084s</text><text font-size="18" fill="#5A6B7B" x="668" y="382">Results on cpu and Interpreter are close enough</text><text font-size="18" fill="#5A6B7B" x="668" y="406">0/1 runs failed</text><text x="668" y="446" font-size="24" fill="#1F2933">real 2m14.956s / user 3m21.907s</text>
+    <text font-size="18" fill="#5A6B7B" x="668" y="474">执行阶段多核</text><text font-size="18" fill="#5A6B7B" x="668" y="502">日志：rsqrt.cc:179 Falling back to 1 / sqrt(x) for f32 false</text></g>
+
+  <g id="p06-callout" data-pptx-bounds="56 520 1168 120">
+    <rect x="56" y="520" width="1168" height="120" rx="24" fill="#F3F6FA" />
+    <rect x="56" y="544" width="8" height="72" rx="4" fill="#D97706" />
+    <text font-size="24" fill="#1F2933" x="92" y="562">原因：开发板内存不足；编译与运行内存峰值叠加；编译过程串行单核。</text><text font-size="24" fill="#1F2933" x="92" y="598">链路已跑通；当前计时含编译 + 执行，后续需要分离。</text></g>
+
+  <g id="p06-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">06 / 10</text>
+  </g>
+</svg>

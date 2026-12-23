@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p11-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p11-title" data-pptx-bounds="56 40 1168 130">
+    <text x="56" y="74" font-size="18" fill="#143D63">06 / CPU 后端走读</text>
+    <text x="56" y="128" font-family="SimSun, Georgia, serif" font-size="40" fill="#143D63">LLVM IR、kernel、Thunk：执行计划如何调用机器码</text>
+    <line x1="56" y1="156" x2="1224" y2="156" stroke="#D9E1EA" stroke-width="1"/>
+  </g>
+
+  <g id="p11-ir" data-pptx-bounds="56 186 320 150">
+    <rect x="56" y="186" width="320" height="150" rx="24" fill="#F3F6FA"/>
+    <text x="84" y="216" font-size="24" font-weight="bold" fill="#143D63">LLVM IR</text>
+    <text x="84" y="250" font-family="Consolas, monospace" font-size="18" fill="#143D63">.ir-no-opt.ll<tspan x="84" dy="22">.ir-with-opt.ll → .o</tspan></text>
+    <text x="84" y="298" font-size="18" fill="#5A6B7B">SSA 中间表示；发射器产出</text>
+  </g>
+
+  <g id="p11-arrows" data-pptx-bounds="376 246 440 28">
+    <line x1="382" y1="260" x2="402" y2="260" stroke="#4F86B8" stroke-width="2"/>
+    <polygon points="402,252 416,260 402,268" fill="#4F86B8"/>
+    <line x1="772" y1="260" x2="796" y2="260" stroke="#4F86B8" stroke-width="2"/>
+    <polygon points="796,252 810,260 796,268" fill="#4F86B8"/>
+  </g>
+
+  <g id="p11-kernel" data-pptx-bounds="416 186 350 150">
+    <rect x="416" y="186" width="350" height="150" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="444" y="216" font-size="24" font-weight="bold" fill="#143D63">kernel</text>
+    <text x="444" y="246" font-size="18" fill="#5A6B7B">Host Kernel ABI 函数</text>
+    <text x="444" y="270" font-family="Consolas, monospace" font-size="18" fill="#143D63">@dot.2_kernel</text>
+    <text x="444" y="296" font-size="18" fill="#5A6B7B">KernelSpec：名字 + slices<tspan x="444" dy="22">+ workgroups</tspan></text>
+  </g>
+
+  <g id="p11-thunk" data-pptx-bounds="806 186 418 150">
+    <rect x="806" y="186" width="418" height="150" rx="24" fill="#F3F6FA"/>
+    <text x="834" y="216" font-size="24" font-weight="bold" fill="#143D63">Thunk：KernelThunk</text>
+    <text x="834" y="246" font-size="18" fill="#5A6B7B">计划节点：kernel_name_ + buffer slices<tspan x="834" dy="22">ResolveFunction("dot.2_kernel")</tspan><tspan x="834" dy="22">→ 取函数指针 → 填 XLA_CPU_KernelArg</tspan><tspan x="834" dy="22">→ CallOnce/Launch</tspan></text>
+  </g>
+
+  <g id="p11-emit" data-pptx-bounds="56 352 574 140">
+    <rect x="56" y="352" width="574" height="140" rx="24" fill="#FFFFFF" stroke="#D9E1EA" stroke-width="1"/>
+    <text x="84" y="382" font-size="24" font-weight="bold" fill="#143D63">发射 = 代码生成</text>
+    <text x="84" y="414" font-size="24" fill="#1F2933">HLO → LLVM IR 函数 / 指令 / 循环</text>
+    <text x="84" y="444" font-size="18" fill="#5A6B7B">寄存器分配与指令选择由 LLVM 完成</text>
+  </g>
+
+  <g id="p11-modules" data-pptx-bounds="650 352 574 140">
+    <rect x="650" y="352" width="574" height="140" rx="24" fill="#F3F6FA"/>
+    <text x="678" y="382" font-size="24" font-weight="bold" fill="#143D63">主 llvm_module 与 kernels</text>
+    <text x="678" y="412" font-size="18" fill="#5A6B7B">主模块：嵌套计算 + IrEmitter2 host kernel + 小常量<tspan x="678" dy="22">kernels 向量：各独立 kernel 模块</tspan><tspan x="678" dy="22">全部 IR = 主模块（切分）∪ kernels</tspan><tspan x="678" dy="22">（另有 extra backend-option 拆出模块）</tspan></text>
+  </g>
+
+  <g id="p11-produce" data-pptx-bounds="56 506 1168 140">
+    <rect x="56" y="506" width="1168" height="140" rx="24" fill="#F3F6FA"/>
+    <text x="84" y="538" font-size="24" font-weight="bold" fill="#143D63">EmitEntryComputation 同时产出 thunks 与 kernels</text>
+    <text x="84" y="574" font-size="24" fill="#1F2933">elementwise / dot 直接存；fusion 经 parallel_fusion_emitter 异步<tspan x="84" dy="30">ConsumeKernels 等待并移出 kernels</tspan></text>
+  </g>
+
+  <g id="p11-footer" data-pptx-bounds="56 676 1168 28" fill="#5A6B7B" font-size="14">
+    <text x="56" y="696">基于国产处理器的 XLA 编译器优化研究 · 组会汇报</text>
+    <text x="1224" y="696" text-anchor="end">11 / 13</text>
+  </g>
+</svg>
