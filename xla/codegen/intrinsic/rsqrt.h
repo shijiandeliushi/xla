@@ -40,6 +40,11 @@ class Rsqrt : public Intrinsic<Rsqrt> {
     // IR.
     std::vector<std::vector<Type>> supported_types = {{Type::S(F32)},
                                                       {Type::S(F64)}};
+    if (absl::StrContains(features, "+neon")) {
+      supported_types.push_back({Type::V(F32, 2)});
+      supported_types.push_back({Type::V(F32, 4)});
+      supported_types.push_back({Type::V(F64, 2)});
+    }
     if (absl::StrContains(features, "+avx")) {
       supported_types.push_back({Type::V(F32, 8)});
     }
@@ -55,9 +60,14 @@ class Rsqrt : public Intrinsic<Rsqrt> {
   // Creates an LLVM function that computes the reciprocal square root
   // (1/sqrt(x)) with high precision (within 1 ULP). Uses the hardware rsqrt
   // intrinsic as initial guess followed by some Newton-Raphson iterations.
+  // On x86 the fast path requires AVX (and AVX512 for F64 and 16-wide F32).
+  // On AArch64 the fast path uses the NEON FRSQRTE instruction as the initial
+  // estimate for scalar and NEON-width vector types, then refines it with
+  // FRSQRTS Newton-Raphson steps. Other fast paths use the generic
+  // Newton-Raphson implementation. Unsupported target/type combinations fall
+  // back to 1 / sqrt(x).
   // Based on Eigen's implementations, with some modifications:
   // https://eigen.tuxfamily.org/dox-devel/arch_2AVX512_2MathFunctions_8h_source.html
-  // Assumes AVX512 is available for F64 and <16 x float> inputs.
   static absl::StatusOr<llvm::Function*> CreateDefinition(
       llvm::Module* module, const IntrinsicOptions& options, Type type);
 };

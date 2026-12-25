@@ -373,7 +373,9 @@ llvm::Error IrCompiler::RunIrPasses(llvm::Module& module,
     } else {
       device_type = xla::codegen::intrinsics::DeviceType::kIntelCpu;
     }
-  } else if (target_triple.isAArch64() || target_triple.isARM()) {
+  } else if (target_triple.isAArch64()) {
+    device_type = xla::codegen::intrinsics::DeviceType::kAArch64Cpu;
+  } else if (target_triple.isARM()) {
     device_type = xla::codegen::intrinsics::DeviceType::kArmCpu;
   } else {
     LOG(FATAL) << "Unsupported CPU type: " << target_triple.str();

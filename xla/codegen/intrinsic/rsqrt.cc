@@ -31,6 +31,7 @@ limitations under the License.
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Intrinsics.h"
+#include "llvm/IR/IntrinsicsAArch64.h"
 #include "llvm/IR/IntrinsicsX86.h"
 #include "llvm/IR/LLVMContext.h"
 #include "llvm/IR/Module.h"
@@ -47,6 +48,17 @@ namespace {
 llvm::Value* PMAdd(llvm::IRBuilder<>& builder, llvm::Value* x, llvm::Value* y,
                    llvm::Value* z) {
   return builder.CreateFAdd(builder.CreateFMul(x, y), z);
+}
+
+bool IsAArch64RsqrtTypeSupported(const Type& type) {
+  const size_t vector_width = type.vector_width().value_or(1);
+  if (type.element_type() == F32) {
+    return vector_width == 1 || vector_width == 2 || vector_width == 4;
+  }
+  if (type.element_type() == F64) {
+    return vector_width == 1 || vector_width == 2;
+  }
+  return false;
 }
 }  // namespace
 
@@ -66,6 +78,26 @@ static llvm::Value* NewtonRaphsonRsqrtIteration(llvm::IRBuilder<>& builder,
     llvm::Value* half_r = builder.CreateFMul(inv_sqrt, minus_half);
     llvm::Value* h_n = PMAdd(builder, r2, inv_sqrt, minus_one);
     inv_sqrt = PMAdd(builder, half_r, h_n, inv_sqrt);
+  }
+  return inv_sqrt;
+}
+
+static llvm::Value* FRSQRTSRsqrtIteration(llvm::IRBuilder<>& builder,
+                                          llvm::Value* x, llvm::Value* guess,
+                                          llvm::Type* type, int steps) {
+  // FRSQRTS(a, b) computes (3 - a * b) / 2. With a = x * y and b = y,
+  // y * FRSQRTS(x * y, y) is one Newton-Raphson refinement step for rsqrt.
+  llvm::Module* module = builder.GetInsertBlock()->getModule();
+  llvm::Function* frsqrts_intrinsic =
+      llvm::Intrinsic::getOrInsertDeclaration(
+          module, llvm::Intrinsic::aarch64_neon_frsqrts, {type});
+  llvm::Value* inv_sqrt = guess;
+  for (int step = 0; step < steps; ++step) {
+    llvm::Value* x_times_inv_sqrt = builder.CreateFMul(x, inv_sqrt);
+    std::vector<llvm::Value*> args = {x_times_inv_sqrt, inv_sqrt};
+    llvm::Value* refinement =
+        builder.CreateCall(frsqrts_intrinsic, args, "frsqrts");
+    inv_sqrt = builder.CreateFMul(inv_sqrt, refinement);
   }
   return inv_sqrt;
 }
@@ -169,17 +201,23 @@ absl::StatusOr<llvm::Function*> Rsqrt::CreateDefinition(
   llvm::BasicBlock* entry_bb = llvm::BasicBlock::Create(context, "entry", func);
   builder.SetInsertPoint(entry_bb);
 
-  // Rsqrt is not portable across all CPUs, so we fall back to 1 / sqrt(x) if
-  // 1. The user explicitly requested it, or
-  // 2. The target CPU does not support AVX512F for F64, or
-  // 3. The target CPU does not support AVX for F32.
+  // Rsqrt is not portable across all CPUs. Use a target-specific fast path
+  // when available, otherwise fall back to 1 / sqrt(x):
+  // - x86: SSE/AVX/AVX512 approximate rsqrt instructions.
+  // - AArch64 NEON: FRSQRTE for the initial estimate and FRSQRTS for each
+  //   Newton-Raphson refinement step.
+  // Also fall back if the user explicitly disabled platform-dependent math.
+  const bool is_aarch64_fast_path =
+      options.device_type == DeviceType::kAArch64Cpu &&
+      options.Contains("+neon") && IsAArch64RsqrtTypeSupported(type);
+  const bool is_x86_fast_path =
+      !is_aarch64_fast_path && options.Contains("+avx") &&
+      (type.element_type() != F64 || options.Contains("+avx512f"));
   if (options.disable_platform_dependent_math ||
-      (type.element_type() == F64 && !options.Contains("+avx512f")) ||
-      !options.Contains("+avx")) {
+      (!is_aarch64_fast_path && !is_x86_fast_path)) {
     LOG_EVERY_N(INFO, 1000) << "Falling back to 1 / sqrt(x) for " << type.name()
                             << " " << options.disable_platform_dependent_math;
-    // We can't use the same approximation algorithm for F64 without AVX512 or
-    // anything non-x86 and without avx.
+    // No supported hardware approximation is available for this target/type.
     llvm::Value* one = llvm::ConstantFP::get(input_type, 1.0);
     llvm::Value* sqrt_x =
         builder.CreateUnaryIntrinsic(llvm::Intrinsic::sqrt, x);
@@ -188,22 +226,44 @@ absl::StatusOr<llvm::Function*> Rsqrt::CreateDefinition(
     return func;
   }
 
-  RsqrtIntrinsic rsqrt_intrinsic = input_type->getScalarType()->isFloatTy()
-                                       ? RsqrtIntrinsic::ForF32(num_elements)
-                                       : RsqrtIntrinsic::ForF64(num_elements);
-  llvm::Value* y_approx = rsqrt_intrinsic.CreateCall(builder, x);
+  llvm::Value* y_approx;
+  size_t num_steps;
+  if (is_aarch64_fast_path) {
+    llvm::Function* rsqrt_intrinsic =
+        llvm::Intrinsic::getOrInsertDeclaration(
+            module, llvm::Intrinsic::aarch64_neon_frsqrte, {input_type});
+    std::vector<llvm::Value*> args = {x};
+    y_approx = builder.CreateCall(rsqrt_intrinsic, args, "y_approx");
 
-  // Eigen only does 1 step for F32, but that only gives within 2 ULPs and we
-  // are targeting 1. AMD's SSE/AVX rsqrt intrinsics are more accurate; their
-  // avx512f intrinsics have the same accuracy as Intel's avx512f intrinsics.
-  const bool using_avx512 =
-      options.Contains("+avx512f") &&
-      (type.element_type() == F64 ||
-       (type.element_type() == F32 && type.vector_width().value_or(1) > 8));
-  const bool is_amd = options.device_type == DeviceType::kAmdCpu;
-  const size_t num_steps = (is_amd && !using_avx512) ? 1 : 2;
-  llvm::Value* refined_result =
-      NewtonRaphsonRsqrtIteration(builder, x, y_approx, input_type, num_steps);
+    // FRSQRTE is a low-precision initial estimate. FRSQRTS performs one
+    // Newton-Raphson refinement step directly. F32 (24-bit mantissa) needs
+    // three steps and F64 (53-bit mantissa) needs four steps to reach 1 ULP.
+    num_steps = type.element_type() == F32 ? 3 : 4;
+  } else {
+    RsqrtIntrinsic rsqrt_intrinsic = input_type->getScalarType()->isFloatTy()
+                                         ? RsqrtIntrinsic::ForF32(num_elements)
+                                         : RsqrtIntrinsic::ForF64(num_elements);
+    y_approx = rsqrt_intrinsic.CreateCall(builder, x);
+
+    // Eigen only does 1 step for F32, but that only gives within 2 ULPs and we
+    // are targeting 1. AMD's SSE/AVX rsqrt intrinsics are more accurate; their
+    // avx512f intrinsics have the same accuracy as Intel's avx512f intrinsics.
+    const bool using_avx512 =
+        options.Contains("+avx512f") &&
+        (type.element_type() == F64 ||
+         (type.element_type() == F32 &&
+          type.vector_width().value_or(1) > 8));
+    const bool is_amd = options.device_type == DeviceType::kAmdCpu;
+    num_steps = (is_amd && !using_avx512) ? 1 : 2;
+  }
+  llvm::Value* refined_result;
+  if (is_aarch64_fast_path) {
+    refined_result = FRSQRTSRsqrtIteration(builder, x, y_approx, input_type,
+                                           num_steps);
+  } else {
+    refined_result = NewtonRaphsonRsqrtIteration(builder, x, y_approx,
+                                                 input_type, num_steps);
+  }
 
   const llvm::fltSemantics& semantics =
       input_type->getScalarType()->getFltSemantics();

@@ -1,0 +1,9 @@
+HloModule rsqrt_bench
+
+ENTRY main {
+  x = f32[64,16384]{1,0} parameter(0)
+  rsqrt.0 = f32[64,16384]{1,0} rsqrt(x)
+  rsqrt.1 = f32[64,16384]{1,0} rsqrt(rsqrt.0)
+  rsqrt.2 = f32[64,16384]{1,0} rsqrt(rsqrt.1)
+  ROOT rsqrt.3 = f32[64,16384]{1,0} rsqrt(rsqrt.2)
+}

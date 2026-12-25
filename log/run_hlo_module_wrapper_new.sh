@@ -34,9 +34,11 @@ if [ "${#LINK}" -gt 26 ]; then
 fi
 ln -sf "$LIBS/ld-linux-aarch64.so.1" "$LINK"
 
-if [ ! -x "$NATIVE" ]; then
+if [ ! -x "$NATIVE" ] || [ "$ELF" -nt "$NATIVE" ]; then
     cp "$ELF" "$NATIVE"
 fi
+# Bazel outputs are read-only; make sure the native copy can be patched.
+chmod u+w "$NATIVE"
 
 python3 - "$NATIVE" "$LINK" <<'PY'
 import struct

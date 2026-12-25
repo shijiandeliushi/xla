@@ -285,7 +285,8 @@ absl::StatusOr<ThunkSequence> ThunkEmitter::EmitHloComputation(
 }
 
 absl::StatusOr<ThunkSequence> ThunkEmitter::EmitHloInstruction(
-    const HloInstruction* instruction) {
+    const HloInstruction* instruction) 
+  {
   switch (instruction->opcode()) {
     // Instructions that do not have a thunk implementation and instead fully
     // defined by the corresponding buffer assignment.
@@ -381,7 +382,7 @@ absl::StatusOr<ThunkSequence> ThunkEmitter::EmitHloInstruction(
     case HloOpcode::kReverse:
     case HloOpcode::kRoundNearestAfz:
     case HloOpcode::kRoundNearestEven:
-    case HloOpcode::kRsqrt:
+    case HloOpcode::kRsqrt:    //倒数平方根
     case HloOpcode::kSelect:
     case HloOpcode::kShiftLeft:
     case HloOpcode::kShiftRightArithmetic:
@@ -429,6 +430,7 @@ absl::StatusOr<ThunkSequence> ThunkEmitter::EmitHloInstruction(
       return EmitConcatenateKernelThunk(instruction);
 
     case HloOpcode::kFusion:
+    // 如果是自定义的fusion
       if (instruction->fusion_kind() == HloInstruction::FusionKind::kCustom) {
         // Fusion must have backend config with custom fusion config.
         TF_RET_CHECK(instruction->has_backend_config())
@@ -457,6 +459,8 @@ absl::StatusOr<ThunkSequence> ThunkEmitter::EmitHloInstruction(
         return Internal("Unsupported custom fusion kind: %s",
                         backend_config.DebugString());
       }
+
+      // 如果不是自定义的fusion
       return EmitFusionKernelThunk(instruction);
 
     case HloOpcode::kReduce:

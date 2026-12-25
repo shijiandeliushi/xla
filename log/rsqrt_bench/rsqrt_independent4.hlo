@@ -1,0 +1,13 @@
+HloModule rsqrt_independent4
+
+ENTRY main {
+  x0 = f32[64,4096]{1,0} parameter(0)
+  x1 = f32[64,4096]{1,0} parameter(1)
+  x2 = f32[64,4096]{1,0} parameter(2)
+  x3 = f32[64,4096]{1,0} parameter(3)
+  r0 = f32[64,4096]{1,0} rsqrt(x0)
+  r1 = f32[64,4096]{1,0} rsqrt(x1)
+  r2 = f32[64,4096]{1,0} rsqrt(x2)
+  r3 = f32[64,4096]{1,0} rsqrt(x3)
+  ROOT root = (f32[64,4096]{1,0}, f32[64,4096]{1,0}, f32[64,4096]{1,0}, f32[64,4096]{1,0}) tuple(r0, r1, r2, r3)
+}

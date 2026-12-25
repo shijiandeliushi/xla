@@ -68,9 +68,11 @@ JitRunner CreateJitRunnerWithRsqrt(Type type) {
   std::unique_ptr<llvm::TargetMachine> target_machine =
       xla::codegen::intrinsic::CreateHostTargetMachine();
   const auto features = target_machine->getTargetFeatureString().str();
-  DeviceType device_type = absl::StrContains(features, "+sse4a")
-                               ? DeviceType::kAmdCpu
-                               : DeviceType::kIntelCpu;
+  DeviceType device_type =
+      target_machine->getTargetTriple().isAArch64()
+          ? DeviceType::kAArch64Cpu
+          : (absl::StrContains(features, "+sse4a") ? DeviceType::kAmdCpu
+                                                    : DeviceType::kIntelCpu);
   llvm::Function* rsqrt_func =
       Rsqrt::CreateDefinition(module.get(), {features, device_type, false},
                               type)

@@ -33,9 +33,12 @@ limitations under the License.
 #include "llvm/IR/Function.h"
 #include "llvm/IR/GlobalValue.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Instructions.h"
 #include "llvm/IR/Intrinsics.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/Support/Casting.h"
 #include "llvm/TargetParser/Host.h"
+#include "llvm/TargetParser/Triple.h"
 #include "xla/codegen/intrinsic/intrinsic.h"
 #include "xla/codegen/intrinsic/simple_jit_runner.h"
 #include "xla/codegen/intrinsic/test_matchers.h"
@@ -79,6 +82,9 @@ llvm::StringMap<bool> GetHostCPUFeatures() {
   return *features;
 }
 bool isAmd() { return GetHostCPUFeatures().lookup("sse4a"); }
+bool isAArch64() {
+  return llvm::Triple(llvm::sys::getDefaultTargetTriple()).isAArch64();
+}
 JitRunner CreateJitRunnerWithRsqrt(
     Type type, bool disable_platform_dependent_math = false) {
   auto context = std::make_unique<llvm::LLVMContext>();
@@ -87,7 +93,8 @@ JitRunner CreateJitRunnerWithRsqrt(
   std::unique_ptr<llvm::TargetMachine> target_machine =
       xla::codegen::intrinsic::CreateHostTargetMachine();
   DeviceType device_type =
-      isAmd() ? DeviceType::kAmdCpu : DeviceType::kIntelCpu;
+      isAArch64() ? DeviceType::kAArch64Cpu
+                  : (isAmd() ? DeviceType::kAmdCpu : DeviceType::kIntelCpu);
   llvm::Function* rsqrt_func =
       Rsqrt::CreateDefinition(module.get(),
                               {target_machine->getTargetFeatureString().str(),
@@ -113,7 +120,7 @@ TEST(FeaturesTest, HostFeatures) {
 }
 
 TEST(RsqrtTest, EmitRsqrtF32) {
-  if (hasAvx()) {
+  if (hasAvx() || isAArch64()) {
     Type type = Type::S(F32);
     JitRunner jit = CreateJitRunnerWithRsqrt(type);
     auto rsqrt = jit.GetScalarFn<float(float)>(Rsqrt::Name(type));
@@ -190,6 +197,92 @@ TEST(RsqrtTest, EmitRsqrtF64_Vectors) {
   }
 }
 
+TEST(RsqrtTest, EmitRsqrtAArch64_Vectors) {
+  if (isAArch64()) {
+    TestRsqrt_Vectors<2, F32>();
+    TestRsqrt_Vectors<4, F32>();
+    TestRsqrt_Vectors<2, F64>();
+  }
+}
+
+TEST(RsqrtTest, EmitRsqrtAArch64_UsesFrsqrte) {
+  if (!isAArch64()) {
+    return;
+  }
+
+  std::unique_ptr<llvm::TargetMachine> target_machine =
+      xla::codegen::intrinsic::CreateHostTargetMachine();
+  for (Type type : {Type::S(F32), Type::S(F64), Type::V(F32, 4),
+                    Type::V(F64, 2)}) {
+    auto context = std::make_unique<llvm::LLVMContext>();
+    auto module = std::make_unique<llvm::Module>("test_module", *context);
+    llvm::Function* rsqrt_func =
+        Rsqrt::CreateDefinition(module.get(),
+                                {target_machine->getTargetFeatureString().str(),
+                                 DeviceType::kAArch64Cpu, false},
+                                type)
+            .value();
+
+    bool found_frsqrte = false;
+    bool found_frsqrts = false;
+    for (const llvm::BasicBlock& block : *rsqrt_func) {
+      for (const llvm::Instruction& inst : block) {
+        const auto* call = llvm::dyn_cast<llvm::CallInst>(&inst);
+        if (call == nullptr || call->getCalledFunction() == nullptr) {
+          continue;
+        }
+        const std::string name = call->getCalledFunction()->getName().str();
+        if (name.find("llvm.aarch64.neon.frsqrte") != std::string::npos) {
+          found_frsqrte = true;
+        }
+        if (name.find("llvm.aarch64.neon.frsqrts") != std::string::npos) {
+          found_frsqrts = true;
+        }
+      }
+    }
+    EXPECT_TRUE(found_frsqrte) << "type = " << type.name();
+    EXPECT_TRUE(found_frsqrts) << "type = " << type.name();
+  }
+}
+
+TEST(RsqrtTest, EmitRsqrtAArch64_PrecisionSweep) {
+  if (!isAArch64()) {
+    return;
+  }
+
+  {
+    Type type = Type::S(F32);
+    JitRunner jit = CreateJitRunnerWithRsqrt(type);
+    auto rsqrt = jit.GetScalarFn<float(float)>(Rsqrt::Name(type));
+    auto one_over_sqrt = jit.GetScalarFn<float(float)>("one_over_sqrt");
+    for (int exponent = -30; exponent <= 30; ++exponent) {
+      for (int mantissa = 0; mantissa < 8; ++mantissa) {
+        float value =
+            std::ldexp(1.0f, exponent) * (1.0f + 0.125f * mantissa);
+        EXPECT_THAT(rsqrt(value), NearUlps<float>(one_over_sqrt(value),
+                                                  kF32UlpsPrecision))
+            << "value = " << value;
+      }
+    }
+  }
+
+  {
+    Type type = Type::S(F64);
+    JitRunner jit = CreateJitRunnerWithRsqrt(type);
+    auto rsqrt = jit.GetScalarFn<double(double)>(Rsqrt::Name(type));
+    auto one_over_sqrt = jit.GetScalarFn<double(double)>("one_over_sqrt");
+    for (int exponent = -60; exponent <= 60; exponent += 2) {
+      for (int mantissa = 0; mantissa < 4; ++mantissa) {
+        double value =
+            std::ldexp(1.0, exponent) * (1.0 + 0.25 * mantissa);
+        EXPECT_THAT(rsqrt(value), NearUlps<double>(one_over_sqrt(value),
+                                                   kF64UlpsPrecision))
+            << "value = " << value;
+      }
+    }
+  }
+}
+
 TEST(RsqrtTest, EmitRsqrtF32_EdgeCases) {
   if (hasAvx()) {
     Type type = Type::S(F32);
@@ -216,7 +309,7 @@ TEST(RsqrtTest, EmitRsqrtF32_EdgeCases) {
 }
 
 TEST(RsqrtTest, EmitRsqrtF64) {
-  if (hasAvx()) {
+  if (hasAvx() || isAArch64()) {
     Type type = Type::S(F64);
     JitRunner jit = CreateJitRunnerWithRsqrt(type);
     auto rsqrt = jit.GetScalarFn<double(double)>(Rsqrt::Name(type));

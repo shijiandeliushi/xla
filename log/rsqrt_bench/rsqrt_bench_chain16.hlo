@@ -1,0 +1,21 @@
+HloModule rsqrt_bench
+
+ENTRY main {
+  x = f32[64,16384]{1,0} parameter(0)
+  rsqrt.0 = f32[64,16384]{1,0} rsqrt(x)
+  rsqrt.1 = f32[64,16384]{1,0} rsqrt(rsqrt.0)
+  rsqrt.2 = f32[64,16384]{1,0} rsqrt(rsqrt.1)
+  rsqrt.3 = f32[64,16384]{1,0} rsqrt(rsqrt.2)
+  rsqrt.4 = f32[64,16384]{1,0} rsqrt(rsqrt.3)
+  rsqrt.5 = f32[64,16384]{1,0} rsqrt(rsqrt.4)
+  rsqrt.6 = f32[64,16384]{1,0} rsqrt(rsqrt.5)
+  rsqrt.7 = f32[64,16384]{1,0} rsqrt(rsqrt.6)
+  rsqrt.8 = f32[64,16384]{1,0} rsqrt(rsqrt.7)
+  rsqrt.9 = f32[64,16384]{1,0} rsqrt(rsqrt.8)
+  rsqrt.10 = f32[64,16384]{1,0} rsqrt(rsqrt.9)
+  rsqrt.11 = f32[64,16384]{1,0} rsqrt(rsqrt.10)
+  rsqrt.12 = f32[64,16384]{1,0} rsqrt(rsqrt.11)
+  rsqrt.13 = f32[64,16384]{1,0} rsqrt(rsqrt.12)
+  rsqrt.14 = f32[64,16384]{1,0} rsqrt(rsqrt.13)
+  ROOT rsqrt.15 = f32[64,16384]{1,0} rsqrt(rsqrt.14)
+}
